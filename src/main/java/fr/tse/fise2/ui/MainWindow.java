@@ -1,15 +1,28 @@
 package fr.tse.fise2.ui;
 
-import javax.swing.*;
+import java.awt.BorderLayout;
 
-/**
- * Classe MainWindow
- * Cette classe permet de gérer la fenêtre principale de l'application
- * Elle permet de gérer les différents composants de la fenêtre
- * 
- * @autor *** ***
- */
+import javax.swing.JFrame;
+import javax.swing.SwingUtilities;
 
 public class MainWindow extends JFrame {
+    public MainWindow() {
+        // Set up the window properties
+        setTitle("Comic Catalog Application");
 
+        // Set the window to maximized mode
+        setExtendedState(JFrame.MAXIMIZED_BOTH); // Maximize the window
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE); // Ensure the application exits when the window is closed
+
+        // Create an instance of HomePage and add it to the frame
+        HomePage homePage = new HomePage();
+        add(homePage, BorderLayout.CENTER); // Add HomePage to the center of the window
+
+        // Make the window visible
+        setVisible(true);
+    }
+
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -> new MainWindow());
+    }
 }
