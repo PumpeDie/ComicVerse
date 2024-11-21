@@ -9,6 +9,11 @@
   <version>1.0-SNAPSHOT</version>
   <name>info10</name>
 
+  <!-- Configuration du projet -->
+  <properties>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+  </properties>
+
   <dependencies>
     <!-- Dépendance pour JUnit 5 -->
     <dependency>
