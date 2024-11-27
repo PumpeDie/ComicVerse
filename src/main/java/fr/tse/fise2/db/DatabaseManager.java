@@ -48,6 +48,39 @@ public class DatabaseManager {
     }
 
     /**
+     * Initialise la structure de la base de données en exécutant le script schema.sql
+     * 
+     * @throws SQLException si l'exécution du script échoue
+     */
+    private static void initializeDatabase() throws SQLException {
+        try {
+            String schema = new String(Files.readAllBytes(
+                Paths.get("src", "main", "resources", "sql", "schema.sql")));
+                
+            try (Statement stmt = connection.createStatement()) {
+                stmt.executeUpdate(schema);
+            }
+            LOGGER.info("Structure de la base de données initialisée");
+        } catch (IOException e) {
+            LOGGER.severe("Erreur lecture schema.sql : " + e.getMessage());
+            throw new SQLException("Erreur initialisation BDD", e);
+        }
+    }
+
+    /**
+     * Vérifie les permissions d'écriture sur le dossier data
+     * 
+     * @throws SecurityException
+     */
+    private static void checkPermissions() throws SecurityException {
+        Path dataDir = DB_PATH.getParent();
+        if (!Files.isWritable(dataDir)) {
+            LOGGER.severe("Permissions insuffisantes sur " + dataDir);
+            throw new SecurityException("Droit d'écriture requis sur " + dataDir);
+        }
+    }
+
+    /**
      * Initialise la connexion à la base de données SQLite
      * 
      * @throws SQLException si la connexion échoue
@@ -56,6 +89,9 @@ public class DatabaseManager {
         try {
             // Créer le dossier data s'il n'existe pas
             Files.createDirectories(DB_PATH.getParent());
+
+            // Vérifier les permissions d'écriture
+            checkPermissions();
             
             // Charger le driver
             Class.forName(DB_DRIVER);
@@ -74,26 +110,6 @@ public class DatabaseManager {
         } catch (IOException e) {
             LOGGER.severe("Erreur création dossier data : " + e.getMessage());
             throw new SQLException("Erreur création dossier", e);
-        }
-    }
-
-    /**
-     * Initialise la structure de la base de données en exécutant le script schema.sql
-     * 
-     * @throws SQLException si l'exécution du script échoue
-     */
-    private static void initializeDatabase() throws SQLException {
-        try {
-            String schema = new String(Files.readAllBytes(
-                Paths.get("src", "main", "resources", "sql", "schema.sql")));
-                
-            try (Statement stmt = connection.createStatement()) {
-                stmt.executeUpdate(schema);
-            }
-            LOGGER.info("Structure de la base de données initialisée");
-        } catch (IOException e) {
-            LOGGER.severe("Erreur lecture schema.sql : " + e.getMessage());
-            throw new SQLException("Erreur initialisation BDD", e);
         }
     }
 
@@ -126,5 +142,47 @@ public class DatabaseManager {
             initConnection();
         }
         return connection;
+    }
+
+    /**
+     * Exécute une opération dans une transaction
+     * 
+     * @param operation l'opération à exécuter
+     * @throws SQLException si l'opération échoue
+     */
+    public static void executeInTransaction(SqlOperation operation) throws SQLException {
+        Connection conn = getConnection();
+        boolean autoCommit = conn.getAutoCommit();
+        try {
+            conn.setAutoCommit(false);
+            operation.execute(conn);
+            conn.commit();
+        } catch (SQLException e) {
+            LOGGER.severe("Erreur durant la transaction : " + e.getMessage());
+            if (conn != null) {
+                try {
+                    conn.rollback();
+                } catch (SQLException ex) {
+                    LOGGER.severe("Erreur durant le rollback : " + ex.getMessage());
+                }
+            }
+            throw e;
+        } finally {
+            if (conn != null) {
+                try {
+                    conn.setAutoCommit(autoCommit);
+                } catch (SQLException e) {
+                    LOGGER.severe("Erreur restauration autoCommit : " + e.getMessage());
+                }
+            }
+        }
+    }
+
+    /**
+     * Interface fonctionnelle pour exécuter une opération SQL
+     */
+    @FunctionalInterface
+    public interface SqlOperation {
+        void execute(Connection conn) throws SQLException;
     }
 }
