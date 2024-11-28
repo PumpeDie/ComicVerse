@@ -1,8 +1,10 @@
 package fr.tse.fise2;
 
 import java.io.IOException;
+import java.util.List;
 import java.util.logging.LogManager;
 
+import fr.tse.fise2.api.ApiHomeRecommandation;
 import fr.tse.fise2.ui.MainWindow;
 
 /**
@@ -20,7 +22,7 @@ public class App {
             e.printStackTrace();
             return;
         }
-
+       
         // try {
         //     ApiClient apiClient = new ApiClient();
 

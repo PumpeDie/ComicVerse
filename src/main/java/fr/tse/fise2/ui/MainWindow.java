@@ -17,6 +17,8 @@ public class MainWindow extends JFrame {
         // Create an instance of HomePage and add it to the frame
         HomePage homePage = new HomePage();
         add(homePage, BorderLayout.CENTER); // Add HomePage to the center of the window
+        
+        
 
         // Make the window visible
         setVisible(true);
