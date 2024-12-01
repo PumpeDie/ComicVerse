@@ -26,7 +26,7 @@ import java.util.List;
                 ApiClient apiClient = new ApiClient();
 
                 // Nom du personnage à rechercher
-                String characterName = "Samy"; // Exemple : "Frankenstein" ou "Spider-Man" ou "Batman" ou "green%20lantern"
+                String characterName = "bat"; // Exemple : "Frankenstein" ou "Spider-Man" ou "Batman" ou "green%20lantern"
 
                 // Appel à la méthode pour récupérer la liste des personnages
                 List<CharacterInfo> characters = CharacterInfoExtractor.getCharacterInfo(apiClient, characterName);
