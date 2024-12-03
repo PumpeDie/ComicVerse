@@ -19,6 +19,11 @@ import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
+import java.awt.MediaTracker;
+
+import java.awt.Cursor;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 
 public class HomePage extends JPanel {
 
@@ -48,11 +53,18 @@ public class HomePage extends JPanel {
         // Add glue to push the login components to the right
         upperPart.add(Box.createHorizontalGlue());
 
+        // Login panel
+        JPanel loginPanel = new JPanel();
+        loginPanel.setLayout(new BoxLayout(loginPanel, BoxLayout.X_AXIS));
+        loginPanel.setOpaque(false); // Rendre transparent pour correspondre au parent
+
         // Login logo
-        ImageIcon loginIcon = new ImageIcon("src/main/resources/images/login_icon.png"); // Ensure the path is correct
-        JLabel loginLogo = new JLabel(loginIcon);
-        loginLogo.setBorder(new EmptyBorder(0, 10, 0, 0)); // Add padding to the left of the logo
-        upperPart.add(loginLogo);
+        ImageIcon loginIcon = new ImageIcon("src/main/resources/images/login_icon.png"); 
+        if (loginIcon.getImageLoadStatus() == MediaTracker.COMPLETE) { // Ensure the path is correct
+            JLabel loginLogo = new JLabel(loginIcon);
+            loginLogo.setBorder(new EmptyBorder(0, 10, 0, 0)); // Add padding to the left of the label
+            loginPanel.add(loginLogo);
+        }
 
         // Sign in text
         JLabel signInLabel = new JLabel("Se connecter");
@@ -63,8 +75,30 @@ public class HomePage extends JPanel {
             signInLabel.setFont(new Font("Arial", Font.BOLD, 18)); // Fallback font
         }
         signInLabel.setBorder(new EmptyBorder(0, 10, 0, 0)); // Add padding to the left of the label
-        upperPart.add(signInLabel);
+        loginPanel.add(signInLabel);
 
+        // Rendre le panel cliquable
+        loginPanel.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        loginPanel.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent e) {
+                LoginFrame loginFrame = new LoginFrame();
+                loginFrame.setVisible(true);
+            }
+            @Override
+            public void mouseEntered(MouseEvent e) {
+                signInLabel.setForeground(Color.BLUE);
+            }
+            @Override
+            public void mouseExited(MouseEvent e) {
+                signInLabel.setForeground(Color.BLACK);
+            }
+        });
+
+        // Ajouter le panel de login
+        upperPart.add(loginPanel);
+
+        // Ajouter le panel supérieur au panel principal
         add(upperPart, BorderLayout.NORTH);
 
         // Navigation tabs on the left

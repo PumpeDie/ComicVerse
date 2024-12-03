@@ -23,6 +23,7 @@ import fr.tse.fise2.exception.ApiException;
  * Cette classe est utilisée pour envoyer des requêtes à l'API Comic Vine. 
  * 
  * @version 1.0
+ * @author *** ***
  */
 public class ApiClient {
     private static final Logger LOGGER = Logger.getLogger(ApiClient.class.getName());
@@ -35,13 +36,13 @@ public class ApiClient {
     static {
         try {
             // Créez le dossier log s'il n'existe pas
-            File logDir = new File("./log");
+            File logDir = new File("./logs");
             if (!logDir.exists()) {
                 logDir.mkdir();
             }
 
             // Configurez le FileHandler pour enregistrer les logs dans un fichier
-            FileHandler fileHandler = new FileHandler("./log/apiclient.log", true);
+            FileHandler fileHandler = new FileHandler("./logs/apiclient.log", true);
             fileHandler.setFormatter(new SimpleFormatter());
             LOGGER.addHandler(fileHandler);
             LOGGER.config("Logger initialisé avec succès.");
