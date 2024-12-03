@@ -1,5 +1,7 @@
 package fr.tse.fise2.db;
 
+import fr.tse.fise2.model.User;
+
 import java.io.File;
 import java.io.IOException;
 import java.util.logging.Logger;
@@ -10,8 +12,11 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.sql.Connection;
 import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.time.LocalDateTime;
 
 /**
  * Classe DatabaseManager
@@ -27,6 +32,8 @@ public class DatabaseManager {
     private static final String DB_NAME = "comicvine.db";
     private static final Path DB_PATH = Paths.get("data", DB_NAME);
     private static Connection connection;
+    private static final ThreadLocal<Connection> transactionConnection = new ThreadLocal<>();
+
 
     // Initialisation du logger
     static {
@@ -138,6 +145,13 @@ public class DatabaseManager {
      * @throws SQLException si la connexion n'est pas établie
      */
     public static Connection getConnection() throws SQLException {
+        // Si on est dans une transaction, utiliser la connexion courante
+        Connection conn = transactionConnection.get();
+        if (conn != null && !conn.isClosed()) {
+            return conn;
+        }
+
+        // Sinon utiliser/créer une connexion standard
         if (connection == null || connection.isClosed()) {
             initConnection();
         }
@@ -151,31 +165,114 @@ public class DatabaseManager {
      * @throws SQLException si l'opération échoue
      */
     public static void executeInTransaction(SqlOperation operation) throws SQLException {
-        Connection conn = getConnection();
-        boolean autoCommit = conn.getAutoCommit();
+        // Vérifier que la connexion existe et est ouverte
+        if (connection == null || connection.isClosed()) {
+            initConnection();
+        }
+        boolean previousAutoCommit = connection.getAutoCommit();
         try {
-            conn.setAutoCommit(false);
-            operation.execute(conn);
-            conn.commit();
+            // Désactiver l'autocommit
+            connection.setAutoCommit(false);
+            transactionConnection.set(connection);
+            
+            // Exécuter l'opération
+            operation.execute(connection);
+            
+            // Valider la transaction
+            connection.commit();
         } catch (SQLException e) {
-            LOGGER.severe("Erreur durant la transaction : " + e.getMessage());
-            if (conn != null) {
-                try {
-                    conn.rollback();
-                } catch (SQLException ex) {
-                    LOGGER.severe("Erreur durant le rollback : " + ex.getMessage());
-                }
-            }
+            // Annuler la transaction en cas d'erreur
+            connection.rollback();
+            LOGGER.severe("Erreur transaction : " + e.getMessage());
             throw e;
         } finally {
-            if (conn != null) {
-                try {
-                    conn.setAutoCommit(autoCommit);
-                } catch (SQLException e) {
-                    LOGGER.severe("Erreur restauration autoCommit : " + e.getMessage());
+            // Rétablir l'autocommit
+            connection.setAutoCommit(previousAutoCommit);
+            transactionConnection.remove();
+        }
+    }
+
+    /**
+     * Récupère un utilisateur par son nom d'utilisateur
+     * 
+     * @param username le nom d'utilisateur
+     * @return l'utilisateur trouvé, ou null si aucun utilisateur n'est trouvé
+     * @throws SQLException si la requête échoue
+     */
+    public User createUser(Connection conn, User user) throws SQLException {
+        // Vérfier si l'utilisateur existe déjà
+        if (getUserByUsername(conn, user.getUsername()) != null) {
+            String message = "Utilisateur déjà existant : " + user.getUsername();
+            LOGGER.warning(message);
+            throw new SQLException(message);
+        }
+        String sql = "INSERT INTO users (username, password, created_at) VALUES (?, ?, ?)";
+        try (PreparedStatement pstmt = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+
+            pstmt.setString(1, user.getUsername());
+            pstmt.setString(2, user.getPassword());
+            pstmt.setObject(3, user.getCreatedAt().toString());
+            pstmt.executeUpdate();
+
+            try (ResultSet rs = pstmt.getGeneratedKeys()) {
+                if (rs.next()) {
+                    user = new User(
+                        rs.getInt(1),
+                        user.getUsername(),
+                        user.getPassword(),
+                        user.getCreatedAt()
+                    );
                 }
             }
+            LOGGER.info("Utilisateur créé : " + user.getUsername());
+            return user;
+        } catch (SQLException e) {
+            LOGGER.severe("Erreur création utilisateur : " + e.getMessage());
+            throw e;
         }
+    }
+
+    /**
+     * Récupère un utilisateur par son nom d'utilisateur
+     * 
+     * @param username le nom d'utilisateur
+     * @return l'utilisateur trouvé, ou null si aucun utilisateur n'est trouvé
+     * @throws SQLException si la requête échoue
+     */
+    public User getUserByUsername(Connection conn,String username) throws SQLException {
+        String sql = "SELECT * FROM users WHERE username = ?";
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+
+            pstmt.setString(1, username);
+            try (ResultSet rs = pstmt.executeQuery()) {
+                if (rs.next()) {
+                    return new User(
+                        rs.getInt("id"),
+                        rs.getString("username"),
+                        rs.getString("password"),
+                        LocalDateTime.parse(rs.getString("created_at"))
+                    );
+                }
+            }
+            LOGGER.info("Utilisateur introuvable : " + username);
+            return null;
+        } catch (SQLException e) {
+            LOGGER.severe("Erreur récupération utilisateur : " + e.getMessage());
+            throw e;
+        }
+    }
+
+    /**
+     * Vérifie si un utilisateur existe et si le mot de passe est correct
+     * 
+     * @param username le nom d'utilisateur
+     * @param password le mot de passe
+     * @return true si l'utilisateur existe et le mot de passe est correct, false sinon
+     * @throws SQLException si la requête échoue
+     */
+    public boolean validateUser(Connection conn, String username, String password) throws SQLException {
+        User user = getUserByUsername(conn, username);
+        return user != null && user.getPassword().equals(password);
     }
 
     /**
