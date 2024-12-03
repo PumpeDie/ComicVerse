@@ -211,7 +211,7 @@ public class DatabaseManager {
 
             pstmt.setString(1, user.getUsername());
             pstmt.setString(2, user.getPassword());
-            pstmt.setObject(3, user.getCreatedAt().toString());
+            pstmt.setObject(3, user.getCreatedAt().withNano(0).toString());
             pstmt.executeUpdate();
 
             try (ResultSet rs = pstmt.getGeneratedKeys()) {
@@ -250,7 +250,7 @@ public class DatabaseManager {
                         rs.getInt("id"),
                         rs.getString("username"),
                         rs.getString("password"),
-                        LocalDateTime.parse(rs.getString("created_at"))
+                        LocalDateTime.parse(rs.getString("created_at")).withNano(0)
                     );
                 }
             }
