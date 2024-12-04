@@ -138,7 +138,8 @@ public class HomePage extends JPanel {
         JPanel contentPanel = new JPanel();
         contentPanel.setLayout(new CardLayout());
         contentPanel.setBackground(Color.WHITE); // Set background color
-        contentPanel.add(new JLabel("Content for À la une"), "À la une");
+        GeneralRecommandation recommandation=new GeneralRecommandation();//ajout du panel lié à la une 
+        contentPanel.add(recommandation, "À la une");
         contentPanel.add(new JLabel("Content for Pour vous"), "Pour vous");
         contentPanel.add(new JLabel("Content for Ma bibliothèque"), "Ma bibliothèque");
         contentPanel.add(new JLabel("Content for Favoris"), "Favoris");
