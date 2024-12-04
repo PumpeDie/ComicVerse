@@ -6,6 +6,7 @@ import javax.swing.JFrame;
 import javax.swing.SwingUtilities;
 
 public class MainWindow extends JFrame {
+	
     public MainWindow() {
         // Set up the window properties
         setTitle("Comic Catalog Application");
@@ -17,7 +18,7 @@ public class MainWindow extends JFrame {
         // Create an instance of HomePage and add it to the frame
         HomePage homePage = new HomePage();
         add(homePage, BorderLayout.CENTER); // Add HomePage to the center of the window
-        
+        //
         
 
         // Make the window visible
