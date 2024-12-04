@@ -118,5 +118,10 @@ import java.awt.event.ActionEvent;
          int totalPages = (int) Math.ceil((double) characters.size() / CHARACTERS_PER_PAGE);
          pageLabel.setText("Page " + (currentPage + 1) + " / " + totalPages);
      }
+
+    public Integer getCurrentPage() {
+        return currentPage;
+
+    }
  }
  
