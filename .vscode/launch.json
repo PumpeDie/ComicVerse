@@ -2,6 +2,13 @@
     "configurations": [
         {
             "type": "java",
+            "name": "AffichageCharacterPanel",
+            "request": "launch",
+            "mainClass": "fr.tse.fise2.SearchCharacter.AffichageCharacterPanel",
+            "projectName": "info10"
+        },
+        {
+            "type": "java",
             "name": "Main",
             "request": "launch",
             "mainClass": "fr.tse.fise2.SearchCharacter.Main",
