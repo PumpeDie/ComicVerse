@@ -10,16 +10,11 @@ import javax.imageio.ImageIO;
  * The information displayed are the title, the authors, the publication date, the genre, the associated image, a mark and a synopsis.
  */
 
-public class ComicsInformation extends JFrame {
-    public ComicsInformation() {
-        // Mise en place de la fenêtre
-        setTitle("Comic Information");
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setSize(1000, 700);
-        setLocationRelativeTo(null); // centre la fenetre au milieu de l'ecran
 
-        // Création du panel principal avec BorderLayout
-        JPanel mainPanel = new JPanel(new BorderLayout());
+public class ComicsInformation extends JPanel {
+    public ComicsInformation() {
+        // Mise en place du panel principal avec BorderLayout
+        setLayout(new BorderLayout());
 
         // Création du menu
         JMenuBar menuBar = new JMenuBar();
@@ -45,7 +40,7 @@ public class ComicsInformation extends JFrame {
         menuBar.add(accountButton);
 
         // Ajout de la barre de menu au panel principal
-        mainPanel.add(menuBar, BorderLayout.NORTH);
+        add(menuBar, BorderLayout.NORTH);
 
         // panel droite pour les informations des comics
         JPanel rightPanel = new JPanel();
@@ -143,14 +138,16 @@ public class ComicsInformation extends JFrame {
         splitPane.setDividerSize(0); // Cache le diviseur
 
         // Ajout du JSplitPane au panel principal
-        mainPanel.add(splitPane, BorderLayout.CENTER);
-
-        // Ajout du panel principal à la fenêtre
-        add(mainPanel);
+        add(splitPane, BorderLayout.CENTER);
     }
-        public static void main(String[] args) {
+
+    public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> {
-            ComicsInformation frame = new ComicsInformation();
+            JFrame frame = new JFrame("Comic Information");
+            frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+            frame.setSize(1000, 700);
+            frame.setLocationRelativeTo(null); // centre la fenetre au milieu de l'ecran
+            frame.add(new ComicsInformation());
             frame.setVisible(true);
         });
     }
