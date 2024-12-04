@@ -42,6 +42,7 @@ import fr.tse.fise2.api.ApiHomeRecommandation.ImageData;
 		    	
 		    	//importation des images
 		    	
+		    	
 		    	ApiHomeRecommandation test=new ApiHomeRecommandation();
 		    	imagesAPI=test.GetImagesAPI();
 		        // Set the layout to BorderLayout
@@ -52,9 +53,12 @@ import fr.tse.fise2.api.ApiHomeRecommandation.ImageData;
 		        cardPanel = new JPanel(cardLayout);
 		        
 		        
+		        
 		        // Create two panels with FlowLayout, each containing 5 image placeholders
 		        JPanel firstBoxLayoutPanel = createImage(0);
+		        
 		        JPanel secondBoxLayoutPanel = createImage(5);
+		        
 		        
 		        // Add both FlowLayout panels to the CardLayout panel
 		        cardPanel.add(firstBoxLayoutPanel, "First Panel");
@@ -67,7 +71,20 @@ import fr.tse.fise2.api.ApiHomeRecommandation.ImageData;
 		        switchButton = new JButton("Switch");
 		        switchButton.setPreferredSize(new Dimension(100, 30));  // Custom small size for the button
 		        switchButton.setFont(new Font("Arial", Font.PLAIN, 12));  // Optionally change the font size
-
+		        
+		        switchButton.setBackground(new Color(70, 130, 180)); // Bleu acier
+		        switchButton.setForeground(Color.WHITE); // Texte en blanc
+		        
+		        // Ajouter un effet de survol
+		        switchButton.addMouseListener(new java.awt.event.MouseAdapter() {
+		            public void mouseEntered(java.awt.event.MouseEvent evt) {
+		                switchButton.setBackground(new Color(100, 149, 237)); // Change au survol (bleu clair)
+		            }
+		            public void mouseExited(java.awt.event.MouseEvent evt) {
+		                switchButton.setBackground(new Color(70, 130, 180)); // Rétablir la couleur d'origine
+		            }
+		        });
+		        
 		        switchButton.addActionListener(e -> {
 		            // Switch to the next panel
 		            cardLayout.next(cardPanel);
@@ -78,6 +95,7 @@ import fr.tse.fise2.api.ApiHomeRecommandation.ImageData;
 
 		        // Create a JPanel for the button, and initially add the button to the SOUTH
 		        buttonPanel = new JPanel();
+		        buttonPanel.setBackground(Color.pink);
 		        buttonPanel.setLayout(new BoxLayout(buttonPanel, BoxLayout.Y_AXIS)); // Vertical alignment
 		        buttonPanel.add(Box.createVerticalGlue());  // This will push the button towards the center
 		        buttonPanel.add(switchButton);
@@ -109,15 +127,17 @@ import fr.tse.fise2.api.ApiHomeRecommandation.ImageData;
 	 // Method to create the JPanel with 5 placeholders for images
 	    public JPanel createImage(int firstFive)  {
 	    	 JPanel panel = new JPanel();
-	    	 panel.setLayout(new BoxLayout(panel, BoxLayout.X_AXIS));// Aligns in the center with 20px gap
+	    	 panel.setBackground(Color.pink); // Midnight Blue
+	    	 panel.setLayout(new BoxLayout(panel, BoxLayout.X_AXIS));
 	    	 
-	    	 panel.add(Box.createHorizontalStrut(100)); // Creates a 20px space at the beginning
+	    	 panel.add(Box.createHorizontalStrut(50));
 
 
 	        // Create 5 placeholders with image and text
 	        for (int i = 0; i < 5; i++) {
 	            // Placeholder JPanel for image + description
 	            JPanel placeholderPanel = new JPanel();
+	            placeholderPanel.setBackground(Color.pink);
 	            placeholderPanel.setLayout(new BoxLayout(placeholderPanel, BoxLayout.Y_AXIS)); // Vertical alignment
 
 	            // Create a JLabel for the image (placeholder)
@@ -143,7 +163,7 @@ import fr.tse.fise2.api.ApiHomeRecommandation.ImageData;
 	            imageLabel.setIcon(new ImageIcon(scaledImg));  // Set the scaled image as the icon
 
 	            imageLabel.setPreferredSize(new Dimension(200, 300)); // Ensure the placeholder is 300x500
-	            imageLabel.setBorder(BorderFactory.createLineBorder(Color.BLACK));// Border for the image
+	            imageLabel.setBorder(BorderFactory.createLineBorder(Color.RED));// Border for the image
 	            
 	            }
 	            catch (MalformedURLException e) {
@@ -156,7 +176,8 @@ import fr.tse.fise2.api.ApiHomeRecommandation.ImageData;
 
 	            // Create a JLabel for the text description
 	            JLabel textLabel = new JLabel(imagesAPI.get(i).getName(), SwingConstants.CENTER);
-	            textLabel.setPreferredSize(new Dimension(200, 100)); // Fixed size for text
+	            textLabel.setForeground(Color.black);
+	           
 	            
 	            // Add MouseListener to make the image clickable
 	            int index = i;  // To use inside the anonymous class
@@ -172,6 +193,7 @@ import fr.tse.fise2.api.ApiHomeRecommandation.ImageData;
 
 	            // Add the image and text to the placeholder panel
 	            placeholderPanel.add(imageLabel);
+	            
 	            placeholderPanel.add(textLabel);
 
 	            // Add the placeholder panel to the main panel
