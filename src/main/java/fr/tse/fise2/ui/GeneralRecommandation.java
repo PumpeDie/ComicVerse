@@ -3,6 +3,7 @@ package fr.tse.fise2.ui;
 import java.awt.BorderLayout;
 import java.awt.CardLayout;
 import java.awt.Color;
+import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.Image;
@@ -24,6 +25,7 @@ import javax.swing.JPanel;
 import javax.swing.SwingConstants;
 
 import fr.tse.fise2.api.ApiHomeRecommandation;
+import fr.tse.fise2.api.ApiHomeRecommandation.ImageData;
 	
 	public class GeneralRecommandation extends JPanel {
 		
@@ -32,7 +34,7 @@ import fr.tse.fise2.api.ApiHomeRecommandation;
 		  private JPanel buttonPanel;
 		  private JButton switchButton;
 		  private Boolean east=true;
-		  private List<String> imagesAPI;
+		  private List<ImageData> imagesAPI;
 		  private Boolean firstFive=true;
 
 		  // Constructor that initializes the panel with CardLayout and 2 FlowLayout panels
@@ -51,8 +53,8 @@ import fr.tse.fise2.api.ApiHomeRecommandation;
 		        
 		        
 		        // Create two panels with FlowLayout, each containing 5 image placeholders
-		        JPanel firstBoxLayoutPanel = createImagePlaceholdersPanel(0);
-		        JPanel secondBoxLayoutPanel = createImagePlaceholdersPanel(5);
+		        JPanel firstBoxLayoutPanel = createImage(0);
+		        JPanel secondBoxLayoutPanel = createImage(5);
 		        
 		        // Add both FlowLayout panels to the CardLayout panel
 		        cardPanel.add(firstBoxLayoutPanel, "First Panel");
@@ -105,7 +107,7 @@ import fr.tse.fise2.api.ApiHomeRecommandation;
 	   
 		
 	 // Method to create the JPanel with 5 placeholders for images
-	    public JPanel createImagePlaceholdersPanel(int firstFive)  {
+	    public JPanel createImage(int firstFive)  {
 	    	 JPanel panel = new JPanel();
 	    	 panel.setLayout(new BoxLayout(panel, BoxLayout.X_AXIS));// Aligns in the center with 20px gap
 	    	 
@@ -122,7 +124,7 @@ import fr.tse.fise2.api.ApiHomeRecommandation;
 	            JLabel imageLabel = new JLabel();
 	            URI imageUrl = null;
 	            // Load and scale the image to match the preferred size of the JLabel
-	            try { imageUrl = new URI(imagesAPI.get(i+firstFive));
+	            try { imageUrl = new URI(imagesAPI.get(i+firstFive).getImageUrl());
 	            
 	            } 
 	            catch(URISyntaxException e) {
@@ -141,8 +143,9 @@ import fr.tse.fise2.api.ApiHomeRecommandation;
 	            imageLabel.setIcon(new ImageIcon(scaledImg));  // Set the scaled image as the icon
 
 	            imageLabel.setPreferredSize(new Dimension(200, 300)); // Ensure the placeholder is 300x500
-	            imageLabel.setBorder(BorderFactory.createLineBorder(Color.BLACK));  // Border for the image
-	          }
+	            imageLabel.setBorder(BorderFactory.createLineBorder(Color.BLACK));// Border for the image
+	            
+	            }
 	            catch (MalformedURLException e) {
 	            	// Handle the exception if the URL is malformed
 	                System.out.println("Error: The URL provided is malformed.");
@@ -152,7 +155,8 @@ import fr.tse.fise2.api.ApiHomeRecommandation;
 	           
 
 	            // Create a JLabel for the text description
-	            JLabel textLabel = new JLabel("Image " + (i + 1), SwingConstants.CENTER);
+	            JLabel textLabel = new JLabel(imagesAPI.get(i).getName(), SwingConstants.CENTER);
+	            textLabel.setPreferredSize(new Dimension(200, 100)); // Fixed size for text
 	            
 	            // Add MouseListener to make the image clickable
 	            int index = i;  // To use inside the anonymous class
