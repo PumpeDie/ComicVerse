@@ -1,10 +1,9 @@
-package fr.tse.fise2.SearchCharacter;
+package fr.tse.fise2.ui;
 
 import fr.tse.fise2.api.ApiClient;
 import fr.tse.fise2.api.CharacterInfoExtractor;
 import fr.tse.fise2.exception.ApiException;
 import fr.tse.fise2.model.CharacterInfo;
-import fr.tse.fise2.ui.CharacterGridPanel;
 
 import javax.swing.*;
 import java.awt.*;
