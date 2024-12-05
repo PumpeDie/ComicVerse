@@ -27,6 +27,8 @@ import java.awt.event.MouseEvent;
 
 public class HomePage extends JPanel {
 
+    private JPanel contentPanel;
+
     public HomePage() {
         // Set layout manager
         setLayout(new BorderLayout());
@@ -135,7 +137,7 @@ public class HomePage extends JPanel {
         add(navigationPanel, BorderLayout.WEST);
 
         // Content area for the current tab
-        JPanel contentPanel = new JPanel();
+        this.contentPanel = new JPanel();
         contentPanel.setLayout(new CardLayout());
         contentPanel.setBackground(Color.WHITE); // Set background color
         GeneralRecommandation recommandation=new GeneralRecommandation();//ajout du panel lié à la une 
@@ -167,5 +169,13 @@ public class HomePage extends JPanel {
             button.setFont(new Font("Arial", Font.BOLD, 18)); // Fallback font
         }
         return button;
+    }
+
+    // Method to update the content panel in the center with a new panel (like CharacterGridPanel)
+    public void updateContentPanel(JPanel newPanel) {
+        contentPanel.removeAll(); // Remove all existing components
+        contentPanel.add(newPanel); // Add the new panel
+        contentPanel.revalidate();  // Revalidate the layout
+        contentPanel.repaint();     // Redraw the panel
     }
 }
