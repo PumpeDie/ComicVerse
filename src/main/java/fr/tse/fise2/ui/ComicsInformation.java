@@ -13,41 +13,17 @@ import javax.imageio.ImageIO;
 
 public class ComicsInformation extends JPanel {
     public ComicsInformation() {
+
         // Mise en place du panel principal avec BorderLayout
         setLayout(new BorderLayout());
 
-        // Création du menu
-        JMenuBar menuBar = new JMenuBar();
-        menuBar.setBackground(Color.BLACK);
-        menuBar.setPreferredSize(new Dimension(1000, 50));
-        menuBar.setBorder(BorderFactory.createMatteBorder(0, 0, 2, 0, Color.YELLOW)); // Bord bas en jaune
-
-        // Ajout du logo ComicVine
-        JLabel logoLabel = new JLabel("ComicVine");
-        logoLabel.setForeground(Color.WHITE);
-        logoLabel.setFont(new Font("Arial", Font.BOLD, 20));
-        menuBar.add(logoLabel);
-
-        // Ajout d'un espace flexible entre le logo et le bouton
-        menuBar.add(Box.createHorizontalGlue());
-
-        // Ajout du bouton Compte
-        JButton accountButton = new JButton("Compte");
-        accountButton.setBackground(Color.BLACK);
-        accountButton.setForeground(Color.WHITE);
-        accountButton.setBorderPainted(false);
-        accountButton.setFocusPainted(false);
-        menuBar.add(accountButton);
-
-        // Ajout de la barre de menu au panel principal
-        add(menuBar, BorderLayout.NORTH);
 
         // panel droite pour les informations des comics
         JPanel rightPanel = new JPanel();
         rightPanel.setLayout(new BoxLayout(rightPanel, BoxLayout.Y_AXIS));
         rightPanel.setBackground(Color.BLACK); 
 
-        // ajout des informations des comics    
+        // ajout des informations des comics, à modifier pour les rendre dynamiques
         JLabel titleLabel = new JLabel("Title: Example Comic");
         titleLabel.setForeground(Color.WHITE); 
         JLabel authorsLabel = new JLabel("Authors: John Doe, Jane Doe");
@@ -102,7 +78,7 @@ public class ComicsInformation extends JPanel {
         leftPanel.setBackground(Color.BLACK); 
         JLabel imageLabel = new JLabel();
         try {
-            URL imageUrl = getClass().getResource("/OPBR0358.jpg");
+            URL imageUrl = getClass().getResource("/images/...jpg"); // Remplacer ... par le nom de l'image dans resources
             if (imageUrl != null) {
             Image image = ImageIO.read(imageUrl);
             // Get image dimensions
@@ -141,6 +117,7 @@ public class ComicsInformation extends JPanel {
         add(splitPane, BorderLayout.CENTER);
     }
 
+    // je mets un main pour tester le panel mais il faudra l'enlever pour l'intégrer dans le projet
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> {
             JFrame frame = new JFrame("Comic Information");
