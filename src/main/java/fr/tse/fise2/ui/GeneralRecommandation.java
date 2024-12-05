@@ -1,141 +1,114 @@
 package fr.tse.fise2.ui;
 	
 import java.awt.BorderLayout;
-import java.awt.CardLayout;
 import java.awt.Color;
-import java.awt.Component;
 import java.awt.Dimension;
-import java.awt.Font;
+import java.awt.GridLayout;
 import java.awt.Image;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.net.MalformedURLException;
 import java.net.URI;
 import java.net.URISyntaxException;
+import java.util.ArrayList;
 import java.util.List;
-
 import javax.swing.BorderFactory;
-import javax.swing.Box;
 import javax.swing.BoxLayout;
 import javax.swing.ImageIcon;
-import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
+import javax.swing.JScrollBar;
+import javax.swing.JScrollPane;
 import javax.swing.SwingConstants;
+import javax.swing.plaf.basic.BasicScrollBarUI;
 
-import fr.tse.fise2.api.ApiHomeRecommandation;
-import fr.tse.fise2.api.ApiHomeRecommandation.ImageData;
+import com.fasterxml.jackson.databind.JsonNode;
+import fr.tse.fise2.api.ApiClient;
+import fr.tse.fise2.exception.ApiException;
 	
 	public class GeneralRecommandation extends JPanel {
 		
-		  private JPanel cardPanel;
-		  private CardLayout cardLayout;
-		  private JPanel buttonPanel;
-		  private JButton switchButton;
-		  private Boolean east=true;
-		  private List<ImageData> imagesAPI;
-		  private Boolean firstFive=true;
+		// Class to store data related to issues
+	    public static class ImageData {
+	        private String name;
+	        private String imageUrl;
 
-		  // Constructor that initializes the panel with CardLayout and 2 FlowLayout panels
+	        public ImageData(String name, String imageUrl) {
+	            this.name = name;
+	            this.imageUrl = imageUrl;
+	        }
+
+	        public String getName() {
+	            return name;
+	        }
+
+	        public String getImageUrl() {
+	            return imageUrl;
+	        }
+
+	        @Override
+	        public String toString() {
+	            return "Name: " + name + ", Image URL: " + imageUrl;
+	        }
+	    }
+	    
+	    
+		  private List<ImageData> imagesAPI;
+		  
+
+		  // Constructor that initializes the panel 
 		    public GeneralRecommandation() {
 		    	
-		    	//importation des images
+		    	//import ImageData
+		    	imagesAPI=GetImagesAPI();
 		    	
-		    	
-		    	ApiHomeRecommandation test=new ApiHomeRecommandation();
-		    	imagesAPI=test.GetImagesAPI();
 		        // Set the layout to BorderLayout
-		        setLayout(new BorderLayout());
+		        setLayout(new BorderLayout()); 
 		        
-		        // Initialize the CardLayout and cardPanel
-		        cardLayout = new CardLayout();
-		        cardPanel = new JPanel(cardLayout);
+		        //label at the top
+		        JLabel label=new JLabel("Nouveautés",JLabel.CENTER);
+		        label.setForeground(Color.blue);
+		        add(label,BorderLayout.NORTH);
 		        
-		        
-		        
-		        // Create two panels with FlowLayout, each containing 5 image placeholders
-		        JPanel firstBoxLayoutPanel = createImage(0);
-		        
-		        JPanel secondBoxLayoutPanel = createImage(5);
-		        
-		        
-		        // Add both FlowLayout panels to the CardLayout panel
-		        cardPanel.add(firstBoxLayoutPanel, "First Panel");
-		        cardPanel.add(secondBoxLayoutPanel, "Second Panel");
+		 
+		        JPanel recommandationPanel = createImage();
+		       	        
+		        // Wrap the panel in a JScrollPane to make it scrollable
+		        JScrollPane scrollPane = new JScrollPane(recommandationPanel);
+		        scrollPane.setPreferredSize(new Dimension(400, 300));
+		        // custom the scroll bar
+	            JScrollBar verticalScrollBar = scrollPane.getVerticalScrollBar();
+	            verticalScrollBar.setUnitIncrement(16);  // Défilement plus rapide
+	            verticalScrollBar.setUI(new BasicScrollBarUI() {
+	                @Override
+	                protected void configureScrollBarColors() {
+	                    this.thumbColor = Color.CYAN;  // Couleur du curseur
+	                    this.trackColor = Color.LIGHT_GRAY;  // Couleur de la piste
+	                }
+	            });
 
-		        // Add the cardPanel to the center of the GeneralRecommandation panel
-		        add(cardPanel, BorderLayout.CENTER);
+		        // Set the scroll pane to the current panel layout 
 		        
-		        // Create the switch button and add action listener
-		        switchButton = new JButton("Switch");
-		        switchButton.setPreferredSize(new Dimension(100, 30));  // Custom small size for the button
-		        switchButton.setFont(new Font("Arial", Font.PLAIN, 12));  // Optionally change the font size
+		        add(scrollPane, BorderLayout.CENTER);  
 		        
-		        switchButton.setBackground(new Color(70, 130, 180)); // Bleu acier
-		        switchButton.setForeground(Color.WHITE); // Texte en blanc
-		        
-		        // Ajouter un effet de survol
-		        switchButton.addMouseListener(new java.awt.event.MouseAdapter() {
-		            public void mouseEntered(java.awt.event.MouseEvent evt) {
-		                switchButton.setBackground(new Color(100, 149, 237)); // Change au survol (bleu clair)
-		            }
-		            public void mouseExited(java.awt.event.MouseEvent evt) {
-		                switchButton.setBackground(new Color(70, 130, 180)); // Rétablir la couleur d'origine
-		            }
-		        });
-		        
-		        switchButton.addActionListener(e -> {
-		            // Switch to the next panel
-		            cardLayout.next(cardPanel);
-
-		            // Move the button to the top
-		            moveButton();
-		        });
-
-		        // Create a JPanel for the button, and initially add the button to the SOUTH
-		        buttonPanel = new JPanel();
-		        buttonPanel.setBackground(Color.pink);
-		        buttonPanel.setLayout(new BoxLayout(buttonPanel, BoxLayout.Y_AXIS)); // Vertical alignment
-		        buttonPanel.add(Box.createVerticalGlue());  // This will push the button towards the center
-		        buttonPanel.add(switchButton);
-		        buttonPanel.add(Box.createVerticalGlue());  // This will push the button towards the center
-		        add(buttonPanel, BorderLayout.EAST);  // Initially add to the left side
+		    
 		    }
-
-		    // Method to move the button to the top
-		    private void moveButton() {
-		        // Remove the button from its current position
-		        remove(buttonPanel);
-		        
-		        // Add the button to the top (north) of the panel
-		        if ( east==true ) {
-		        add(buttonPanel, BorderLayout.WEST);
-		        east=false;
-		        }
-		        else {
-					add(buttonPanel,BorderLayout.EAST);
-					east=true;
-				}
-		        // Revalidate and repaint the panel to apply the changes
-		        revalidate();
-		        repaint();
-		    }
-		
 	   
 		
-	 // Method to create the JPanel with 5 placeholders for images
-	    public JPanel createImage(int firstFive)  {
+	 // Method to create the JPanel with images taken from the API
+	    public JPanel createImage()  {
 	    	 JPanel panel = new JPanel();
-	    	 panel.setBackground(Color.pink); // Midnight Blue
-	    	 panel.setLayout(new BoxLayout(panel, BoxLayout.X_AXIS));
+	    	 panel.setBackground(Color.pink); 
+	    	 panel.setLayout(new GridLayout(0,5,0,30));
+	    	 panel.setBorder(BorderFactory.createEmptyBorder(20,70, 0, 0));  // 20px at the top, 70 px left
 	    	 
-	    	 panel.add(Box.createHorizontalStrut(50));
+	    	 
 
 
 	        // Create 5 placeholders with image and text
-	        for (int i = 0; i < 5; i++) {
-	            // Placeholder JPanel for image + description
+	        for (int i = 0; i < 20; i++) {
+	            // Placeholder JPanel for image + name
 	            JPanel placeholderPanel = new JPanel();
 	            placeholderPanel.setBackground(Color.pink);
 	            placeholderPanel.setLayout(new BoxLayout(placeholderPanel, BoxLayout.Y_AXIS)); // Vertical alignment
@@ -144,7 +117,7 @@ import fr.tse.fise2.api.ApiHomeRecommandation.ImageData;
 	            JLabel imageLabel = new JLabel();
 	            URI imageUrl = null;
 	            // Load and scale the image to match the preferred size of the JLabel
-	            try { imageUrl = new URI(imagesAPI.get(i+firstFive).getImageUrl());
+	            try { imageUrl = new URI(imagesAPI.get(i).getImageUrl());
 	            
 	            } 
 	            catch(URISyntaxException e) {
@@ -162,11 +135,12 @@ import fr.tse.fise2.api.ApiHomeRecommandation.ImageData;
 	            Image scaledImg = img.getScaledInstance(200, 300, Image.SCALE_SMOOTH);  // Scale the image to 300x500 (adjust size here)
 	            imageLabel.setIcon(new ImageIcon(scaledImg));  // Set the scaled image as the icon
 
-	            imageLabel.setPreferredSize(new Dimension(200, 300)); // Ensure the placeholder is 300x500
+	            imageLabel.setPreferredSize(new Dimension(200, 300)); 
 	            imageLabel.setBorder(BorderFactory.createLineBorder(Color.RED));// Border for the image
 	            
 	            }
 	            catch (MalformedURLException e) {
+	            	
 	            	// Handle the exception if the URL is malformed
 	                System.out.println("Error: The URL provided is malformed.");
 	                e.printStackTrace();  // Optionally print the stack trace for debugging
@@ -199,13 +173,45 @@ import fr.tse.fise2.api.ApiHomeRecommandation.ImageData;
 	            // Add the placeholder panel to the main panel
 	            panel.add(placeholderPanel);
 	            
-	         // Add a horizontal gap between the placeholders
-	            if (i < 4) {  // To avoid adding extra space after the last placeholder
-	                panel.add(Box.createHorizontalStrut(100));  // Creates a horizontal space of 20px
-	            }
 	        }
 
 	        return panel;
 	    }
+	    
+	    
+	    // method to call the API and get URL and name of issues
+	    public List<ImageData> GetImagesAPI() {
+	    	
+	        List<ImageData> images = new ArrayList<>();
+	        try {
+	            ApiClient apiClient = new ApiClient();
+
+	            // Envoyer une requête de test à l'API
+	            String endpoint = "issues";
+	            String queryParams = "sort=date_last_updated:desc&limit=20"; // Limiter la réponse à 10 résultats
+	            JsonNode response = apiClient.sendRequest(endpoint, queryParams);
+
+	            JsonNode results = response.get("results");
+
+	            for (int i = 0; i < 20; i++) {
+	                JsonNode numeroTemp = results.get(i);
+	                
+	                // Access the "name" field (String)
+	                String name = numeroTemp.get("name").asText();
+	                
+	                // Access the "image" field (JsonNode, which is a nested object)
+	                JsonNode imageNode = numeroTemp.get("image");
+	                String imageUrl = imageNode.get("small_url").asText();
+	                
+	                // Create ImageData object and add it to the list
+	                images.add(new ImageData(name, imageUrl));
+	            }
+
+	        } catch (ApiException e) {
+	            e.printStackTrace();
+	        }
+	        return images;
+	    }
+
 
 	}
