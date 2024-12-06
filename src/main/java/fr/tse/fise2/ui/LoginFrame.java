@@ -11,6 +11,7 @@ public class LoginFrame extends JFrame {
     private final CardLayout cardLayout;
     private final JPanel cards;
     private final DatabaseManager dbManager;
+    public static User loggedInUser;
 
     // Composants Login
     private JTextField loginUsernameField;
@@ -150,7 +151,9 @@ public class LoginFrame extends JFrame {
                 if (dbManager.validateUser(conn, username, password)) {
                     loginMessageLabel.setForeground(Color.GREEN);
                     loginMessageLabel.setText("Connexion réussie!");
-                    // TODO: Gérer la connexion réussie
+                    // Gérer la connexion réussie : Stocker l'utilisateur connecté
+                    User user = dbManager.getUserByUsername(conn, username);
+                    loggedInUser = user; 
                     dispose();
                 } else {
                     loginMessageLabel.setText("Nom d'utilisateur ou mot de passe incorrect");
@@ -196,4 +199,21 @@ public class LoginFrame extends JFrame {
             registerMessageLabel.setText("Erreur lors de l'inscription: " + ex.getMessage());
         }
     }
+
+    // Méthode pour obtenir l'utilisateur connecté
+    public static User getLoggedInUser() {
+        return loggedInUser;
+    }
+
+    public static String getLoggedInUsername() {
+        return loggedInUser != null ? loggedInUser.getUsername() : null;  // Retourne le nom d'utilisateur si un utilisateur est connecté, null sinon.
+    }
+
+    public static boolean isUserLoggedIn() {
+        return loggedInUser != null; // Retourne true si un utilisateur est connecté, false sinon.
+    }
+    
+
+
+
 }
