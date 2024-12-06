@@ -19,6 +19,7 @@ import java.net.URL;
 
 public class CharacterTile extends JPanel {
     public CharacterTile(CharacterInfo character) {
+
         setLayout(new BorderLayout());
         setBorder(BorderFactory.createLineBorder(Color.GRAY, 1)); // Bordure pour chaque vignette
 
@@ -43,6 +44,7 @@ public class CharacterTile extends JPanel {
                 System.out.println("Opening character details for: " + character.getHeroName());
             }
         });
+        imageButton.setToolTipText(character.getShortDescription()); 
         add(imageButton, BorderLayout.CENTER);
 
         // Partie inférieure : Nom et tag dans une grille
@@ -60,6 +62,7 @@ public class CharacterTile extends JPanel {
                 System.out.println("Opening character details for: " + character.getHeroName());
             }
         });
+        nameButton.setToolTipText(character.getHeroName()); 
         bottomPanel.add(nameButton);
 
         // Ligne 2 : Tag "Personnage"

@@ -2,13 +2,28 @@ package fr.tse.fise2.ui;
 
 import javax.swing.*;
 
+import fr.tse.fise2.model.BoutonBibliotheque;
+import fr.tse.fise2.model.BoutonFavoris;
+import fr.tse.fise2.model.BoutonListeAchats;
 import fr.tse.fise2.model.ComicInfo;
 
 import java.awt.*;
 import java.net.URL;
 
-public class ComicTile extends JPanel {
+/*
+ * Classe ComicTile
+ * Cette classe permet de créer des vignettes pour les comics.
+ * Elle peut servir de modèle pour toutes les vignettes à afficher.
+ * 
+ *  @autor Lauriane TUTALAMO
+ */
+
+ public class ComicTile extends JPanel {
     public ComicTile(ComicInfo comic) {
+        boolean userConnected = LoginFrame.isUserLoggedIn(); // Vérifier si un utilisateur est connecté
+        int btnWidth=30;
+        int btnHeight=30;
+
         setLayout(new BorderLayout());
         setBorder(BorderFactory.createLineBorder(Color.GRAY, 1)); // Bordure pour chaque vignette
 
@@ -32,9 +47,9 @@ public class ComicTile extends JPanel {
         });
         add(imageButton, BorderLayout.CENTER);
 
-        // Partie inférieure : Nom du comic et tag "Comic" dans une grille
+        // Partie inférieure : Nom du comic et section en deux colonnes
         JPanel bottomPanel = new JPanel();
-        bottomPanel.setLayout(new GridLayout(2, 1)); // 2 lignes : Nom du comic + Tag
+        bottomPanel.setLayout(new GridLayout(2, 1, 5, 5)); // Deux lignes : Nom (1ère ligne), Section (2e ligne)
 
         // Ligne 1 : Nom du comic
         JButton nameButton = new JButton(comic.getName());
@@ -43,54 +58,73 @@ public class ComicTile extends JPanel {
         nameButton.addActionListener(e -> {
             System.out.println("Opening comic details for: " + comic.getName());
         });
-        bottomPanel.add(nameButton);
+        nameButton.setToolTipText(comic.getName()); 
+        bottomPanel.add(nameButton); // Ajouter le nom à la première ligne
 
-        // Ligne 2 : Tag "Comic"
+        // Ligne 2 : Divisée en deux colonnes (tag et boutons)
+        JPanel tagAndButtonsPanel = new JPanel(new GridLayout(1, 2, 10, 0)); // Une ligne, deux colonnes
+        tagAndButtonsPanel.setBackground(Color.BLACK); 
+
+        // Colonne 1 : Tag "Comic"
         JPanel tagPanel = new JPanel();
         tagPanel.setLayout(new FlowLayout(FlowLayout.LEFT)); // Disposition de gauche pour l'icône
         tagPanel.setBackground(Color.BLACK); // Couleur de fond pour différencier le tag
 
-        // Charger l'image du tag à partir du classpath
+        // Ajouter l'icône du tag
         JLabel tagIcon = new JLabel();
         try {
-            // Charger l'icône du tag depuis le classpath
             URL tagImageUrl = getClass().getClassLoader().getResource("images/tagcomic.jpg");
             if (tagImageUrl != null) {
                 ImageIcon tagImage = new ImageIcon(tagImageUrl);
-                // Redimensionner l'image du tag
-                Image scaledTagImage = tagImage.getImage().getScaledInstance(20, 20, Image.SCALE_SMOOTH); // Ajustez la taille ici
-                tagIcon.setIcon(new ImageIcon(scaledTagImage)); // Affecter l'image redimensionnée
+                Image scaledTagImage = tagImage.getImage().getScaledInstance(20, 20, Image.SCALE_SMOOTH);
+                tagIcon.setIcon(new ImageIcon(scaledTagImage));
             } else {
-                tagIcon.setText("Image manquante"); // Si l'image n'est pas trouvée
+                tagIcon.setText("Image manquante");
             }
         } catch (Exception e) {
-            tagIcon.setText("Image manquante"); // Si l'image n'est pas trouvée
+            tagIcon.setText("Image manquante");
         }
 
-        // Ajouter l'icône et le label "Comic" dans le panneau
         JLabel tagLabel = new JLabel("Comic");
         tagLabel.setForeground(Color.white);
+        tagLabel.setFont(new Font("Arial", Font.BOLD, 16));
         tagPanel.add(tagIcon);
         tagPanel.add(tagLabel);
-        bottomPanel.add(tagPanel);
 
-        // Ajouter le panneau inférieur à SOUTH
+        tagAndButtonsPanel.add(tagPanel); // Ajouter le tag dans la première colonne
+
+        // Colonne 2 : Boutons alignés horizontalement
+        JPanel buttonsPanel = new JPanel();
+        buttonsPanel.setLayout(new FlowLayout(FlowLayout.RIGHT, 5, 5)); // Disposition horizontale pour les boutons
+        buttonsPanel.setBackground(Color.BLACK);
+
+        // Si l'utilisateur est connecté, afficher les boutons
+        if (userConnected) {
+            // Bouton "Favoris" (F)
+            BoutonFavoris boutonFavoris = new BoutonFavoris(comic);
+            boutonFavoris.setPreferredSize(new Dimension(btnWidth, btnHeight)); // Taille ajustée
+            boutonFavoris.setToolTipText("Ajouter aux Favoris");
+            buttonsPanel.add(boutonFavoris);
+
+            // Bouton "Bibliothèque" (B)
+            BoutonBibliotheque boutonBibliotheque = new BoutonBibliotheque(comic);
+            boutonBibliotheque.setPreferredSize(new Dimension(btnWidth, btnHeight)); // Taille ajustée
+            boutonBibliotheque.setToolTipText("Ajouter à la Bibliothèque");
+            buttonsPanel.add(boutonBibliotheque);
+
+            // Bouton "Achat" (A)
+            BoutonListeAchats boutonAchat = new BoutonListeAchats(comic);
+            boutonAchat.setPreferredSize(new Dimension(btnWidth, btnHeight)); // Taille ajustée
+            boutonAchat.setToolTipText("Ajouter à la Liste d'Achats");
+            buttonsPanel.add(boutonAchat);
+        }
+
+        tagAndButtonsPanel.add(buttonsPanel); // Ajouter les boutons dans la deuxième colonne
+
+        // Ajouter la deuxième ligne au panneau inférieur
+        bottomPanel.add(tagAndButtonsPanel);
+
+        // Ajouter le panneau inférieur à la vignette
         add(bottomPanel, BorderLayout.SOUTH);
-
-        // *** Partie des boutons supplémentaires (classes à part à implémenter) ***
-
-        // Ajouter le bouton "Voir les détails"
-        // ViewDetailsButton viewDetailsButton = new ViewDetailsButton(comic);
-        // bottomPanel.add(viewDetailsButton);
-
-        // Ajouter le bouton "Ajouter à la bibliothèque"
-        // AddToLibraryButton addToLibraryButton = new AddToLibraryButton(comic);
-        // bottomPanel.add(addToLibraryButton);
-
-        // Ajouter le bouton "Partager"
-        // ShareButton shareButton = new ShareButton(comic);
-        // bottomPanel.add(shareButton);
-
-        // Vous pouvez remplacer ces commentaires par l'implémentation des classes ViewDetailsButton, AddToLibraryButton, et ShareButton quand vous le souhaitez.
     }
 }
