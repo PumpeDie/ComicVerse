@@ -2,7 +2,7 @@ package fr.tse.fise2.ui.demo;
 
 import fr.tse.fise2.model.ComicInfo;
 import fr.tse.fise2.ui.LoginFrame;
-import fr.tse.fise2.ui.ComicTile;
+import fr.tse.fise2.ui.components.ComicTile;
 import fr.tse.fise2.model.User;
 
 import javax.swing.*;

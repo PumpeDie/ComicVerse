@@ -1,11 +1,10 @@
-package fr.tse.fise2.ui;
+package fr.tse.fise2.ui.components;
 
 import javax.swing.*;
 
-import fr.tse.fise2.model.BoutonBibliotheque;
-import fr.tse.fise2.model.BoutonFavoris;
-import fr.tse.fise2.model.BoutonListeAchats;
 import fr.tse.fise2.model.ComicInfo;
+import fr.tse.fise2.ui.LoginFrame;
+import fr.tse.fise2.ui.components.ComicButton.ButtonType;
 
 import java.awt.*;
 import java.net.URL;
@@ -108,19 +107,19 @@ import java.net.URL;
         // Si l'utilisateur est connecté, afficher les boutons
         if (userConnected) {
             // Bouton "Favoris" (F)
-            BoutonFavoris boutonFavoris = new BoutonFavoris(comic);
+            ComicButton boutonFavoris = new ComicButton(comic, ButtonType.FAVORITE);
             boutonFavoris.setPreferredSize(new Dimension(btnWidth, btnHeight)); // Taille ajustée
             boutonFavoris.setToolTipText("Ajouter aux Favoris");
             buttonsPanel.add(boutonFavoris);
 
             // Bouton "Bibliothèque" (B)
-            BoutonBibliotheque boutonBibliotheque = new BoutonBibliotheque(comic);
+            ComicButton boutonBibliotheque = new ComicButton(comic, ButtonType.LIBRARY);
             boutonBibliotheque.setPreferredSize(new Dimension(btnWidth, btnHeight)); // Taille ajustée
             boutonBibliotheque.setToolTipText("Ajouter à la Bibliothèque");
             buttonsPanel.add(boutonBibliotheque);
 
             // Bouton "Achat" (A)
-            BoutonListeAchats boutonAchat = new BoutonListeAchats(comic);
+            ComicButton boutonAchat = new ComicButton(comic, ButtonType.WISHLIST);
             boutonAchat.setPreferredSize(new Dimension(btnWidth, btnHeight)); // Taille ajustée
             boutonAchat.setToolTipText("Ajouter à la Liste d'Achats");
             buttonsPanel.add(boutonAchat);

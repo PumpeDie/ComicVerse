@@ -2,6 +2,8 @@ package fr.tse.fise2.ui;
 
 import fr.tse.fise2.model.ComicInfo;
 import fr.tse.fise2.model.User;
+import fr.tse.fise2.ui.components.ComicTile;
+
 import java.util.List;
 
 import org.junit.jupiter.api.BeforeEach;
