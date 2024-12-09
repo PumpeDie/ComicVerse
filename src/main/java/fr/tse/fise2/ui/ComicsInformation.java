@@ -1,131 +1,171 @@
 package fr.tse.fise2.ui;
+
+import fr.tse.fise2.exception.CharacterDisplayException;
+import fr.tse.fise2.model.ComicInfo;
+
 import javax.swing.*;
 import java.awt.*;
-import java.io.IOException;
 import java.net.URL;
+import java.io.File;
+import java.io.IOException;
 import javax.imageio.ImageIO;
+
+import java.util.Objects;
+import java.util.logging.FileHandler;
+import java.util.logging.Logger;
+import java.util.logging.SimpleFormatter;
+
 
 /** This class is used to display the information of a comic book chosen by the user.
  * The JLabel displays the title of the comic book and the JTextArea displays the information of the comic book.
  * The information displayed are the title, the authors, the publication date, the genre, the associated image, a mark and a synopsis.
+ *
+ *@author Luc SHANG
  */
 
 
 public class ComicsInformation extends JPanel {
-    public ComicsInformation() {
+    private static final Logger LOGGER = Logger.getLogger(CharactersInformation.class.getName());
+    private static final int MAX_IMAGE_WIDTH = 500;
+    private static final int MAX_IMAGE_HEIGHT = 600;
+    
+    private final ComicInfo comic;
+    private final JPanel rightPanel;
+    private final JPanel leftPanel;
+
+        // Initialisation du logger
+    static {
+        try {
+            // Créez le dossier log s'il n'existe pas
+            File logDir = new File("./logs");
+            if (!logDir.exists()) {
+                logDir.mkdir();
+            }
+
+            // Configurez le FileHandler pour enregistrer les logs dans un fichier
+            FileHandler fileHandler = new FileHandler("./logs/ComicsInformation.log", true);
+            fileHandler.setFormatter(new SimpleFormatter());
+            LOGGER.addHandler(fileHandler);
+            LOGGER.config("Logger initialisé avec succès.");
+        } catch (IOException e) {
+            LOGGER.severe("Erreur lors de la configuration du FileHandler : " + e.getMessage());
+        }
+    }
+
+
+    public ComicsInformation(ComicInfo comic) {
+        this.comic = Objects.requireNonNull(comic, "Comic cannot be null");
+        LOGGER.info("Création panneau pour: " + comic.getName());
 
         // Mise en place du panel principal avec BorderLayout
         setLayout(new BorderLayout());
+        this.rightPanel = createRightPanel();
+        this.leftPanel = createLeftPanel();
 
+        // JsplitPnae pour séparer les 2 panels
+        configureSplitPane();
+    }
 
-        // panel droite pour les informations des comics
-        JPanel rightPanel = new JPanel();
-        rightPanel.setLayout(new BoxLayout(rightPanel, BoxLayout.Y_AXIS));
-        rightPanel.setBackground(Color.BLACK); 
-
-        // ajout des informations des comics, à modifier pour les rendre dynamiques
-        JLabel titleLabel = new JLabel("Title: Example Comic");
-        titleLabel.setForeground(Color.WHITE); 
-        JLabel authorsLabel = new JLabel("Authors: John Doe, Jane Doe");
-        authorsLabel.setForeground(Color.WHITE); 
-        JLabel publicationDateLabel = new JLabel("Publication Date: 2023-01-01");
-        publicationDateLabel.setForeground(Color.WHITE); 
-        JLabel genreLabel = new JLabel("Genre: Action");
-        genreLabel.setForeground(Color.WHITE); 
-        JLabel markLabel = new JLabel("Mark: 4.5/5");
-        markLabel.setForeground(Color.WHITE); 
-        JTextArea synopsisTextArea = new JTextArea("Synopsis: This is an example synopsis of the comic book.");
-        synopsisTextArea.setLineWrap(true);
-        synopsisTextArea.setWrapStyleWord(true);
-        synopsisTextArea.setEditable(false);
-        synopsisTextArea.setBackground(Color.BLACK); 
-        synopsisTextArea.setForeground(Color.WHITE); 
-
-        // Utilisation de GridBagLayout pour un espacement équitable
-        rightPanel.setLayout(new GridBagLayout());
+    private JPanel createRightPanel() {
+        JPanel panel = new JPanel(new GridBagLayout());
+        panel.setBackground(Color.BLACK);
+        
         GridBagConstraints gbc = new GridBagConstraints();
-        gbc.insets = new Insets(5, 5, 5, 5); // Marges entre les composants
+        gbc.insets = new Insets(5, 5, 5, 5);    // Marges entre les composants
         gbc.fill = GridBagConstraints.HORIZONTAL;
         gbc.weightx = 1.0;
+        
+        addInfoComponent(panel, "Title: " + comic.getName(), gbc, 0, 0.1);
+        addInfoComponent(panel, "Aliases: " + comic.getAliases(), gbc, 1, 0.1);
+        addInfoComponent(panel, "Character Credits: " + comic.getCharacterCredits(), gbc, 2, 0.1);
+        addInfoComponent(panel, "Publication Date: " + comic.getAliases(), gbc, 3, 0.1);
+        addInfoComponent(panel, "Detail Url:" + comic.getApiDetailUrl(), gbc, 4, 0.1);
 
-        // Ajout des composants au panel droit
-        gbc.gridx = 0;
-        gbc.gridy = 0;
-        gbc.weighty = 0.1; // Permet aux labels de prendre 10% de l'espace vertical
-        rightPanel.add(titleLabel, gbc);
-
-        gbc.gridy = 1;
-        rightPanel.add(authorsLabel, gbc);
-
-        gbc.gridy = 2;
-        rightPanel.add(publicationDateLabel, gbc);
-
-        gbc.gridy = 3;
-        rightPanel.add(genreLabel, gbc);
-
-        gbc.gridy = 4;
-        rightPanel.add(markLabel, gbc);
-
-        // Ajout du synopsis qui prend la moitié inférieure du panneau
+        // Ajout d'une description qui prend la moitié inférieure du panneau
+        JTextArea descriptionArea = new JTextArea("Description: " + comic.getDeck());
+        descriptionArea.setLineWrap(true);
+        descriptionArea.setWrapStyleWord(true);
+        descriptionArea.setEditable(false);
+        descriptionArea.setBackground(Color.BLACK); 
+        descriptionArea.setForeground(Color.WHITE); 
         gbc.gridy = 5;
         gbc.weighty = 0.5; // Permet au synopsis de prendre 50% de l'espace vertical
         gbc.fill = GridBagConstraints.BOTH;
-        rightPanel.add(new JScrollPane(synopsisTextArea), gbc);
+        panel.add(new JScrollPane(descriptionArea), gbc);
+        
+        return panel;
+    }
 
-        // Panel gauche pour l'image
-        JPanel leftPanel = new JPanel();
-        leftPanel.setLayout(new BoxLayout(leftPanel, BoxLayout.Y_AXIS));
-        leftPanel.setBackground(Color.BLACK); 
+    private void addInfoComponent(JPanel panel, String text, GridBagConstraints gbc, int gridy, double weighty) {
+        gbc.gridy = gridy;
+        gbc.weighty = weighty;
+        JLabel label = new JLabel(text);
+        label.setForeground(Color.WHITE);
+        panel.add(label, gbc);
+    }
+
+    private JPanel createLeftPanel() {
+        JPanel panel = new JPanel();
+        panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
+        panel.setBackground(Color.BLACK);
+        
+        try {
+            JLabel imageLabel = loadImage(comic.getImageUrl());
+            panel.add(imageLabel);
+        } catch (CharacterDisplayException e) {
+            LOGGER.warning(e.getMessage());
+            panel.add(createErrorLabel());
+        }
+        
+        return panel;
+    }
+
+    private JLabel loadImage(String imageUrl) throws CharacterDisplayException {
         JLabel imageLabel = new JLabel();
         try {
-            URL imageUrl = getClass().getResource("/images/...jpg"); // Remplacer ... par le nom de l'image dans resources
-            if (imageUrl != null) {
-            Image image = ImageIO.read(imageUrl);
-            // Get image dimensions
-            int imageWidth = image.getWidth(null);
-            int imageHeight = image.getHeight(null);
-            
-            // Maximum dimensions for the image
-            int maxWidth = 500;
-            int maxHeight = 600;
-            
-            // Calculate scaling if image is too large
-            if (imageWidth > maxWidth || imageHeight > maxHeight) {
-                double scale = Math.min((double)maxWidth/imageWidth, (double)maxHeight/imageHeight);
-                int scaledWidth = (int)(imageWidth * scale);
-                int scaledHeight = (int)(imageHeight * scale);
-                image = image.getScaledInstance(scaledWidth, scaledHeight, Image.SCALE_SMOOTH);
-            }
-            
-            imageLabel.setIcon(new ImageIcon(image));
-            } else {
-            imageLabel.setText("Image not found in resources");
-            }
+            URL url = new URL(imageUrl);
+            Image image = ImageIO.read(url);
+            Image scaledImage = scaleImage(image);
+            imageLabel.setIcon(new ImageIcon(scaledImage));
         } catch (IOException e) {
-            e.printStackTrace();
-            imageLabel.setText("Image not available");
+            throw new CharacterDisplayException("Image loading failed", e);
         }
-        leftPanel.add(imageLabel);
-
-        // JSplitPane pour séparer les deux panels
-        JSplitPane splitPane = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, leftPanel, rightPanel);
-        splitPane.setDividerLocation(500); // Position fixe du diviseur à la largeur max du leftPanel
-        splitPane.setResizeWeight(0.5); // 50% pour le panel gauche
-        splitPane.setDividerSize(0); // Cache le diviseur
-
-        // Ajout du JSplitPane au panel principal
-        add(splitPane, BorderLayout.CENTER);
+        return imageLabel;
+    }
+    private Image scaleImage(Image image) {
+        int width = image.getWidth(null);
+        int height = image.getHeight(null);
+        
+        if (width > MAX_IMAGE_WIDTH || height > MAX_IMAGE_HEIGHT) {
+            double scale = Math.min((double)MAX_IMAGE_WIDTH/width, 
+                                  (double)MAX_IMAGE_HEIGHT/height);
+            return image.getScaledInstance(
+                (int)(width * scale),
+                (int)(height * scale),
+                Image.SCALE_SMOOTH
+            );
+        }
+        return image;
     }
 
-    // je mets un main pour tester le panel mais il faudra l'enlever pour l'intégrer dans le projet
-    public static void main(String[] args) {
-        SwingUtilities.invokeLater(() -> {
-            JFrame frame = new JFrame("Comic Information");
-            frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-            frame.setSize(1000, 700);
-            frame.setLocationRelativeTo(null); // centre la fenetre au milieu de l'ecran
-            frame.add(new ComicsInformation());
-            frame.setVisible(true);
-        });
-    }
+        private JLabel createErrorLabel() {
+            JLabel label = new JLabel("Image not available");
+            label.setForeground(Color.RED);
+            return label;
+        }
+
+        private void configureSplitPane() {
+            JSplitPane splitPane = new JSplitPane(
+                JSplitPane.HORIZONTAL_SPLIT,
+                leftPanel,
+                rightPanel
+            );
+            splitPane.setDividerLocation(MAX_IMAGE_WIDTH);  // Position fixe du diviseur à la largeur max du leftPanel
+            splitPane.setResizeWeight(0.5);             // 50% pour le panel gauche
+            splitPane.setDividerSize(0);                // Cache le diviseur
+            
+            // Ajout du JSplitPane au panel principal
+            add(splitPane, BorderLayout.CENTER);
+    
+}
 }
