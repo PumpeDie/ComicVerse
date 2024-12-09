@@ -118,19 +118,5 @@ public class CharactersInformation extends JPanel {
         add(splitPane, BorderLayout.CENTER);
 }
 
-public static void main(String[] args) {
-    JFrame frame = new JFrame("Character Information");
-    frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-    frame.setSize(1000, 800);
 
-    // Example character info
-    CharacterInfo character = new CharacterInfo("Spider-Man", "Peter Parker", "Spidey, Web-Slinger",
-            "https://example.com/spiderman.jpg", "1962-08-15",
-            "Bitten by a radioactive spider, Peter Parker now has spider-like abilities.", 1000,
-            "Marvel Comics", "https://example.com/marvel.jpg");
-
-    CharactersInformation panel = new CharactersInformation(character);
-    frame.add(panel);
-    frame.setVisible(true);
-}
 }
