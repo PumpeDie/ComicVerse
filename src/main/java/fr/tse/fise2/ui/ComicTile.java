@@ -10,16 +10,24 @@ import fr.tse.fise2.model.ComicInfo;
 import java.awt.*;
 import java.net.URL;
 
-/*
+/**
  * Classe ComicTile
  * Cette classe permet de créer des vignettes pour les comics.
  * Elle peut servir de modèle pour toutes les vignettes à afficher.
  * 
- *  @autor Lauriane TUTALAMO
+ * @autor Lauriane TUTALAMO
  */
-
  public class ComicTile extends JPanel {
+    private final ComicInfo comic;
+    private final JButton nameButton;
+    private final JPanel buttonsPanel;
+
     public ComicTile(ComicInfo comic) {
+        this.comic = comic;
+        this.nameButton =  new JButton(comic.getName());
+        this.buttonsPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT, 5, 5));
+        this.buttonsPanel.setBackground(Color.BLACK);
+
         boolean userConnected = LoginFrame.isUserLoggedIn(); // Vérifier si un utilisateur est connecté
         int btnWidth=30;
         int btnHeight=30;
@@ -59,7 +67,7 @@ import java.net.URL;
             System.out.println("Opening comic details for: " + comic.getName());
         });
         nameButton.setToolTipText(comic.getName()); 
-        bottomPanel.add(nameButton); // Ajouter le nom à la première ligne
+        bottomPanel.add(this.nameButton); // Ajouter le nom à la première ligne
 
         // Ligne 2 : Divisée en deux colonnes (tag et boutons)
         JPanel tagAndButtonsPanel = new JPanel(new GridLayout(1, 2, 10, 0)); // Une ligne, deux colonnes
@@ -94,9 +102,8 @@ import java.net.URL;
         tagAndButtonsPanel.add(tagPanel); // Ajouter le tag dans la première colonne
 
         // Colonne 2 : Boutons alignés horizontalement
-        JPanel buttonsPanel = new JPanel();
-        buttonsPanel.setLayout(new FlowLayout(FlowLayout.RIGHT, 5, 5)); // Disposition horizontale pour les boutons
-        buttonsPanel.setBackground(Color.BLACK);
+        this.buttonsPanel.setLayout(new FlowLayout(FlowLayout.RIGHT, 5, 5)); // Disposition horizontale pour les boutons
+        this.buttonsPanel.setBackground(Color.BLACK);
 
         // Si l'utilisateur est connecté, afficher les boutons
         if (userConnected) {
@@ -119,12 +126,30 @@ import java.net.URL;
             buttonsPanel.add(boutonAchat);
         }
 
-        tagAndButtonsPanel.add(buttonsPanel); // Ajouter les boutons dans la deuxième colonne
+        tagAndButtonsPanel.add(this.buttonsPanel); // Ajouter les boutons dans la deuxième colonne
 
         // Ajouter la deuxième ligne au panneau inférieur
         bottomPanel.add(tagAndButtonsPanel);
 
         // Ajouter le panneau inférieur à la vignette
         add(bottomPanel, BorderLayout.SOUTH);
+    }
+
+    // Getters pour les tests unitaires
+    public String getComicName() {
+        return comic.getName();
+    }
+
+    public JButton getNameButton() {
+        return nameButton;
+    }
+
+    // Vérifier si la vignette contient un panneau de boutons
+    public boolean hasButtonsPanel() {
+        return buttonsPanel != null && buttonsPanel.getComponentCount() > 0;
+    }
+
+    public boolean hasUserButtons() {
+        return buttonsPanel.getComponentCount() > 0; 
     }
 }
