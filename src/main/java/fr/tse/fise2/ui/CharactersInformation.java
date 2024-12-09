@@ -30,9 +30,9 @@ public class CharactersInformation extends JPanel {
         realNameLabel.setForeground(Color.WHITE); 
         JLabel birthLabel = new JLabel("birth: 2023-01-01");
         birthLabel.setForeground(Color.WHITE); 
-        JLabel firstAppearanceLabel = new JLabel("first appearance: 2023-01-01");
+        JLabel firstAppearanceLabel = new JLabel("First appearance: 2023-01-01");
         firstAppearanceLabel.setForeground(Color.WHITE); 
-        JLabel countOfIssueAppeareanceLabel = new JLabel("count of issue appeareance: 1");
+        JLabel countOfIssueAppeareanceLabel = new JLabel("Count of issue appeareance: 1");
         countOfIssueAppeareanceLabel.setForeground(Color.WHITE); 
         JTextArea descriptionTextArea = new JTextArea("Description : This is an example description of the comic book.");
         descriptionTextArea.setLineWrap(true);
