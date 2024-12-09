@@ -4,7 +4,7 @@ import java.awt.*;
 import java.io.IOException;
 import java.net.URL;
 import javax.imageio.ImageIO;
-
+import fr.tse.fise2.model.CharacterInfo;
 /** This class is used to display the information of a comic book chosen by the user.
  * The JLabel displays the title of the comic book and the JTextArea displays the information of the comic book.
  * The information displayed are the title, the authors, the publication date, the genre, the associated image, a mark and a synopsis.
@@ -12,7 +12,10 @@ import javax.imageio.ImageIO;
 
 
 public class CharactersInformation extends JPanel {
-    public CharactersInformation() {
+    
+    // Constructor to display the information of a character
+
+    public CharactersInformation(CharacterInfo character) {
 
         // Mise en place du panel principal avec BorderLayout
         setLayout(new BorderLayout());
@@ -24,17 +27,17 @@ public class CharactersInformation extends JPanel {
         rightPanel.setBackground(Color.BLACK); 
 
         // ajout des informations du personnage, à modifier pour les rendre dynamiques
-        JLabel nameLabel = new JLabel("Name: Example Character");
+        JLabel nameLabel = new JLabel("Name:" + character.getHeroName());
         nameLabel.setForeground(Color.WHITE); 
-        JLabel realNameLabel = new JLabel("Real Name: Example Character");
+        JLabel realNameLabel = new JLabel("Real Name: " + character.getRealName());
         realNameLabel.setForeground(Color.WHITE); 
-        JLabel birthLabel = new JLabel("birth: 2023-01-01");
+        JLabel birthLabel = new JLabel("birth: " + character.getBirthDate());
         birthLabel.setForeground(Color.WHITE); 
-        JLabel firstAppearanceLabel = new JLabel("First appearance: 2023-01-01");
-        firstAppearanceLabel.setForeground(Color.WHITE); 
-        JLabel countOfIssueAppeareanceLabel = new JLabel("Count of issue appeareance: 1");
+        JLabel aliasLabel = new JLabel("First appearance: " + character.getAliases());
+        aliasLabel.setForeground(Color.WHITE); 
+        JLabel countOfIssueAppeareanceLabel = new JLabel("Count of issue appeareance: " + character.getIssueCount());
         countOfIssueAppeareanceLabel.setForeground(Color.WHITE); 
-        JTextArea descriptionTextArea = new JTextArea("Description : This is an example description of the comic book.");
+        JTextArea descriptionTextArea = new JTextArea("Description : " + character.getShortDescription());
         descriptionTextArea.setLineWrap(true);
         descriptionTextArea.setWrapStyleWord(true);
         descriptionTextArea.setEditable(false);
@@ -61,7 +64,7 @@ public class CharactersInformation extends JPanel {
         rightPanel.add(birthLabel, gbc);
 
         gbc.gridy = 3;
-        rightPanel.add(firstAppearanceLabel, gbc);
+        rightPanel.add(aliasLabel, gbc);
 
         gbc.gridy = 4;
         rightPanel.add(countOfIssueAppeareanceLabel, gbc);
@@ -78,7 +81,7 @@ public class CharactersInformation extends JPanel {
         leftPanel.setBackground(Color.BLACK); 
         JLabel imageLabel = new JLabel();
         try {
-            URL imageUrl = getClass().getResource("/images/...jpg"); // Remplacer ... par le nom de l'image dans resources
+            URL imageUrl = new URL(character.getPhotoUrl());
             if (imageUrl != null) {
             Image image = ImageIO.read(imageUrl);
             // Get image dimensions
@@ -98,8 +101,6 @@ public class CharactersInformation extends JPanel {
             }
             
             imageLabel.setIcon(new ImageIcon(image));
-            } else {
-            imageLabel.setText("Image not found in resources");
             }
         } catch (IOException e) {
             e.printStackTrace();
@@ -115,17 +116,21 @@ public class CharactersInformation extends JPanel {
 
         // Ajout du JSplitPane au panel principal
         add(splitPane, BorderLayout.CENTER);
-    }
+}
 
-    // je mets un main pour tester le panel mais il faudra l'enlever pour l'intégrer dans le projet
-    public static void main(String[] args) {
-        SwingUtilities.invokeLater(() -> {
-            JFrame frame = new JFrame("Character Information");
-            frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-            frame.setSize(1000, 700);
-            frame.setLocationRelativeTo(null); // centre la fenetre au milieu de l'ecran
-            frame.add(new CharactersInformation());
-            frame.setVisible(true);
-        });
-    }
+public static void main(String[] args) {
+    JFrame frame = new JFrame("Character Information");
+    frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+    frame.setSize(1000, 800);
+
+    // Example character info
+    CharacterInfo character = new CharacterInfo("Spider-Man", "Peter Parker", "Spidey, Web-Slinger",
+            "https://example.com/spiderman.jpg", "1962-08-15",
+            "Bitten by a radioactive spider, Peter Parker now has spider-like abilities.", 1000,
+            "Marvel Comics", "https://example.com/marvel.jpg");
+
+    CharactersInformation panel = new CharactersInformation(character);
+    frame.add(panel);
+    frame.setVisible(true);
+}
 }
