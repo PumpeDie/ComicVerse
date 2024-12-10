@@ -1,13 +1,17 @@
 package fr.tse.fise2.ui.demo;
+
 import fr.tse.fise2.model.CharacterInfo;
 import fr.tse.fise2.ui.CharactersInformation;
-import javax.swing.JFrame;
-/**
- * This class is used to display the information of a character chosen by the user.
- * The JLabel displays the name of the character and the JTextArea displays the information of the character.
- * The information displayed are the name, the real name, the birth date, the aliases, the count of issue appeareance, the associated image, a mark and a description.
- */
 
+import javax.swing.JFrame;
+
+/**
+ * Classe CharacterInformationDemoTest
+ * Cette classe permet de visualiser les informations d'un personnage pour le design.
+ * Elle pourra être supprimée à long terme.
+ * 
+ * @author Luc SHANG
+ */
 class CharacterInformationDemoTest {
     public static void main(String[] args) {
         JFrame frame = new JFrame("Character Information");
