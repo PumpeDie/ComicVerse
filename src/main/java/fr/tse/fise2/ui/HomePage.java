@@ -146,35 +146,42 @@ public class HomePage extends JPanel {
         add(upperPart, BorderLayout.NORTH);
 
         // Navigation tabs on the left
-        JPanel navigationPanel = new JPanel(new GridBagLayout());
+        JPanel navigationPanel = new JPanel();
+        navigationPanel.setLayout(new BoxLayout(navigationPanel, BoxLayout.Y_AXIS));
         navigationPanel.setBackground(Color.DARK_GRAY); // Set background color
-        navigationPanel.setPreferredSize(new Dimension(200, 600)); // Set preferred size
+        navigationPanel.setPreferredSize(new Dimension(200,600)); // Set preferred size
 
         // Create tab buttons
         JButton tab1Button = createTabButton("À la une");
+        tab1Button.setMaximumSize(new Dimension(Integer.MAX_VALUE, Integer.MAX_VALUE));
+        tab1Button.setBackground(Color.BLACK);
+        tab1Button.setFocusPainted(false);
+        // Allow to stretch both horizontally and vertically
         JButton tab2Button = createTabButton("Pour vous");
+        tab2Button.setMaximumSize(new Dimension(Integer.MAX_VALUE, Integer.MAX_VALUE));
+        tab2Button.setBackground(Color.GRAY);
+        tab2Button.setFocusPainted(false);
         JButton tab3Button = createTabButton("Ma bibliothèque");
+        tab3Button.setMaximumSize(new Dimension(Integer.MAX_VALUE, Integer.MAX_VALUE));
+        tab3Button.setBackground(Color.RED);
+        tab3Button.setFocusPainted(false);//enleve le focus quand on clique sur le bouton
         JButton tab4Button = createTabButton("Favoris");
-        JButton tab5Button = createTabButton("Liste d'achat");
+        tab4Button.setMaximumSize(new Dimension(Integer.MAX_VALUE, Integer.MAX_VALUE)); 
+        tab4Button.setBackground(Color.BLUE);
+        tab4Button.setFocusPainted(false);
+        
+        
 
-        // Add buttons to the navigation panel with GridBagLayout
-        GridBagConstraints gbc = new GridBagConstraints();
-        gbc.fill = GridBagConstraints.HORIZONTAL;
-        gbc.insets = new Insets(10, 0, 10, 0); // Add vertical spacing between buttons
-        gbc.gridx = 0;
-        gbc.weightx = 1.0;
-        gbc.weighty = 1.0;
-
-        gbc.gridy = 0;
-        navigationPanel.add(tab1Button, gbc);
-        gbc.gridy = 1;
-        navigationPanel.add(tab2Button, gbc);
-        gbc.gridy = 2;
-        navigationPanel.add(tab3Button, gbc);
-        gbc.gridy = 3;
-        navigationPanel.add(tab4Button, gbc);
-        gbc.gridy = 4;
-        navigationPanel.add(tab5Button, gbc);
+       
+        navigationPanel.add(tab1Button);
+      
+        navigationPanel.add(tab2Button);
+        
+        navigationPanel.add(tab3Button);
+        
+        navigationPanel.add(tab4Button);
+       
+       
 
         add(navigationPanel, BorderLayout.WEST);
 
@@ -199,7 +206,7 @@ public class HomePage extends JPanel {
         tab2Button.addActionListener(e -> cardLayout.show(contentPanel, "Pour vous"));
         tab3Button.addActionListener(e -> cardLayout.show(contentPanel, "Ma bibliothèque"));
         tab4Button.addActionListener(e -> cardLayout.show(contentPanel, "Favoris"));
-        tab5Button.addActionListener(e -> cardLayout.show(contentPanel, "Liste d'achat"));
+        
     }
 
     private JButton createTabButton(String text) {
