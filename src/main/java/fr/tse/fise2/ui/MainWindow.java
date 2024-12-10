@@ -9,7 +9,7 @@ public class MainWindow extends JFrame {
 	
     public MainWindow() {
         // Set up the window properties
-        setTitle("Comic Catalog Application");
+        setTitle("ComicVERSE");
 
         // Set the window to maximized mode
         setExtendedState(JFrame.MAXIMIZED_BOTH); // Maximize the window
@@ -17,9 +17,7 @@ public class MainWindow extends JFrame {
 
         // Create an instance of HomePage and add it to the frame
         HomePage homePage = new HomePage();
-        add(homePage, BorderLayout.CENTER); // Add HomePage to the center of the window
-        //
-        
+        add(homePage, BorderLayout.CENTER); // Add HomePage to the center of the window      
 
         // Make the window visible
         setVisible(true);

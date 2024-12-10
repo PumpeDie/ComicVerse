@@ -1,35 +1,28 @@
 package fr.tse.fise2.ui;
 
-import java.awt.BorderLayout;
-import java.awt.CardLayout;
-import java.awt.Color;
-import java.awt.Dimension;
-import java.awt.Font;
-import java.awt.FontFormatException;
-import java.awt.GridBagConstraints;
-import java.awt.GridBagLayout;
-import java.awt.Insets;
+import java.awt.*;
+import java.awt.event.*;
 import java.io.File;
 import java.io.IOException;
 
-import javax.swing.Box;
-import javax.swing.BoxLayout;
-import javax.swing.ImageIcon;
-import javax.swing.JButton;
-import javax.swing.JLabel;
-import javax.swing.JPanel;
-import javax.swing.border.EmptyBorder;
-import java.awt.MediaTracker;
+import javax.swing.*;
+import javax.swing.border.*;
 
-import java.awt.Cursor;
-import java.awt.event.MouseAdapter;
-import java.awt.event.MouseEvent;
+import com.formdev.flatlaf.FlatLightLaf;
+
+import fr.tse.fise2.ui.components.RoundedBorder;
+
 
 public class HomePage extends JPanel {
 
     private JPanel contentPanel;
 
+    private JTextField searchBar;
+
     public HomePage() {
+        // Setup FlatLaf
+        FlatLightLaf.setup();
+
         // Set layout manager
         setLayout(new BorderLayout());
 
@@ -42,18 +35,67 @@ public class HomePage extends JPanel {
 
         // Welcome label
         JLabel welcomeLabel = new JLabel("ComicVERSE");
+        Font font = null;
         try {
-            welcomeLabel.setFont(Font.createFont(Font.TRUETYPE_FONT, new File("src/main/resources/fonts/AfacadFlux-ExtraBold.ttf"))
-                        .deriveFont(72f));
+            font = Font.createFont(Font.TRUETYPE_FONT, new File("src/main/resources/fonts/AfacadFlux-ExtraBold.ttf"));
         } catch (FontFormatException | IOException e) {
             e.printStackTrace();
-            welcomeLabel.setFont(new Font("Arial", Font.BOLD, 36)); // Fallback font
         }
+        welcomeLabel.setFont(font.deriveFont(24f)); // Set font size
         welcomeLabel.setBorder(new EmptyBorder(0, 0, 0, 10)); // Add padding to the right of the label
         upperPart.add(welcomeLabel);
 
-        // Add glue to push the login components to the right
+        // Add glue to push the search elements (and later the login elements) to the right
         upperPart.add(Box.createHorizontalGlue());
+
+        // Create a panel to hold the search bar and button
+        JPanel searchBarPanel = new JPanel();
+        searchBarPanel.setLayout(new BoxLayout(searchBarPanel, BoxLayout.X_AXIS));
+        searchBarPanel.setOpaque(false); // Keep the same background as the parent panel
+        int cornerRadius = 30; // Adjust the radius as needed
+        Border roundedBorder = new RoundedBorder(cornerRadius, Color.BLACK);
+        Border paddingBorder = new EmptyBorder(5, 5, 5, 5);
+        Border marginBorder = new EmptyBorder(0, 0, 0, 200);
+        searchBarPanel.setBorder(BorderFactory.createCompoundBorder(
+            marginBorder,
+            BorderFactory.createCompoundBorder(
+                roundedBorder,
+                paddingBorder
+            )
+        ));
+        searchBarPanel.setMaximumSize(new Dimension(500, 70)); // Set maximum size to avoid taking up too much space
+        searchBarPanel.setPreferredSize(new Dimension(500, 70)); // Set preferred size to avoid taking up too much space
+
+        searchBar = new JTextField();
+        searchBar.setOpaque(false);
+        searchBar.setBorder(null); // Remove the default border
+        searchBar.setForeground(Color.BLACK); // Set text color
+        searchBar.setFont(font.deriveFont(14f)); // Set font size
+        searchBar.setMaximumSize(new Dimension(500, 30)); // Set maximum size to avoid taking up too much space
+        searchBar.setPreferredSize(new Dimension(500, 30)); // Set preferred size to avoid taking up too much space
+        searchBarPanel.add(searchBar);
+
+        // Search button with icon
+        ImageIcon LoupeIcon = new ImageIcon("src/main/resources/images/loupe.png");
+        JButton searchButton = new JButton(LoupeIcon);
+        searchButton.setOpaque(false);
+        searchButton.setContentAreaFilled(false);
+        searchButton.setBorderPainted(false);
+        searchButton.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+        searchBarPanel.add(searchButton);
+
+        // Add action listeners
+        searchButton.addActionListener(e -> performSearch());
+        searchBar.addKeyListener(new KeyAdapter() {
+            @Override
+            public void keyPressed(KeyEvent e) {
+                if (e.getKeyCode() == KeyEvent.VK_ENTER) {
+                    performSearch();
+                }
+            }
+        });
+
+        upperPart.add(searchBarPanel);
 
         // Login panel
         JPanel loginPanel = new JPanel();
@@ -146,7 +188,10 @@ public class HomePage extends JPanel {
         contentPanel.add(new JLabel("Content for Ma bibliothèque"), "Ma bibliothèque");
         contentPanel.add(new JLabel("Content for Favoris"), "Favoris");
         contentPanel.add(new JLabel("Content for Liste d'achat"), "Liste d'achat");
+        contentPanel.add(new JLabel ("Content for Résultat de la recherche"), "Résultat de la recherche");
         add(contentPanel, BorderLayout.CENTER);
+
+
 
         // Add action listeners to the buttons to switch content
         CardLayout cardLayout = (CardLayout) contentPanel.getLayout();
@@ -177,5 +222,13 @@ public class HomePage extends JPanel {
         contentPanel.add(newPanel); // Add the new panel
         contentPanel.revalidate();  // Revalidate the layout
         contentPanel.repaint();     // Redraw the panel
+    }
+
+    private void performSearch() {
+        String searchQuery = searchBar.getText().trim();
+        if (!searchQuery.isEmpty()) {
+            // TODO: Implement actual search logic
+            System.out.println("Searching for: " + searchQuery);
+        }
     }
 }
