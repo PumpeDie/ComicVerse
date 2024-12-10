@@ -1,9 +1,15 @@
 package fr.tse.fise2.ui.components;
 
 import fr.tse.fise2.model.ComicInfo;
+import fr.tse.fise2.model.FavoriteManager;
 
 import javax.swing.*;
+
+import java.awt.Image;
+import java.awt.Insets;
 import java.awt.event.ActionListener;
+import java.net.URL;
+
 
 /**
  * Classe ComicButton
@@ -16,28 +22,65 @@ public class ComicButton extends JButton {
 
     private final ComicInfo comic;
     private final ButtonType type;
-    
+    private ImageIcon imageIconNormal;
+    private ImageIcon imageIconClicked;
+
+
+   
     // Enumération des types de boutons
     public enum ButtonType {
-        FAVORITE("Ajouter aux favoris"),
-        LIBRARY("Ajouter à la bibliothèque"),
-        WISHLIST("Ajouter à la liste d'achats");
+        FAVORITE("Ajouter aux favoris","favorite_normal.png","favorite_clicked.png"), //Ajout pour chaque type de bouton , une icône normale et une qui apparait quand on clique dessus
+        LIBRARY("Ajouter à la bibliothèque",null,null),
+        WISHLIST("Ajouter à la liste d'achats",null,null);
 
         private final String label;
+        private final String normalIcon;
+        private final String clickedIcon;
 
-        ButtonType(String label) {
+        ButtonType(String label, String normalIcon, String clickedIcon) {
             this.label = label;
+            this.normalIcon = normalIcon;
+            this.clickedIcon = clickedIcon;
         }
 
         public String getLabel() {
             return label;
         }
+
+        public String getNormalIcon() {
+            return normalIcon;
+        }
+    
+        public String getClickedIcon() {
+            return clickedIcon;
+        }
+    }
+
+    public ButtonType getType() {
+        return this.type;
     }
 
     public ComicButton(ComicInfo comic, ButtonType type) {
         super(type.getLabel());
         this.comic = comic;
         this.type = type;
+
+        if(type.equals(ButtonType.FAVORITE)) {
+            //Pour centrer l'image quand c'est un bouton favoris
+            this.setText(null);
+            this.setMargin(new Insets(0, 0, 0, 0)); 
+        }
+
+        // Charger les icônes dynamiques
+        this.imageIconNormal = loadIcon(type.getNormalIcon());
+        this.imageIconClicked = loadIcon(type.getClickedIcon());
+
+        // Appliquer l'icône initiale
+        if (comic.getInFavorite() == null || comic.getInFavorite()==false) {
+            setIcon(imageIconNormal);  // Icône normale si pas favori
+        } else {
+            setIcon(imageIconClicked); // Icône cliquée si favori
+        }
         
         addActionListener(createActionListener());
     }
@@ -58,9 +101,42 @@ public class ComicButton extends JButton {
         };
     }
 
+    private ImageIcon loadIcon(String iconName) {
+        try {
+            URL iconUrl = getClass().getClassLoader().getResource("images/" + iconName);
+            if (iconUrl != null) {
+                ImageIcon icon = new ImageIcon(iconUrl);
+                Image scaledImage = icon.getImage().getScaledInstance(30, 30, Image.SCALE_SMOOTH);
+                return new ImageIcon(scaledImage);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return null; // Icône par défaut si l'image est introuvable
+    }
+    
+    private void toggleIcon() {
+        if (getIcon() == imageIconNormal) {
+            setIcon(imageIconClicked);
+        } else {
+            setIcon(imageIconNormal);
+        }
+    }
+    
+
     private void handleFavorite() {
-        // Simuler l'ajout du comic aux favoris
-        System.out.println("Le comic " + comic.getName() + " a été ajouté aux favoris.");
+        // Vérifier si le comic est déjà dans les favoris
+        if (FavoriteManager.isFavorite(comic)) {
+            // Si c'est déjà un favori, on le retire
+            FavoriteManager.removeComicFromFavorites(comic); 
+            toggleIcon();
+            System.out.println("Le comic " + comic.getName() + " a été retiré des favoris.");
+        } else {
+            // Sinon, on l'ajoute aux favoris
+            FavoriteManager.addComicToFavorites(comic);
+            toggleIcon();
+            System.out.println("Le comic " + comic.getName() + " a été ajouté aux favoris.");
+        }
     }
 
     private void handleLibrary() {

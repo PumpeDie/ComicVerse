@@ -1,4 +1,4 @@
-package fr.tse.fise2.ui;
+package fr.tse.fise2.ui.components;
 
 import javax.swing.*;
 
