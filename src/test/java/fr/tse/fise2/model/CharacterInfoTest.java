@@ -1,66 +1,63 @@
 package fr.tse.fise2.model;
 
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class CharacterInfoTest {
+    // Constants pour éviter la duplication
+    private static final String HERO_NAME = "Spider-Man";
+    private static final String REAL_NAME = "Peter Parker";
+    private static final String ALIASES = "Spidey";
+    private static final String PHOTO_URL = "http://photo-url.com";
+    private static final String BIRTH_DATE = "12/08/1962";
+    private static final String DESCRIPTION = "A friendly neighborhood Spider-Man.";
+    private static final int ISSUE_COUNT = 200;
+    private static final String PUBLISHER = "Marvel Comics";
+    private static final String PUBLISHER_IMAGE = "http://publisher-image.com";
+
+    private CharacterInfo testCharacter;
+
+    @BeforeEach
+    void setUp() {
+        testCharacter = new CharacterInfo(
+            HERO_NAME, REAL_NAME, ALIASES, PHOTO_URL, 
+            BIRTH_DATE, DESCRIPTION, ISSUE_COUNT, 
+            PUBLISHER, PUBLISHER_IMAGE
+        );
+    }
 
     // Test pour vérifier que les getters renvoient les valeurs correctes
     @Test
     void testCharacterInfoGetters() {
-        // Création d'un objet CharacterInfo
-        CharacterInfo character = new CharacterInfo(
-                "Spider-Man", 
-                "Peter Parker", 
-                "Spidey", 
-                "http://photo-url.com", 
-                "12/08/1962", 
-                "A friendly neighborhood Spider-Man.", 
-                200, 
-                "Marvel Comics", 
-                "http://publisher-image.com"
-        );
-
         // Vérification des valeurs via les getters
-        assertEquals("Spider-Man", character.getHeroName());
-        assertEquals("Peter Parker", character.getRealName());
-        assertEquals("Spidey", character.getAliases());
-        assertEquals("http://photo-url.com", character.getPhotoUrl());
-        assertEquals("12/08/1962", character.getBirthDate());
-        assertEquals("A friendly neighborhood Spider-Man.", character.getShortDescription());
-        assertEquals(200, character.getIssueCount());
-        assertEquals("Marvel Comics", character.getPublisherName());
-        assertEquals("http://publisher-image.com", character.getPublisherImage());
+        assertEquals(HERO_NAME, testCharacter.getHeroName());
+        assertEquals(REAL_NAME, testCharacter.getRealName());
+        assertEquals(ALIASES, testCharacter.getAliases());
+        assertEquals(PHOTO_URL, testCharacter.getPhotoUrl());
+        assertEquals(BIRTH_DATE, testCharacter.getBirthDate());
+        assertEquals(DESCRIPTION, testCharacter.getShortDescription());
+        assertEquals(ISSUE_COUNT, testCharacter.getIssueCount());
+        assertEquals(PUBLISHER, testCharacter.getPublisherName());
+        assertEquals(PUBLISHER_IMAGE, testCharacter.getPublisherImage());
     }
 
     // Test pour vérifier le comportement du toString() quand les valeurs sont non nulles
     @Test
     void testCharacterInfoToString() {
-        CharacterInfo character = new CharacterInfo(
-                "Spider-Man", 
-                "Peter Parker", 
-                "Spidey", 
-                "http://photo-url.com", 
-                "12/08/1962", 
-                "A friendly neighborhood Spider-Man.", 
-                200, 
-                "Marvel Comics", 
-                "http://publisher-image.com"
-        );
-
         String expectedToString = "Character Information:\n" +
                 "----------------------\n" +
-                "Hero Name: Spider-Man\n" +
-                "Real Name: Peter Parker\n" +
-                "Aliases: Spidey\n" +
-                "Photo URL: http://photo-url.com\n" +
-                "Birth Date: 12/08/1962\n" +
-                "Short Description: A friendly neighborhood Spider-Man.\n" +
-                "Issue Count: 200\n" +
-                "Publisher: Marvel Comics\n" +
-                "Publisher Image URL: http://publisher-image.com\n";
-
-        assertEquals(expectedToString, character.toString());
+                "Hero Name: " + HERO_NAME + "\n" +
+                "Real Name: " + REAL_NAME + "\n" +
+                "Aliases: " + ALIASES + "\n" +
+                "Photo URL: " + PHOTO_URL + "\n" +
+                "Birth Date: " + BIRTH_DATE + "\n" +
+                "Short Description: " + DESCRIPTION + "\n" +
+                "Issue Count: " + ISSUE_COUNT + "\n" +
+                "Publisher: " + PUBLISHER + "\n" +
+                "Publisher Image URL: " + PUBLISHER_IMAGE + "\n";
+    
+        assertEquals(expectedToString, testCharacter.toString());
     }
 
     // Test pour vérifier le comportement du toString() quand les valeurs sont nulles
@@ -68,15 +65,9 @@ class CharacterInfoTest {
     void testCharacterInfoToStringWithNullValues() {
         // Création d'un objet CharacterInfo avec des valeurs nulles
         CharacterInfo character = new CharacterInfo(
-                null, 
-                null, 
-                null, 
-                null, 
-                null, 
-                null, 
-                0, 
-                null, 
-                null
+                null, null, null, null, 
+                null, null, 0, 
+                null, null
         );
 
         String expectedToString = "Character Information:\n" +
@@ -98,29 +89,24 @@ class CharacterInfoTest {
     @Test
     void testCharacterInfoWithZeroIssueCount() {
         CharacterInfo character = new CharacterInfo(
-                "Iron Man", 
-                "Tony Stark", 
-                "Shellhead", 
-                "http://ironman-photo-url.com", 
-                "29/05/1963", 
-                "A wealthy businessman and inventor.", 
-                0, 
-                "Marvel Comics", 
-                "http://ironman-publisher-image.com"
+            HERO_NAME, REAL_NAME, ALIASES, PHOTO_URL,
+            BIRTH_DATE, DESCRIPTION, 0,
+            PUBLISHER, PUBLISHER_IMAGE
         );
-
         assertEquals(0, character.getIssueCount());
     }
 
     // Test pour vérifier que la méthode toString() gère correctement les caractères avec des valeurs "vides"
     @Test
     void testCharacterInfoWithEmptyValues() {
-        CharacterInfo character = new CharacterInfo("Hulk", null, null,null,null,null,0,null,null
+        CharacterInfo character = new CharacterInfo(
+            HERO_NAME, null, null, null,
+            null, null, 0,
+            null, null
         );
-
         String expectedToString = "Character Information:\n" +
                 "----------------------\n" +
-                "Hero Name: Hulk\n" +
+                "Hero Name: " + HERO_NAME + "\n" +
                 "Real Name: Inconnu\n" +
                 "Aliases: Aucun alias\n" +
                 "Photo URL: Aucune photo\n" +
@@ -129,7 +115,7 @@ class CharacterInfoTest {
                 "Issue Count: 0\n" +
                 "Publisher: Inconnu\n" +
                 "Publisher Image URL: Aucune image\n";
-
+    
         assertEquals(expectedToString, character.toString());
     }
 }

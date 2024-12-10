@@ -5,13 +5,11 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import javax.swing.*;
 import java.awt.*;
-import java.net.URL;
 import fr.tse.fise2.model.CharacterInfo;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
 class CharacterTileTest {
-
     private CharacterInfo character;
 
     @BeforeEach
