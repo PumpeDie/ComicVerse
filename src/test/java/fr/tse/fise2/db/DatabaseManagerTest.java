@@ -11,29 +11,40 @@ import java.sql.Connection;
 import java.sql.SQLException;
 import java.sql.Statement;
 
+@TestInstance(TestInstance.Lifecycle.PER_METHOD)
 public class DatabaseManagerTest {
     private static final Path DB_PATH = Paths.get("data", "comicvine.db");
     private DatabaseManager dbManager;
 
+    @BeforeAll 
+    static void setUpClass() throws Exception {
+        // S'assurer que la base est supprimée avant tous les tests
+        Files.deleteIfExists(DB_PATH);
+    }
+
     @BeforeEach
     void setUp() throws Exception {
-        Files.deleteIfExists(DB_PATH);
+        // Réinitialiser la connexion pour chaque test
+        if (DatabaseManager.getConnection() != null) {
+            DatabaseManager.closeConnection();
+        }
         dbManager = new DatabaseManager();
         DatabaseManager.initConnection();
     }
 
     @AfterEach
     void tearDown() throws Exception {
+        // Fermer la connexion après chaque test
         DatabaseManager.closeConnection();
     }
 
-    // @Test
-    // void testInitConnection() {
-    //     assertDoesNotThrow(() -> {
-    //         DatabaseManager.initConnection();
-    //         assertTrue(Files.exists(DB_PATH));
-    //     });
-    // }
+    @Test
+    void testInitConnection() {
+        assertDoesNotThrow(() -> {
+            DatabaseManager.initConnection();
+            assertTrue(Files.exists(DB_PATH));
+        });
+    }
 
     @Test
     void testGetConnection() {
@@ -127,12 +138,23 @@ public class DatabaseManagerTest {
     void testValidateUser() {
         assertDoesNotThrow(() -> {
             DatabaseManager.executeInTransaction(connection -> {
-                User newUser = new User("testuser", "password123");
+                // Nettoyer d'abord la table users
+                try (Statement stmt = connection.createStatement()) {
+                    stmt.executeUpdate("DELETE FROM users");
+                }
+
+                // Utiliser un nom d'utilisateur unique pour ce test
+                String uniqueUsername = "testValidateUser_" + System.currentTimeMillis();
+                User newUser = new User(uniqueUsername, "password123");
                 dbManager.createUser(connection, newUser);
 
-                assertTrue(dbManager.validateUser(connection, "testuser", "password123"));
-                assertFalse(dbManager.validateUser(connection, "testuser", "wrongpassword"));
-                assertFalse(dbManager.validateUser(connection, "nonexistent", "password123"));
+                // Vérifier la validation
+                assertTrue(dbManager.validateUser(connection, uniqueUsername, "password123"),
+                    "L'utilisateur devrait être validé avec le bon mot de passe");
+                assertFalse(dbManager.validateUser(connection, uniqueUsername, "wrongpassword"),
+                    "L'utilisateur ne devrait pas être validé avec un mauvais mot de passe");
+                assertFalse(dbManager.validateUser(connection, "nonexistent", "password123"),
+                    "Un utilisateur non existant ne devrait pas être validé");
             });
         });
     }
