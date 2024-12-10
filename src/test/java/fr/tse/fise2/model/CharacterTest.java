@@ -4,7 +4,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
-class CharacterInfoTest {
+class CharacterTest {
     // Constants pour éviter la duplication
     private static final String HERO_NAME = "Spider-Man";
     private static final String REAL_NAME = "Peter Parker";
@@ -16,11 +16,11 @@ class CharacterInfoTest {
     private static final String PUBLISHER = "Marvel Comics";
     private static final String PUBLISHER_IMAGE = "http://publisher-image.com";
 
-    private CharacterInfo testCharacter;
+    private ComicsCharacter testCharacter;
 
     @BeforeEach
     void setUp() {
-        testCharacter = new CharacterInfo(
+        testCharacter = new ComicsCharacter(
             HERO_NAME, REAL_NAME, ALIASES, PHOTO_URL, 
             BIRTH_DATE, DESCRIPTION, ISSUE_COUNT, 
             PUBLISHER, PUBLISHER_IMAGE
@@ -64,7 +64,7 @@ class CharacterInfoTest {
     @Test
     void testCharacterInfoToStringWithNullValues() {
         // Création d'un objet CharacterInfo avec des valeurs nulles
-        CharacterInfo character = new CharacterInfo(
+        ComicsCharacter character = new ComicsCharacter(
                 null, null, null, null, 
                 null, null, 0, 
                 null, null
@@ -88,7 +88,7 @@ class CharacterInfoTest {
     // Test pour vérifier la gestion d'un caractère avec issueCount égal à zéro
     @Test
     void testCharacterInfoWithZeroIssueCount() {
-        CharacterInfo character = new CharacterInfo(
+        ComicsCharacter character = new ComicsCharacter(
             HERO_NAME, REAL_NAME, ALIASES, PHOTO_URL,
             BIRTH_DATE, DESCRIPTION, 0,
             PUBLISHER, PUBLISHER_IMAGE
@@ -99,7 +99,7 @@ class CharacterInfoTest {
     // Test pour vérifier que la méthode toString() gère correctement les caractères avec des valeurs "vides"
     @Test
     void testCharacterInfoWithEmptyValues() {
-        CharacterInfo character = new CharacterInfo(
+        ComicsCharacter character = new ComicsCharacter(
             HERO_NAME, null, null, null,
             null, null, 0,
             null, null

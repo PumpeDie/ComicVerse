@@ -1,6 +1,8 @@
 package fr.tse.fise2.ui;
 
-import fr.tse.fise2.model.CharacterInfo;
+import fr.tse.fise2.model.ComicsCharacter;
+import fr.tse.fise2.ui.panels.CharacterGridPanel;
+
 import org.junit.jupiter.api.Test;
 import javax.swing.*;
 import java.util.Arrays;
@@ -13,19 +15,19 @@ class CharacterGridPanelTest {
     @Test
     void testGridPanelCreation() {
         // Crée une instance de CharacterGridPanel avec des personnages
-        List<CharacterInfo> characters = Arrays.asList(
-            new CharacterInfo("Spider-Man", "Peter Parker", "Spidey", "http://photo-url.com", "12/08/1962", "A friendly neighborhood Spider-Man.", 200, "Marvel Comics", "http://publisher-image.com"),
-            new CharacterInfo("Captain America", "Steve Rogers", "Cap", "http://cap-photo.com", "04/07/1941", "Super soldier with a shield.", 250, "Marvel Comics", "http://cap-publisher.com"),
-            new CharacterInfo("Thor", "Thor Odinson", "God of Thunder", "http://thor-photo.com", "01/08/1962", "The Asgardian god of thunder.", 200, "Marvel Comics", "http://thor-publisher.com"),
-            new CharacterInfo("Hulk", "Bruce Banner", "Green Giant", "http://hulk-photo.com", "01/12/1962", "The scientist who transforms into a raging green giant.", 100, "Marvel Comics", "http://hulk-publisher.com"),
-            new CharacterInfo("Black Widow", "Natasha Romanoff", "Nat", "http://bw-photo.com", "09/11/1984", "A deadly spy and Avenger.", 150, "Marvel Comics", "http://bw-publisher.com"),
-            new CharacterInfo("Hawkeye", "Clint Barton", "Clint", "http://hawkeye-photo.com", "07/01/1985", "Master archer and Avenger.", 200, "Marvel Comics", "http://hawkeye-publisher.com"),
-            new CharacterInfo("Black Panther", "T'Challa", "King of Wakanda", "http://bp-photo.com", "01/05/1966", "The king of Wakanda and protector of the realm.", 180, "Marvel Comics", "http://bp-publisher.com"),
-            new CharacterInfo("Doctor Strange", "Stephen Strange", "Sorcerer Supreme", "http://strange-photo.com", "10/11/1963", "The Sorcerer Supreme, master of the mystic arts.", 120, "Marvel Comics", "http://strange-publisher.com"),
-            new CharacterInfo("Ant-Man", "Scott Lang", "Ant-Man", "http://antman-photo.com", "23/07/1989", "The shrinking hero with a big heart.", 140, "Marvel Comics", "http://antman-publisher.com"),
-            new CharacterInfo("Wolverine", "Logan", "James Howlett", "http://wolverine-photo.com", "20/06/1886", "The mutant with regenerative healing and claws.", 200, "Marvel Comics", "http://wolverine-publisher.com"),
-            new CharacterInfo("Deadpool", "Wade Wilson", "Merc with a Mouth", "http://deadpool-photo.com", "12/02/1991", "The unpredictable anti-hero.", 250, "Marvel Comics", "http://deadpool-publisher.com"),
-            new CharacterInfo("Vision", "Victor Shade", "Synthetic Man", "http://vision-photo.com", "20/03/1968", "The android Avenger with human emotions.", 150, "Marvel Comics", "http://vision-publisher.com")
+        List<ComicsCharacter> characters = Arrays.asList(
+            new ComicsCharacter("Spider-Man", "Peter Parker", "Spidey", "http://photo-url.com", "12/08/1962", "A friendly neighborhood Spider-Man.", 200, "Marvel Comics", "http://publisher-image.com"),
+            new ComicsCharacter("Captain America", "Steve Rogers", "Cap", "http://cap-photo.com", "04/07/1941", "Super soldier with a shield.", 250, "Marvel Comics", "http://cap-publisher.com"),
+            new ComicsCharacter("Thor", "Thor Odinson", "God of Thunder", "http://thor-photo.com", "01/08/1962", "The Asgardian god of thunder.", 200, "Marvel Comics", "http://thor-publisher.com"),
+            new ComicsCharacter("Hulk", "Bruce Banner", "Green Giant", "http://hulk-photo.com", "01/12/1962", "The scientist who transforms into a raging green giant.", 100, "Marvel Comics", "http://hulk-publisher.com"),
+            new ComicsCharacter("Black Widow", "Natasha Romanoff", "Nat", "http://bw-photo.com", "09/11/1984", "A deadly spy and Avenger.", 150, "Marvel Comics", "http://bw-publisher.com"),
+            new ComicsCharacter("Hawkeye", "Clint Barton", "Clint", "http://hawkeye-photo.com", "07/01/1985", "Master archer and Avenger.", 200, "Marvel Comics", "http://hawkeye-publisher.com"),
+            new ComicsCharacter("Black Panther", "T'Challa", "King of Wakanda", "http://bp-photo.com", "01/05/1966", "The king of Wakanda and protector of the realm.", 180, "Marvel Comics", "http://bp-publisher.com"),
+            new ComicsCharacter("Doctor Strange", "Stephen Strange", "Sorcerer Supreme", "http://strange-photo.com", "10/11/1963", "The Sorcerer Supreme, master of the mystic arts.", 120, "Marvel Comics", "http://strange-publisher.com"),
+            new ComicsCharacter("Ant-Man", "Scott Lang", "Ant-Man", "http://antman-photo.com", "23/07/1989", "The shrinking hero with a big heart.", 140, "Marvel Comics", "http://antman-publisher.com"),
+            new ComicsCharacter("Wolverine", "Logan", "James Howlett", "http://wolverine-photo.com", "20/06/1886", "The mutant with regenerative healing and claws.", 200, "Marvel Comics", "http://wolverine-publisher.com"),
+            new ComicsCharacter("Deadpool", "Wade Wilson", "Merc with a Mouth", "http://deadpool-photo.com", "12/02/1991", "The unpredictable anti-hero.", 250, "Marvel Comics", "http://deadpool-publisher.com"),
+            new ComicsCharacter("Vision", "Victor Shade", "Synthetic Man", "http://vision-photo.com", "20/03/1968", "The android Avenger with human emotions.", 150, "Marvel Comics", "http://vision-publisher.com")
         );
 
         CharacterGridPanel gridPanel = new CharacterGridPanel(characters);
@@ -48,34 +50,34 @@ class CharacterGridPanelTest {
     @Test
     void testPagination() {
         // Créer une liste de 30 personnages (plus de 25 pour tester la pagination)
-        List<CharacterInfo> characters = Arrays.asList(
-            new CharacterInfo("Spider-Man", "Peter Parker", "Spidey", "http://photo-url.com", "12/08/1962", "A friendly neighborhood Spider-Man.", 200, "Marvel Comics", "http://publisher-image.com"),
-            new CharacterInfo("Iron Man", "Tony Stark", "Shellhead", "http://ironman-photo.com", "29/05/1963", "Genius billionaire philanthropist.", 150, "Marvel Comics", "http://ironman-publisher.com"),
-            new CharacterInfo("Captain America", "Steve Rogers", "Cap", "http://cap-photo.com", "04/07/1941", "Super soldier with a shield.", 250, "Marvel Comics", "http://cap-publisher.com"),
-            new CharacterInfo("Thor", "Thor Odinson", "God of Thunder", "http://thor-photo.com", "01/08/1962", "The Asgardian god of thunder.", 200, "Marvel Comics", "http://thor-publisher.com"),
-            new CharacterInfo("Hulk", "Bruce Banner", "Green Giant", "http://hulk-photo.com", "01/12/1962", "The scientist who transforms into a raging green giant.", 100, "Marvel Comics", "http://hulk-publisher.com"),
-            new CharacterInfo("Black Widow", "Natasha Romanoff", "Nat", "http://bw-photo.com", "09/11/1984", "A deadly spy and Avenger.", 150, "Marvel Comics", "http://bw-publisher.com"),
-            new CharacterInfo("Hawkeye", "Clint Barton", "Clint", "http://hawkeye-photo.com", "07/01/1985", "Master archer and Avenger.", 200, "Marvel Comics", "http://hawkeye-publisher.com"),
-            new CharacterInfo("Black Panther", "T'Challa", "King of Wakanda", "http://bp-photo.com", "01/05/1966", "The king of Wakanda and protector of the realm.", 180, "Marvel Comics", "http://bp-publisher.com"),
-            new CharacterInfo("Doctor Strange", "Stephen Strange", "Sorcerer Supreme", "http://strange-photo.com", "10/11/1963", "The Sorcerer Supreme, master of the mystic arts.", 120, "Marvel Comics", "http://strange-publisher.com"),
-            new CharacterInfo("Ant-Man", "Scott Lang", "Ant-Man", "http://antman-photo.com", "23/07/1989", "The shrinking hero with a big heart.", 140, "Marvel Comics", "http://antman-publisher.com"),
-            new CharacterInfo("Wolverine", "Logan", "James Howlett", "http://wolverine-photo.com", "20/06/1886", "The mutant with regenerative healing and claws.", 200, "Marvel Comics", "http://wolverine-publisher.com"),
-            new CharacterInfo("Deadpool", "Wade Wilson", "Merc with a Mouth", "http://deadpool-photo.com", "12/02/1991", "The unpredictable anti-hero.", 250, "Marvel Comics", "http://deadpool-publisher.com"),
-            new CharacterInfo("Vision", "Victor Shade", "Synthetic Man", "http://vision-photo.com", "20/03/1968", "The android Avenger with human emotions.", 150, "Marvel Comics", "http://vision-publisher.com"),
-            new CharacterInfo("Scarlet Witch", "Wanda Maximoff", "Wanda", "http://scarletwitch-photo.com", "16/09/1968", "The mutant with reality-bending powers.", 160, "Marvel Comics", "http://scarletwitch-publisher.com"),
-            new CharacterInfo("Falcon", "Sam Wilson", "Captain America", "http://falcon-photo.com", "23/10/1982", "The flying Avenger, new Captain America.", 180, "Marvel Comics", "http://falcon-publisher.com"),
-            new CharacterInfo("Silver Surfer", "Norrin Radd", "Surfer", "http://silversurfer-photo.com", "05/08/1966", "The cosmic hero with the power cosmic.", 120, "Marvel Comics", "http://silversurfer-publisher.com"),
-            new CharacterInfo("Gamora", "Gamora Zen Whoberi Ben Titan", "Most Dangerous Woman in the Universe", "http://gamora-photo.com", "05/06/1969", "The deadliest woman in the universe, member of the Guardians.", 130, "Marvel Comics", "http://gamora-publisher.com"),
-            new CharacterInfo("Drax", "Drax the Destroyer", "Drax", "http://drax-photo.com", "02/12/1975", "The destroyer, member of the Guardians.", 140, "Marvel Comics", "http://drax-publisher.com"),
-            new CharacterInfo("Rocket", "Rocket Raccoon", "Rocket", "http://rocket-photo.com", "01/08/1977", "The smart-talking raccoon and weapons expert.", 160, "Marvel Comics", "http://rocket-publisher.com"),
-            new CharacterInfo("Groot", "Groot", "Groot", "http://groot-photo.com", "23/05/1973", "The tree-like hero with a simple vocabulary.", 170, "Marvel Comics", "http://groot-publisher.com"),
-            new CharacterInfo("Star-Lord", "Peter Quill", "Star-Lord", "http://star-lord-photo.com", "24/02/1979", "The leader of the Guardians of the Galaxy.", 190, "Marvel Comics", "http://star-lord-publisher.com"),
-            new CharacterInfo("Shang-Chi", "Shang-Chi", "Master of Kung Fu", "http://shang-chi-photo.com", "01/01/1973", "The martial arts master with the ten rings.", 210, "Marvel Comics", "http://shang-chi-publisher.com"),
-            new CharacterInfo("Elektra", "Elektra Natchios", "Elektra", "http://elektra-photo.com", "09/03/1980", "The deadly assassin and Daredevil's ally.", 100, "Marvel Comics", "http://elektra-publisher.com"),
-            new CharacterInfo("Luke Cage", "Carl Lucas", "Power Man", "http://lukecage-photo.com", "11/09/1972", "The bulletproof hero of Harlem.", 220, "Marvel Comics", "http://lukecage-publisher.com"),
-            new CharacterInfo("Iron Fist", "Danny Rand", "Iron Fist", "http://ironfist-photo.com", "01/06/1985", "The martial artist with the power of the Iron Fist.", 110, "Marvel Comics", "http://ironfist-publisher.com"),
-            new CharacterInfo("Jessica Jones", "Jessica Campbell Jones", "Alias", "http://jessicajones-photo.com", "07/11/1982", "The private investigator with super strength.", 130, "Marvel Comics", "http://jessicajones-publisher.com"),
-            new CharacterInfo("Punisher", "Frank Castle", "Punisher", "http://punisher-photo.com", "04/08/1970", "The vigilante who punishes criminals.", 140, "Marvel Comics", "http://punisher-publisher.com")
+        List<ComicsCharacter> characters = Arrays.asList(
+            new ComicsCharacter("Spider-Man", "Peter Parker", "Spidey", "http://photo-url.com", "12/08/1962", "A friendly neighborhood Spider-Man.", 200, "Marvel Comics", "http://publisher-image.com"),
+            new ComicsCharacter("Iron Man", "Tony Stark", "Shellhead", "http://ironman-photo.com", "29/05/1963", "Genius billionaire philanthropist.", 150, "Marvel Comics", "http://ironman-publisher.com"),
+            new ComicsCharacter("Captain America", "Steve Rogers", "Cap", "http://cap-photo.com", "04/07/1941", "Super soldier with a shield.", 250, "Marvel Comics", "http://cap-publisher.com"),
+            new ComicsCharacter("Thor", "Thor Odinson", "God of Thunder", "http://thor-photo.com", "01/08/1962", "The Asgardian god of thunder.", 200, "Marvel Comics", "http://thor-publisher.com"),
+            new ComicsCharacter("Hulk", "Bruce Banner", "Green Giant", "http://hulk-photo.com", "01/12/1962", "The scientist who transforms into a raging green giant.", 100, "Marvel Comics", "http://hulk-publisher.com"),
+            new ComicsCharacter("Black Widow", "Natasha Romanoff", "Nat", "http://bw-photo.com", "09/11/1984", "A deadly spy and Avenger.", 150, "Marvel Comics", "http://bw-publisher.com"),
+            new ComicsCharacter("Hawkeye", "Clint Barton", "Clint", "http://hawkeye-photo.com", "07/01/1985", "Master archer and Avenger.", 200, "Marvel Comics", "http://hawkeye-publisher.com"),
+            new ComicsCharacter("Black Panther", "T'Challa", "King of Wakanda", "http://bp-photo.com", "01/05/1966", "The king of Wakanda and protector of the realm.", 180, "Marvel Comics", "http://bp-publisher.com"),
+            new ComicsCharacter("Doctor Strange", "Stephen Strange", "Sorcerer Supreme", "http://strange-photo.com", "10/11/1963", "The Sorcerer Supreme, master of the mystic arts.", 120, "Marvel Comics", "http://strange-publisher.com"),
+            new ComicsCharacter("Ant-Man", "Scott Lang", "Ant-Man", "http://antman-photo.com", "23/07/1989", "The shrinking hero with a big heart.", 140, "Marvel Comics", "http://antman-publisher.com"),
+            new ComicsCharacter("Wolverine", "Logan", "James Howlett", "http://wolverine-photo.com", "20/06/1886", "The mutant with regenerative healing and claws.", 200, "Marvel Comics", "http://wolverine-publisher.com"),
+            new ComicsCharacter("Deadpool", "Wade Wilson", "Merc with a Mouth", "http://deadpool-photo.com", "12/02/1991", "The unpredictable anti-hero.", 250, "Marvel Comics", "http://deadpool-publisher.com"),
+            new ComicsCharacter("Vision", "Victor Shade", "Synthetic Man", "http://vision-photo.com", "20/03/1968", "The android Avenger with human emotions.", 150, "Marvel Comics", "http://vision-publisher.com"),
+            new ComicsCharacter("Scarlet Witch", "Wanda Maximoff", "Wanda", "http://scarletwitch-photo.com", "16/09/1968", "The mutant with reality-bending powers.", 160, "Marvel Comics", "http://scarletwitch-publisher.com"),
+            new ComicsCharacter("Falcon", "Sam Wilson", "Captain America", "http://falcon-photo.com", "23/10/1982", "The flying Avenger, new Captain America.", 180, "Marvel Comics", "http://falcon-publisher.com"),
+            new ComicsCharacter("Silver Surfer", "Norrin Radd", "Surfer", "http://silversurfer-photo.com", "05/08/1966", "The cosmic hero with the power cosmic.", 120, "Marvel Comics", "http://silversurfer-publisher.com"),
+            new ComicsCharacter("Gamora", "Gamora Zen Whoberi Ben Titan", "Most Dangerous Woman in the Universe", "http://gamora-photo.com", "05/06/1969", "The deadliest woman in the universe, member of the Guardians.", 130, "Marvel Comics", "http://gamora-publisher.com"),
+            new ComicsCharacter("Drax", "Drax the Destroyer", "Drax", "http://drax-photo.com", "02/12/1975", "The destroyer, member of the Guardians.", 140, "Marvel Comics", "http://drax-publisher.com"),
+            new ComicsCharacter("Rocket", "Rocket Raccoon", "Rocket", "http://rocket-photo.com", "01/08/1977", "The smart-talking raccoon and weapons expert.", 160, "Marvel Comics", "http://rocket-publisher.com"),
+            new ComicsCharacter("Groot", "Groot", "Groot", "http://groot-photo.com", "23/05/1973", "The tree-like hero with a simple vocabulary.", 170, "Marvel Comics", "http://groot-publisher.com"),
+            new ComicsCharacter("Star-Lord", "Peter Quill", "Star-Lord", "http://star-lord-photo.com", "24/02/1979", "The leader of the Guardians of the Galaxy.", 190, "Marvel Comics", "http://star-lord-publisher.com"),
+            new ComicsCharacter("Shang-Chi", "Shang-Chi", "Master of Kung Fu", "http://shang-chi-photo.com", "01/01/1973", "The martial arts master with the ten rings.", 210, "Marvel Comics", "http://shang-chi-publisher.com"),
+            new ComicsCharacter("Elektra", "Elektra Natchios", "Elektra", "http://elektra-photo.com", "09/03/1980", "The deadly assassin and Daredevil's ally.", 100, "Marvel Comics", "http://elektra-publisher.com"),
+            new ComicsCharacter("Luke Cage", "Carl Lucas", "Power Man", "http://lukecage-photo.com", "11/09/1972", "The bulletproof hero of Harlem.", 220, "Marvel Comics", "http://lukecage-publisher.com"),
+            new ComicsCharacter("Iron Fist", "Danny Rand", "Iron Fist", "http://ironfist-photo.com", "01/06/1985", "The martial artist with the power of the Iron Fist.", 110, "Marvel Comics", "http://ironfist-publisher.com"),
+            new ComicsCharacter("Jessica Jones", "Jessica Campbell Jones", "Alias", "http://jessicajones-photo.com", "07/11/1982", "The private investigator with super strength.", 130, "Marvel Comics", "http://jessicajones-publisher.com"),
+            new ComicsCharacter("Punisher", "Frank Castle", "Punisher", "http://punisher-photo.com", "04/08/1970", "The vigilante who punishes criminals.", 140, "Marvel Comics", "http://punisher-publisher.com")
         );
 
         // Créer une instance de CharacterGridPanel
@@ -108,8 +110,8 @@ class CharacterGridPanelTest {
     @Test
     void testEmptySlotsInGrid() {
         // Créer un CharacterGridPanel avec un nombre de personnages inférieur à la capacité d'une page
-        List<CharacterInfo> fewCharacters = Arrays.asList(
-                new CharacterInfo("Spider-Man", "Peter Parker", "Spidey", "http://photo-url.com", "12/08/1962", "A friendly neighborhood Spider-Man.", 200, "Marvel Comics", "http://publisher-image.com")
+        List<ComicsCharacter> fewCharacters = Arrays.asList(
+                new ComicsCharacter("Spider-Man", "Peter Parker", "Spidey", "http://photo-url.com", "12/08/1962", "A friendly neighborhood Spider-Man.", 200, "Marvel Comics", "http://publisher-image.com")
         );
         CharacterGridPanel smallGridPanel = new CharacterGridPanel(fewCharacters);
 
@@ -127,10 +129,10 @@ class CharacterGridPanelTest {
     @Test
     void testUpdateGridOnPageChange() {
         // Créer un CharacterGridPanel avec un certain nombre de personnages
-        List<CharacterInfo> characters = Arrays.asList(
-                new CharacterInfo("Spider-Man", "Peter Parker", "Spidey", "http://photo-url.com", "12/08/1962", "A friendly neighborhood Spider-Man.", 200, "Marvel Comics", "http://publisher-image.com"),
-                new CharacterInfo("Iron Man", "Tony Stark", "Shellhead", "http://ironman-photo.com", "29/05/1963", "Genius billionaire philanthropist.", 150, "Marvel Comics", "http://ironman-publisher.com"),
-                new CharacterInfo("Captain America", "Steve Rogers", "Cap", "http://cap-photo.com", "04/07/1941", "Super soldier with a shield.", 250, "Marvel Comics", "http://cap-publisher.com")
+        List<ComicsCharacter> characters = Arrays.asList(
+                new ComicsCharacter("Spider-Man", "Peter Parker", "Spidey", "http://photo-url.com", "12/08/1962", "A friendly neighborhood Spider-Man.", 200, "Marvel Comics", "http://publisher-image.com"),
+                new ComicsCharacter("Iron Man", "Tony Stark", "Shellhead", "http://ironman-photo.com", "29/05/1963", "Genius billionaire philanthropist.", 150, "Marvel Comics", "http://ironman-publisher.com"),
+                new ComicsCharacter("Captain America", "Steve Rogers", "Cap", "http://cap-photo.com", "04/07/1941", "Super soldier with a shield.", 250, "Marvel Comics", "http://cap-publisher.com")
         );
 
         CharacterGridPanel gridPanel = new CharacterGridPanel(characters);

@@ -2,23 +2,22 @@ package fr.tse.fise2.ui.components;
 
 import javax.swing.*;
 
-import fr.tse.fise2.model.CharacterInfo;
+import fr.tse.fise2.model.ComicsCharacter;
 
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.net.URL;
 
-/*
- * Classe CharacterTile
+/**
+ * Classe CharacterCard
  * Cette classe permet de créer des vignettes pour les personnages.
  * Elle peut servir de modèle pour toutes les vignettes à afficher.
  * 
- *  @autor Lauriane TUTALAMO
+ * @author Lauriane TUTALAMO
  */
-
-public class CharacterTile extends JPanel {
-    public CharacterTile(CharacterInfo character) {
+public class CharacterCard extends JPanel {
+    public CharacterCard(ComicsCharacter character) {
 
         setLayout(new BorderLayout());
         setBorder(BorderFactory.createLineBorder(Color.GRAY, 1)); // Bordure pour chaque vignette

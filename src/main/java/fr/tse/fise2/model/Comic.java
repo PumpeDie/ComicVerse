@@ -2,15 +2,15 @@ package fr.tse.fise2.model;
 
 import java.util.List;
 
-/*
- * Classe ComicInfo
+/**
+ * Classe Comic
  * Cette classe permet de stocker les informations des comics.
  * Classe à améliorer ou supprimer.
  * 
- *  @autor Lauriane TUTALAMO
+ * @version 1.0
+ * @author Lauriane TUTALAMO
  */
-
-public class ComicInfo {
+public class Comic {
     private final String name;
     private final String imageUrl;
     private final List<String> aliases; // Liste des alias
@@ -23,31 +23,23 @@ public class ComicInfo {
     private Boolean inLibrary; // Pour savoir si le comic est dans la bibliothèque
     private  Boolean inPurchase;  // Pour savoir si le comic est dans la liste d'achat
     
-        public ComicInfo(
-            String name,
-            String imageUrl,
-            List<String> aliases,
-            String apiDetailUrl,
-            List<String> characterCredits,
-            String deck,
-            String description,
-            String coverDate
-        ) {
-            this.name = name;
-            this.imageUrl = imageUrl;
-            this.aliases = aliases;
-            this.apiDetailUrl = apiDetailUrl;
-            this.characterCredits = characterCredits;
-            this.deck = deck;
-            this.description = description;
-            this.coverDate = coverDate;
-            ComicInfoListSetter();
-        }
+    public Comic(String name, String imageUrl,List<String> aliases, String apiDetailUrl,
+                    List<String> characterCredits, String deck, String description, String coverDate) {
+        this.name = name;
+        this.imageUrl = imageUrl;
+        this.aliases = aliases;
+        this.apiDetailUrl = apiDetailUrl;
+        this.characterCredits = characterCredits;
+        this.deck = deck;
+        this.description = description;
+        this.coverDate = coverDate;
+        ComicInfoListSetter();
+    }
     
-        public void ComicInfoListSetter(){
-            this.inFavorite=false;
-            this.inLibrary=false;
-            this.inPurchase=false;
+    public void ComicInfoListSetter() {
+        this.inFavorite=false;
+        this.inLibrary=false;
+        this.inPurchase=false;
 
     }
 
@@ -109,6 +101,7 @@ public class ComicInfo {
         this.inPurchase = inPurchase;
     }
 
+    // Méthode pour afficher les informations du comic
     @Override
     public String toString() {
         return "ComicInfo{" +

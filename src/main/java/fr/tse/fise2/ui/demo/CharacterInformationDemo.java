@@ -1,6 +1,6 @@
 package fr.tse.fise2.ui.demo;
 
-import fr.tse.fise2.model.CharacterInfo;
+import fr.tse.fise2.model.ComicsCharacter;
 import fr.tse.fise2.ui.CharactersInformation;
 
 import javax.swing.JFrame;
@@ -19,7 +19,7 @@ class CharacterInformationDemoTest {
         frame.setSize(1000, 800);
     
         // Example character info
-        CharacterInfo character = new CharacterInfo("Spider-Man", "Peter Parker", "Spidey, Web-Slinger",
+        ComicsCharacter character = new ComicsCharacter("Spider-Man", "Peter Parker", "Spidey, Web-Slinger",
                 "https://www.nicepng.com/png/detail/46-465451_spider-man-png-spiderman-png.png", "1962-08-15",
                 "Bitten by a radioactive spider, Peter Parker now has spider-like abilities.", 1000,
                 "Marvel Comics", "https://example.com/marvel.jpg");

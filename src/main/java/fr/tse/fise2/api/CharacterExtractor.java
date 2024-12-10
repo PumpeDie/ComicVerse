@@ -1,32 +1,31 @@
 package fr.tse.fise2.api;
 
-import com.fasterxml.jackson.databind.JsonNode;
-
 import fr.tse.fise2.exception.ApiException;
-import fr.tse.fise2.model.CharacterInfo;
+import fr.tse.fise2.model.ComicsCharacter;
 
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 
-/*
+import com.fasterxml.jackson.databind.JsonNode;
+
+/**
  * Classe CharacterInfoExtractor
  * Cette classe permet de questionner l'API et d'en extraire des informations de personnages.
  * 
- *  @autor Lauriane TUTALAMO
+ * @author Lauriane TUTALAMO
  */
+ public class CharacterExtractor {
 
- public class CharacterInfoExtractor {
-
-    public static List<CharacterInfo> getCharacterInfo(ApiClient apiClient, String characterName) throws ApiException {
+    public static List<ComicsCharacter> getCharacterInfo(ApiClient apiClient, String characterName) throws ApiException {
         String endpoint = "characters";
         String queryParams = "filter=name:" + characterName;
 
         // Appel à l'API pour récupérer la liste des personnages correspondant au nom
         JsonNode response = apiClient.sendRequest(endpoint, queryParams);
 
-        List<CharacterInfo> characterInfoList = new ArrayList<>();
+        List<ComicsCharacter> characterInfoList = new ArrayList<>();
 
         if (response.has("results") && response.get("results").size() > 0) {
             JsonNode charactersNode = response.get("results");
@@ -70,7 +69,7 @@ import java.util.List;
                 }
 
                 // Créer un objet CharacterInfo pour ce personnage
-                CharacterInfo characterInfo = new CharacterInfo(
+                ComicsCharacter characterInfo = new ComicsCharacter(
                         heroName,
                         realName,
                         aliases,
@@ -90,7 +89,7 @@ import java.util.List;
         }
 
         // Trier la liste par ordre alphabétique selon le nom du héros
-        Collections.sort(characterInfoList, Comparator.comparing(CharacterInfo::getHeroName));
+        Collections.sort(characterInfoList, Comparator.comparing(ComicsCharacter::getHeroName));
 
         // Retourner la liste triée de personnages
         return characterInfoList;

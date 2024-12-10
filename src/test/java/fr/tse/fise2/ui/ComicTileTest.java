@@ -1,8 +1,8 @@
 package fr.tse.fise2.ui;
 
-import fr.tse.fise2.model.ComicInfo;
+import fr.tse.fise2.model.Comic;
 import fr.tse.fise2.model.User;
-import fr.tse.fise2.ui.components.ComicTile;
+import fr.tse.fise2.ui.components.ComicCard;
 
 import java.util.List;
 
@@ -19,8 +19,8 @@ class ComicTileTest {
     
     @Test
     void shouldCreateComicTileWithoutUser() {
-        ComicInfo comic = new ComicInfo("Test Comic", "", List.of(), "", List.of(), "", "", "");
-        ComicTile tile = new ComicTile(comic);
+        Comic comic = new Comic("Test Comic", "", List.of(), "", List.of(), "", "", "");
+        ComicCard tile = new ComicCard(comic);
         
         assertNotNull(tile);
         assertFalse(tile.hasUserButtons(), "Ne devrait pas avoir de boutons utilisateur");
@@ -30,9 +30,9 @@ class ComicTileTest {
     void shouldCreateComicTileWithUser() {
         User testUser = new User("testUser", "password");
         LoginFrame.loggedInUser = testUser;
-        ComicInfo comic = new ComicInfo("Test Comic", "", List.of(), "", List.of(), "", "", "");
+        Comic comic = new Comic("Test Comic", "", List.of(), "", List.of(), "", "", "");
         
-        ComicTile tile = new ComicTile(comic);
+        ComicCard tile = new ComicCard(comic);
         
         assertTrue(tile.hasUserButtons(), "Devrait avoir des boutons utilisateur");
     }
@@ -40,9 +40,9 @@ class ComicTileTest {
     @Test
     void shouldDisplayComicName() {
         String expectedName = "Test Comic";
-        ComicInfo comic = new ComicInfo(expectedName, "", List.of(), "", List.of(), "", "", "");
+        Comic comic = new Comic(expectedName, "", List.of(), "", List.of(), "", "", "");
         
-        ComicTile tile = new ComicTile(comic);
+        ComicCard tile = new ComicCard(comic);
         
         assertEquals(expectedName, tile.getComicName());
         assertEquals(expectedName, tile.getNameButton().getText());

@@ -1,7 +1,7 @@
 package fr.tse.fise2.ui;
 
 import fr.tse.fise2.exception.CharacterDisplayException;
-import fr.tse.fise2.model.CharacterInfo;
+import fr.tse.fise2.model.ComicsCharacter;
 
 import java.awt.*;
 import javax.swing.*;
@@ -27,7 +27,7 @@ public class CharactersInformation extends JPanel {
     private static final int MAX_IMAGE_WIDTH = 500;
     private static final int MAX_IMAGE_HEIGHT = 600;
     
-    private final CharacterInfo character;
+    private final ComicsCharacter character;
     private final JPanel rightPanel;
     private final JPanel leftPanel;
     
@@ -56,7 +56,7 @@ public class CharactersInformation extends JPanel {
      * 
      * @param character les informations du personnage à afficher
      */    
-    public CharactersInformation(CharacterInfo character) {
+    public CharactersInformation(ComicsCharacter character) {
         this.character = Objects.requireNonNull(character, "Character cannot be null");
         LOGGER.info("Création panneau pour: " + character.getHeroName());
 

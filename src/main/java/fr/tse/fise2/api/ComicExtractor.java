@@ -1,7 +1,7 @@
 package fr.tse.fise2.api;
 
 import fr.tse.fise2.exception.ApiException;
-import fr.tse.fise2.model.ComicInfo;
+import fr.tse.fise2.model.Comic;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -14,15 +14,15 @@ import com.fasterxml.jackson.databind.JsonNode;
  * @version 1.0
  * @author Vivien KIM
  */
-public class ComicInfoExtractor {
+public class ComicExtractor {
 
-	public static List<ComicInfo> getComicInfo(ApiClient apiClient, String queryParams) throws ApiException {
+	public static List<Comic> getComicInfo(ApiClient apiClient, String queryParams) throws ApiException {
 		String endpoint = "volumes";
 		
 		// Appel à l'API pour récupérer la liste des personnages correspondant au nom
 		JsonNode response = apiClient.sendRequest(endpoint, queryParams);
 
-		List<ComicInfo> comicInfoList = new ArrayList<>();
+		List<Comic> comicInfoList = new ArrayList<>();
 
 		if (response.has("results") && response.get("results").size() > 0) {
 			JsonNode comicsNode = response.get("results");
@@ -55,7 +55,7 @@ public class ComicInfoExtractor {
 				List<String> characterCredits = new ArrayList<>();
 
 				// Créer un objet CharacterInfo pour ce personnage
-				ComicInfo comicInfo = new ComicInfo(
+				Comic comicInfo = new Comic(
 						issueName,
 						imageUrl,
 						aliases,

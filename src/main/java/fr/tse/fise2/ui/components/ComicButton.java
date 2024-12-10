@@ -1,7 +1,7 @@
 package fr.tse.fise2.ui.components;
 
-import fr.tse.fise2.model.ComicInfo;
-import fr.tse.fise2.model.FavoriteManager;
+import fr.tse.fise2.model.Comic;
+import fr.tse.fise2.model.Favorite;
 
 import javax.swing.*;
 
@@ -20,7 +20,7 @@ import java.net.URL;
  */
 public class ComicButton extends JButton {
 
-    private final ComicInfo comic;
+    private final Comic comic;
     private final ButtonType type;
     private ImageIcon imageIconNormal;
     private ImageIcon imageIconClicked;
@@ -60,7 +60,7 @@ public class ComicButton extends JButton {
         return this.type;
     }
 
-    public ComicButton(ComicInfo comic, ButtonType type) {
+    public ComicButton(Comic comic, ButtonType type) {
         super(type.getLabel());
         this.comic = comic;
         this.type = type;
@@ -126,14 +126,14 @@ public class ComicButton extends JButton {
 
     private void handleFavorite() {
         // Vérifier si le comic est déjà dans les favoris
-        if (FavoriteManager.isFavorite(comic)) {
+        if (Favorite.isFavorite(comic)) {
             // Si c'est déjà un favori, on le retire
-            FavoriteManager.removeComicFromFavorites(comic); 
+            Favorite.removeComicFromFavorites(comic); 
             toggleIcon();
             System.out.println("Le comic " + comic.getName() + " a été retiré des favoris.");
         } else {
             // Sinon, on l'ajoute aux favoris
-            FavoriteManager.addComicToFavorites(comic);
+            Favorite.addComicToFavorites(comic);
             toggleIcon();
             System.out.println("Le comic " + comic.getName() + " a été ajouté aux favoris.");
         }
