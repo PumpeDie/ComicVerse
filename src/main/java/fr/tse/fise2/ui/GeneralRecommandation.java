@@ -45,7 +45,9 @@ import fr.tse.fise2.ui.components.ComicTile;
 		        JLabel label=new JLabel("Nouveautés",JLabel.CENTER);
 		        Font font = new Font("Arial", Font.PLAIN, 30); 
 		        label.setFont(font); 
+		        label.setOpaque(true);
 		        label.setForeground(Color.blue);
+		        label.setBackground(Color.black);
 		        add(label,BorderLayout.NORTH);
 		        
 		        
@@ -81,16 +83,16 @@ import fr.tse.fise2.ui.components.ComicTile;
 	 // Method to create the JPanel with images taken from the API
 	    public JPanel createImage() throws ApiException  {
 	    	 JPanel panel = new JPanel();
-	    	 panel.setBackground(Color.pink); 
-	    	 panel.setLayout(new GridLayout(0,3,10,10));
-	    	 panel.setBorder(BorderFactory.createEmptyBorder(20,0, 0, 0));  // 20px at the top, 70 px left
+	    	 panel.setBackground(Color.white); 
+	    	 panel.setLayout(new GridLayout(0,5,20,20));
+	    	 
 	    	 
 	    	 // call API 
 	    	 ApiClient apiClient= new ApiClient(); 
-	    	 List <ComicInfo> listComic=ComicInfoExtractor.getComicInfo(apiClient,"sort=date_added:desc&limit=21");
+	    	 List <ComicInfo> listComic=ComicInfoExtractor.getComicInfo(apiClient,"sort=date_added:desc&limit=20");
 
 	        // Create  comic tile with image and text
-	        for (int i = 0; i < 21; i++) {
+	        for (int i = 0; i < 20; i++) {
 	            //  JPanel for image + name
 	            ComicTile tile =new ComicTile(listComic.get(i));
 	   

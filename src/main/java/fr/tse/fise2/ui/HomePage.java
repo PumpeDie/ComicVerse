@@ -154,20 +154,20 @@ public class HomePage extends JPanel {
         // Create tab buttons
         JButton tab1Button = createTabButton("À la une");
         tab1Button.setMaximumSize(new Dimension(Integer.MAX_VALUE, Integer.MAX_VALUE));
-        tab1Button.setBackground(Color.BLACK);
+        tab1Button.setBackground(Color.red);
         tab1Button.setFocusPainted(false);
         // Allow to stretch both horizontally and vertically
         JButton tab2Button = createTabButton("Pour vous");
         tab2Button.setMaximumSize(new Dimension(Integer.MAX_VALUE, Integer.MAX_VALUE));
-        tab2Button.setBackground(Color.GRAY);
+        tab2Button.setBackground(Color.ORANGE);
         tab2Button.setFocusPainted(false);
         JButton tab3Button = createTabButton("Ma bibliothèque");
         tab3Button.setMaximumSize(new Dimension(Integer.MAX_VALUE, Integer.MAX_VALUE));
-        tab3Button.setBackground(Color.RED);
+        tab3Button.setBackground(Color.YELLOW);
         tab3Button.setFocusPainted(false);//enleve le focus quand on clique sur le bouton
         JButton tab4Button = createTabButton("Favoris");
         tab4Button.setMaximumSize(new Dimension(Integer.MAX_VALUE, Integer.MAX_VALUE)); 
-        tab4Button.setBackground(Color.BLUE);
+        tab4Button.setBackground(Color.PINK);
         tab4Button.setFocusPainted(false);
         
         
