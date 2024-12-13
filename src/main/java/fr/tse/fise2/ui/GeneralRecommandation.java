@@ -5,26 +5,13 @@ import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.GridLayout;
-import java.awt.Image;
-import java.awt.event.MouseAdapter;
-import java.awt.event.MouseEvent;
-import java.net.MalformedURLException;
-import java.net.URI;
-import java.net.URISyntaxException;
-import java.util.ArrayList;
+
 import java.util.List;
-import javax.swing.BorderFactory;
-import javax.swing.BoxLayout;
-import javax.swing.ImageIcon;
 import javax.swing.JLabel;
-import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollBar;
 import javax.swing.JScrollPane;
-import javax.swing.SwingConstants;
 import javax.swing.plaf.basic.BasicScrollBarUI;
-
-import com.fasterxml.jackson.databind.JsonNode;
 import fr.tse.fise2.api.ApiClient;
 import fr.tse.fise2.api.ComicInfoExtractor;
 import fr.tse.fise2.exception.ApiException;
@@ -57,6 +44,8 @@ import fr.tse.fise2.ui.components.ComicTile;
 					 // Wrap the panel in a JScrollPane to make it scrollable
 			        JScrollPane scrollPane = new JScrollPane(recommandationPanel);
 			        scrollPane.setPreferredSize(new Dimension(400, 300));
+
+					 
 			        // custom the scroll bar
 		            JScrollBar verticalScrollBar = scrollPane.getVerticalScrollBar();
 		            verticalScrollBar.setUnitIncrement(16);  // to scroll faster
@@ -84,7 +73,7 @@ import fr.tse.fise2.ui.components.ComicTile;
 	    public JPanel createImage() throws ApiException  {
 	    	 JPanel panel = new JPanel();
 	    	 panel.setBackground(Color.white); 
-	    	 panel.setLayout(new GridLayout(0,5,20,20));
+	    	 panel.setLayout(new GridLayout(0,4,20,20));
 	    	 
 	    	 
 	    	 // call API 
