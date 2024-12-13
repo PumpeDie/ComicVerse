@@ -1,98 +1,80 @@
 package fr.tse.fise2.ui;
-	
-import java.awt.BorderLayout;
-import java.awt.Color;
-import java.awt.Dimension;
-import java.awt.Font;
-import java.awt.GridLayout;
 
-import java.util.List;
-import javax.swing.JLabel;
-import javax.swing.JPanel;
-import javax.swing.JScrollBar;
-import javax.swing.JScrollPane;
-import javax.swing.plaf.basic.BasicScrollBarUI;
 import fr.tse.fise2.api.ApiClient;
 import fr.tse.fise2.api.ComicInfoExtractor;
 import fr.tse.fise2.exception.ApiException;
 import fr.tse.fise2.model.ComicInfo;
 import fr.tse.fise2.ui.components.ComicTile;
 	
-	public class GeneralRecommandation extends JPanel {
-				   
+import java.awt.*;
 
-		  // Constructor that initializes the panel 
-		    public GeneralRecommandation() {
-		    	
-		    	
-		        // Set the layout to BorderLayout
-		        setLayout(new BorderLayout()); 
-		        
-		        //label at the top
-		        JLabel label=new JLabel("Nouveautés",JLabel.CENTER);
-		        Font font = new Font("Arial", Font.PLAIN, 30); 
-		        label.setFont(font); 
-		        label.setOpaque(true);
-		        label.setForeground(Color.blue);
-		        label.setBackground(Color.black);
-		        add(label,BorderLayout.NORTH);
-		        
-		        
-		        JPanel recommandationPanel;
-				try {
-					recommandationPanel = createImage();
-					 // Wrap the panel in a JScrollPane to make it scrollable
-			        JScrollPane scrollPane = new JScrollPane(recommandationPanel);
-			        scrollPane.setPreferredSize(new Dimension(400, 300));
+import java.util.List;
+import javax.swing.*;
+import javax.swing.plaf.basic.BasicScrollBarUI;
 
-					 
-			        // custom the scroll bar
-		            JScrollBar verticalScrollBar = scrollPane.getVerticalScrollBar();
-		            verticalScrollBar.setUnitIncrement(16);  // to scroll faster
-		            verticalScrollBar.setUI(new BasicScrollBarUI() {
-		                @Override
-		                protected void configureScrollBarColors() {
-		                    this.thumbColor = Color.CYAN;  
-		                    this.trackColor = Color.LIGHT_GRAY;  
-		                }
-		            });
-
-			        // Set the scroll pane to the current panel layout 
-			        
-			        add(scrollPane, BorderLayout.CENTER);  
-			        
-					
-				} catch (ApiException e) {
-					e.printStackTrace();
-				}
-		       	           
-		    }
-	   
+/**
+ * Classe pour afficher les recommandations générales
+ * 
+ * @version 1.0
+ * @author Vivien KIM
+ */
+public class GeneralRecommandation extends JPanel {
+			
+	// Constructor that initializes the panel 
+	public GeneralRecommandation() {
 		
-	 // Method to create the JPanel with images taken from the API
-	    public JPanel createImage() throws ApiException  {
-	    	 JPanel panel = new JPanel();
-	    	 panel.setBackground(Color.white); 
-	    	 panel.setLayout(new GridLayout(0,4,20,20));
-	    	 
-	    	 
-	    	 // call API 
-	    	 ApiClient apiClient= new ApiClient(); 
-	    	 List <ComicInfo> listComic=ComicInfoExtractor.getComicInfo(apiClient,"sort=date_added:desc&limit=20");
+		// Set the layout to BorderLayout
+		setLayout(new BorderLayout()); 
+		
+		//label at the top
+		JLabel label=new JLabel("New",JLabel.CENTER);
+		Font font = new Font("Arial", Font.PLAIN, 30); 
+		label.setFont(font); 
+		label.setOpaque(true);
+		label.setForeground(Color.blue);
+		label.setBackground(Color.black);
+		add(label,BorderLayout.NORTH);
+		
+		JPanel recommandationPanel;
+		try {
+			recommandationPanel = createImage();
+			// Wrap the panel in a JScrollPane to make it scrollable
+			JScrollPane scrollPane = new JScrollPane(recommandationPanel);
+			scrollPane.setPreferredSize(new Dimension(400, 300));
 
-	        // Create  comic tile with image and text
-	        for (int i = 0; i < 20; i++) {
-	            //  JPanel for image + name
-	            ComicTile tile =new ComicTile(listComic.get(i));
-	   
-	            panel.add(tile);
-	            
-	        }
+			// custom the scroll bar
+			JScrollBar verticalScrollBar = scrollPane.getVerticalScrollBar();
+			verticalScrollBar.setUnitIncrement(16);  // to scroll faster
+			verticalScrollBar.setUI(new BasicScrollBarUI() {
+				@Override
+				protected void configureScrollBarColors() {
+					this.thumbColor = Color.CYAN;  
+					this.trackColor = Color.LIGHT_GRAY;  
+				}
+			});
 
-	        return panel;
-	    }
-	    
-	    
-	  
-
+			// Set the scroll pane to the current panel layout 
+			add(scrollPane, BorderLayout.CENTER);  
+			
+		} catch (ApiException e) {
+			e.printStackTrace();
+		}	
 	}
+	
+	// Method to create the JPanel with images taken from the API
+	public JPanel createImage() throws ApiException  {
+		JPanel panel = new JPanel();
+		panel.setBackground(Color.white); 
+		panel.setLayout(new GridLayout(0,4,20,20));
+		
+		// call API 
+		ApiClient apiClient= new ApiClient(); 
+		List <ComicInfo> listComic=ComicInfoExtractor.getComicInfo(apiClient,"sort=date_added:desc&limit=20");
+
+		// Create  comic tile with image and text
+		for (ComicInfo comic : listComic) {
+			panel.add(new ComicTile(comic));
+		}
+		return panel;
+	}
+}

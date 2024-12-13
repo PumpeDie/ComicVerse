@@ -1,5 +1,7 @@
 package fr.tse.fise2.ui;
 
+import fr.tse.fise2.ui.components.RoundedBorder;
+
 import java.awt.*;
 import java.awt.event.*;
 import java.io.File;
@@ -9,8 +11,6 @@ import javax.swing.*;
 import javax.swing.border.*;
 
 import com.formdev.flatlaf.FlatLightLaf;
-
-import fr.tse.fise2.ui.components.RoundedBorder;
 
 
 public class HomePage extends JPanel {
@@ -156,22 +156,22 @@ public class HomePage extends JPanel {
         tab1Button.setMaximumSize(new Dimension(Integer.MAX_VALUE, Integer.MAX_VALUE));
         tab1Button.setBackground(Color.red);
         tab1Button.setFocusPainted(false);
+
         // Allow to stretch both horizontally and vertically
         JButton tab2Button = createTabButton("Pour vous");
         tab2Button.setMaximumSize(new Dimension(Integer.MAX_VALUE, Integer.MAX_VALUE));
         tab2Button.setBackground(Color.ORANGE);
         tab2Button.setFocusPainted(false);
+
         JButton tab3Button = createTabButton("Ma bibliothèque");
         tab3Button.setMaximumSize(new Dimension(Integer.MAX_VALUE, Integer.MAX_VALUE));
         tab3Button.setBackground(Color.YELLOW);
         tab3Button.setFocusPainted(false);//enleve le focus quand on clique sur le bouton
+
         JButton tab4Button = createTabButton("Favoris");
         tab4Button.setMaximumSize(new Dimension(Integer.MAX_VALUE, Integer.MAX_VALUE)); 
         tab4Button.setBackground(Color.PINK);
         tab4Button.setFocusPainted(false);
-        
-        
-
        
         navigationPanel.add(tab1Button);
       
@@ -180,8 +180,6 @@ public class HomePage extends JPanel {
         navigationPanel.add(tab3Button);
         
         navigationPanel.add(tab4Button);
-       
-       
 
         add(navigationPanel, BorderLayout.WEST);
 
@@ -198,8 +196,6 @@ public class HomePage extends JPanel {
         contentPanel.add(new JLabel ("Content for Résultat de la recherche"), "Résultat de la recherche");
         add(contentPanel, BorderLayout.CENTER);
 
-
-
         // Add action listeners to the buttons to switch content
         CardLayout cardLayout = (CardLayout) contentPanel.getLayout();
         tab1Button.addActionListener(e -> cardLayout.show(contentPanel, "À la une"));
@@ -209,6 +205,7 @@ public class HomePage extends JPanel {
         
     }
 
+    // Méthode pour créer un bouton d'onglet
     private JButton createTabButton(String text) {
         JButton button = new JButton(text);
         button.setAlignmentX(CENTER_ALIGNMENT);
@@ -231,6 +228,7 @@ public class HomePage extends JPanel {
         contentPanel.repaint();     // Redraw the panel
     }
 
+    // Méthode pour effectuer une recherche
     private void performSearch() {
         String searchQuery = searchBar.getText().trim();
         if (!searchQuery.isEmpty()) {
