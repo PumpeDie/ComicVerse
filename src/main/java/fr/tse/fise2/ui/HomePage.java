@@ -1,5 +1,7 @@
 package fr.tse.fise2.ui;
 
+import fr.tse.fise2.ui.components.RoundedBorder;
+
 import java.awt.*;
 import java.awt.event.*;
 import java.io.File;
@@ -9,8 +11,6 @@ import javax.swing.*;
 import javax.swing.border.*;
 
 import com.formdev.flatlaf.FlatLightLaf;
-
-import fr.tse.fise2.ui.components.RoundedBorder;
 
 
 public class HomePage extends JPanel {
@@ -146,35 +146,40 @@ public class HomePage extends JPanel {
         add(upperPart, BorderLayout.NORTH);
 
         // Navigation tabs on the left
-        JPanel navigationPanel = new JPanel(new GridBagLayout());
+        JPanel navigationPanel = new JPanel();
+        navigationPanel.setLayout(new BoxLayout(navigationPanel, BoxLayout.Y_AXIS));
         navigationPanel.setBackground(Color.DARK_GRAY); // Set background color
-        navigationPanel.setPreferredSize(new Dimension(200, 600)); // Set preferred size
+        navigationPanel.setPreferredSize(new Dimension(200,600)); // Set preferred size
 
         // Create tab buttons
         JButton tab1Button = createTabButton("À la une");
+        tab1Button.setMaximumSize(new Dimension(Integer.MAX_VALUE, Integer.MAX_VALUE));
+        tab1Button.setBackground(Color.red);
+        tab1Button.setFocusPainted(false);
+
+        // Allow to stretch both horizontally and vertically
         JButton tab2Button = createTabButton("Pour vous");
+        tab2Button.setMaximumSize(new Dimension(Integer.MAX_VALUE, Integer.MAX_VALUE));
+        tab2Button.setBackground(Color.ORANGE);
+        tab2Button.setFocusPainted(false);
+
         JButton tab3Button = createTabButton("Ma bibliothèque");
+        tab3Button.setMaximumSize(new Dimension(Integer.MAX_VALUE, Integer.MAX_VALUE));
+        tab3Button.setBackground(Color.YELLOW);
+        tab3Button.setFocusPainted(false);//enleve le focus quand on clique sur le bouton
+
         JButton tab4Button = createTabButton("Favoris");
-        JButton tab5Button = createTabButton("Liste d'achat");
-
-        // Add buttons to the navigation panel with GridBagLayout
-        GridBagConstraints gbc = new GridBagConstraints();
-        gbc.fill = GridBagConstraints.HORIZONTAL;
-        gbc.insets = new Insets(10, 0, 10, 0); // Add vertical spacing between buttons
-        gbc.gridx = 0;
-        gbc.weightx = 1.0;
-        gbc.weighty = 1.0;
-
-        gbc.gridy = 0;
-        navigationPanel.add(tab1Button, gbc);
-        gbc.gridy = 1;
-        navigationPanel.add(tab2Button, gbc);
-        gbc.gridy = 2;
-        navigationPanel.add(tab3Button, gbc);
-        gbc.gridy = 3;
-        navigationPanel.add(tab4Button, gbc);
-        gbc.gridy = 4;
-        navigationPanel.add(tab5Button, gbc);
+        tab4Button.setMaximumSize(new Dimension(Integer.MAX_VALUE, Integer.MAX_VALUE)); 
+        tab4Button.setBackground(Color.PINK);
+        tab4Button.setFocusPainted(false);
+       
+        navigationPanel.add(tab1Button);
+      
+        navigationPanel.add(tab2Button);
+        
+        navigationPanel.add(tab3Button);
+        
+        navigationPanel.add(tab4Button);
 
         add(navigationPanel, BorderLayout.WEST);
 
@@ -191,17 +196,16 @@ public class HomePage extends JPanel {
         contentPanel.add(new JLabel ("Content for Résultat de la recherche"), "Résultat de la recherche");
         add(contentPanel, BorderLayout.CENTER);
 
-
-
         // Add action listeners to the buttons to switch content
         CardLayout cardLayout = (CardLayout) contentPanel.getLayout();
         tab1Button.addActionListener(e -> cardLayout.show(contentPanel, "À la une"));
         tab2Button.addActionListener(e -> cardLayout.show(contentPanel, "Pour vous"));
         tab3Button.addActionListener(e -> cardLayout.show(contentPanel, "Ma bibliothèque"));
         tab4Button.addActionListener(e -> cardLayout.show(contentPanel, "Favoris"));
-        tab5Button.addActionListener(e -> cardLayout.show(contentPanel, "Liste d'achat"));
+        
     }
 
+    // Méthode pour créer un bouton d'onglet
     private JButton createTabButton(String text) {
         JButton button = new JButton(text);
         button.setAlignmentX(CENTER_ALIGNMENT);
@@ -224,6 +228,7 @@ public class HomePage extends JPanel {
         contentPanel.repaint();     // Redraw the panel
     }
 
+    // Méthode pour effectuer une recherche
     private void performSearch() {
         String searchQuery = searchBar.getText().trim();
         if (!searchQuery.isEmpty()) {
