@@ -11,17 +11,6 @@ import fr.tse.fise2.ui.components.FavoritePanel;
 
 import javax.swing.*;
 import javax.swing.border.*;
-import javax.swing.Box;
-import javax.swing.BoxLayout;
-import javax.swing.ImageIcon;
-import javax.swing.JButton;
-import java.awt.MediaTracker;
-
-import javax.swing.JLabel;
-import javax.swing.JPanel;
-
-import javax.swing.border.EmptyBorder;
-
 
 import com.formdev.flatlaf.FlatLightLaf;
 
@@ -139,7 +128,7 @@ public class HomePage extends JPanel {
         loginPanel.addMouseListener(new MouseAdapter() {
             @Override
             public void mouseClicked(MouseEvent e) {
-                LoginFrame loginFrame = new LoginFrame();
+                LoginFrame loginFrame = new LoginFrame(HomePage.this);
                 loginFrame.setVisible(true);
             }
             @Override
@@ -258,5 +247,24 @@ public class HomePage extends JPanel {
         }
     }
 
-
+    // Méthode pour rafrachir le contenu après la connexion
+    public void refreshAfterLogin() {
+        SwingUtilities.invokeLater(() -> {
+            // Rafraîchir directement le panel actuel
+            CardLayout cardLayout = (CardLayout) contentPanel.getLayout();
+            
+            // Forcer le rafraîchissement de "À la une"
+            for (Component comp : contentPanel.getComponents()) {
+                if (comp instanceof GeneralRecommandation) {
+                    ((GeneralRecommandation) comp).refreshPanel();
+                }
+                if (comp instanceof FavoritePanel) {
+                    ((FavoritePanel) comp).loadFavorites();
+                }
+            }
+            
+            // Réafficher le panel actuel
+            cardLayout.show(contentPanel, "À la une");
+        });
+    }
 }

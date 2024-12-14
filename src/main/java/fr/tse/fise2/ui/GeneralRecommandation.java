@@ -22,6 +22,7 @@ public class GeneralRecommandation extends JPanel {
 
 	private List<ComicInfo> listGeneralRecommendation; // Liste pour stocker les résultats de l'API
     private JPanel recommandationPanel; // Panel contenant les comics affichés
+    private static final JLabel titleLabel = new JLabel("New", JLabel.CENTER); // Label pour le titre
 
 			
 	// Constructor that initializes the panel 
@@ -30,14 +31,12 @@ public class GeneralRecommandation extends JPanel {
 		// Set the layout to BorderLayout
 		setLayout(new BorderLayout()); 
 		
-		//label at the top
-		JLabel label=new JLabel("New",JLabel.CENTER);
-		Font font = new Font("Arial", Font.PLAIN, 30); 
-		label.setFont(font); 
-		label.setOpaque(true);
-		label.setForeground(Color.blue);
-		label.setBackground(Color.black);
-		add(label,BorderLayout.NORTH);
+		// Création du  titre
+		titleLabel.setFont(new Font("Arial", Font.PLAIN, 30));
+		titleLabel.setOpaque(true);
+		titleLabel.setForeground(Color.blue);
+		titleLabel.setBackground(Color.black);
+		add(titleLabel,BorderLayout.NORTH);
 		
 		try {
             // Initialiser la liste avec les données de l'API
@@ -87,7 +86,9 @@ public class GeneralRecommandation extends JPanel {
     public void refreshPanel() {
         if (listGeneralRecommendation != null) {
             // Supprimer l'ancien contenu du panel
-            recommandationPanel.removeAll();
+            remove(titleLabel);
+            removeAll();
+            add(titleLabel,BorderLayout.NORTH);
 
             // Recréer le panel à partir de la liste en mémoire
             recommandationPanel = createPanelFromList(listGeneralRecommendation);
@@ -107,7 +108,6 @@ public class GeneralRecommandation extends JPanel {
             });
 
             // Mettre à jour l'interface graphique
-            removeAll();
             add(scrollPane, BorderLayout.CENTER);
             revalidate();
             repaint();
