@@ -10,30 +10,35 @@ CREATE TABLE IF NOT EXISTS users (
 
 -- Table des bibliothèques utilisateur (relation user-comics)
 CREATE TABLE IF NOT EXISTS user_libraries (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
     user_id INTEGER NOT NULL,
+    comic_id TEXT NOT NULL,         -- ID du comic dans la base de données de l'API
+    comic_title TEXT NOT NULL,      -- infos utilisées pour comicInfoUI
+    comic_image_url TEXT,
+    comic_aliases TEXT,
+    comic_detail_url TEXT,
+    comic_character_credits TEXT,
+    comic_publication_date TEXT,
+    comic_deck TEXT,
     FOREIGN KEY(user_id) REFERENCES users(id)
-    user_name TEXT NOT NULL,
-
-    comic_title TEXT NOT NULL,         -- infos utilisées pour comicInfoUI
-    comic_image_url TEXT NOT NULL,
-    comic_aliases TEXT NOT NULL,
-    comic_detail_url TEXT NOT NULL,
-    comic_character_credits TEXT NOT NULL,
-    comic_publication_date TEXT NOT NULL,
-    comic_deck TEXT NOT NULL,
-    
-    
+    UNIQUE(user_id, comic_id)       -- Empêche d'ajouter plusieurs fois le même comic à la bibliothèque
 );
 
 -- Table des favoris
 CREATE TABLE IF NOT EXISTS favorites (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    created_at TEXT NOT NULL,
     user_id INTEGER NOT NULL,
-    library_id INTEGER NOT NULL,
+    comic_id TEXT NOT NULL,         -- Référence directe au comic dans la base de données de l'API
+    added_at TEXT NOT NULL,
     FOREIGN KEY(user_id) REFERENCES users(id),
-    FOREIGN KEY(library_id) REFERENCES libraries(id)
+    UNIQUE(user_id, comic_id)       -- Empêche d'ajouter plusieurs fois le même comic aux favoris
 );
 
 -- Index sur le nom d'utilisateur pour optimiser les recherches
 CREATE INDEX IF NOT EXISTS idx_username ON users(username);
+
+-- Index sur les bibliothèques utilisateur
+CREATE INDEX IF NOT EXISTS idx_user_libraries ON user_libraries(user_id);
+
+-- Index sur les favoris
+CREATE INDEX IF NOT EXISTS idx_favorites ON favorites(user_id);

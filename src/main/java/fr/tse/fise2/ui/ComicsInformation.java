@@ -25,7 +25,7 @@ import java.util.logging.SimpleFormatter;
 
 
 public class ComicsInformation extends JPanel {
-    private static final Logger LOGGER = Logger.getLogger(CharactersInformation.class.getName());
+    private static final Logger LOGGER = Logger.getLogger(ComicsInformation.class.getName());
     private static final int MAX_IMAGE_WIDTH = 500;
     private static final int MAX_IMAGE_HEIGHT = 600;
     
@@ -33,7 +33,7 @@ public class ComicsInformation extends JPanel {
     private final JPanel rightPanel;
     private final JPanel leftPanel;
 
-        // Initialisation du logger
+    // Initialisation du logger
     static {
         try {
             // Créez le dossier log s'il n'existe pas
@@ -51,7 +51,6 @@ public class ComicsInformation extends JPanel {
             LOGGER.severe("Erreur lors de la configuration du FileHandler : " + e.getMessage());
         }
     }
-
 
     public ComicsInformation(ComicInfo comic) {
         this.comic = Objects.requireNonNull(comic, "Comic cannot be null");
@@ -78,7 +77,7 @@ public class ComicsInformation extends JPanel {
         addInfoComponent(panel, "Title: " + comic.getName(), gbc, 0, 0.1);
         addInfoComponent(panel, "Aliases: " + comic.getAliases(), gbc, 1, 0.1);
         addInfoComponent(panel, "Character Credits: " + comic.getCharacterCredits(), gbc, 2, 0.1);
-        addInfoComponent(panel, "Publication Date: " + comic.getAliases(), gbc, 3, 0.1);
+        addInfoComponent(panel, "Publication Date: " + comic.getCoverDate(), gbc, 3, 0.1);
         addInfoComponent(panel, "Detail Url:" + comic.getApiDetailUrl(), gbc, 4, 0.1);
 
         // Ajout d'une description qui prend la moitié inférieure du panneau
@@ -132,6 +131,7 @@ public class ComicsInformation extends JPanel {
         }
         return imageLabel;
     }
+
     private Image scaleImage(Image image) {
         int width = image.getWidth(null);
         int height = image.getHeight(null);
@@ -148,24 +148,23 @@ public class ComicsInformation extends JPanel {
         return image;
     }
 
-        private JLabel createErrorLabel() {
-            JLabel label = new JLabel("Image not available");
-            label.setForeground(Color.RED);
-            return label;
-        }
+    private JLabel createErrorLabel() {
+        JLabel label = new JLabel("Image not available");
+        label.setForeground(Color.RED);
+        return label;
+    }
 
-        private void configureSplitPane() {
-            JSplitPane splitPane = new JSplitPane(
-                JSplitPane.HORIZONTAL_SPLIT,
-                leftPanel,
-                rightPanel
-            );
-            splitPane.setDividerLocation(MAX_IMAGE_WIDTH);  // Position fixe du diviseur à la largeur max du leftPanel
-            splitPane.setResizeWeight(0.5);             // 50% pour le panel gauche
-            splitPane.setDividerSize(0);                // Cache le diviseur
-            
-            // Ajout du JSplitPane au panel principal
-            add(splitPane, BorderLayout.CENTER);
-    
-}
+    private void configureSplitPane() {
+        JSplitPane splitPane = new JSplitPane(
+            JSplitPane.HORIZONTAL_SPLIT,
+            leftPanel,
+            rightPanel
+        );
+        splitPane.setDividerLocation(MAX_IMAGE_WIDTH);  // Position fixe du diviseur à la largeur max du leftPanel
+        splitPane.setResizeWeight(0.5);             // 50% pour le panel gauche
+        splitPane.setDividerSize(0);                // Cache le diviseur
+        
+        // Ajout du JSplitPane au panel principal
+        add(splitPane, BorderLayout.CENTER);
+    }
 }
