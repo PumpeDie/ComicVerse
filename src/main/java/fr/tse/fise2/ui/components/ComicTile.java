@@ -20,6 +20,7 @@ import java.net.URL;
     private final ComicInfo comic;
     private final JButton nameButton;
     private final JPanel buttonsPanel;
+    private final JButton imageButton;
 
     public ComicTile(ComicInfo comic) {
         this.comic = comic;
@@ -35,7 +36,7 @@ import java.net.URL;
         setBorder(BorderFactory.createLineBorder(Color.GRAY, 1)); // Bordure pour chaque vignette
 
         // Partie centrale : Image du comic
-        JButton imageButton = new JButton();
+        imageButton = new JButton();
         try {
             if (comic.getImageUrl() != null) {
                 ImageIcon comicImage = new ImageIcon(new URL(comic.getImageUrl()));
@@ -111,6 +112,7 @@ import java.net.URL;
             boutonFavoris.setPreferredSize(new Dimension(btnWidth, btnHeight)); // Taille ajustée
             boutonFavoris.setToolTipText("Ajouter aux Favoris");
             buttonsPanel.add(boutonFavoris);
+            
 
             // Bouton "Bibliothèque" (B)
             ComicButton boutonBibliotheque = new ComicButton(comic, ButtonType.LIBRARY);
@@ -151,4 +153,45 @@ import java.net.URL;
     public boolean hasUserButtons() {
         return buttonsPanel.getComponentCount() > 0; 
     }
+
+    public JPanel getButtonsPanel(){
+        return buttonsPanel;
+    }
+
+    @Override
+    public String toString() {
+        StringBuilder sb = new StringBuilder();
+        sb.append("ComicTile [");
+        sb.append("Comic Name: ").append(comic.getName()).append(", ");
+        sb.append("Has Image: ").append(imageButton.getIcon() != null ? "Yes" : "No").append(", ");
+        
+        // Détails sur les boutons
+        sb.append("Buttons Panel: ");
+        if (buttonsPanel != null && buttonsPanel.getComponentCount() > 0) {
+            sb.append("Contains ").append(buttonsPanel.getComponentCount()).append(" button(s): ");
+            for (Component comp : buttonsPanel.getComponents()) {
+                if (comp instanceof ComicButton) {
+                    ComicButton button = (ComicButton) comp;
+                    sb.append("[").append(button.getType().getLabel());
+                    
+                    // Si l'image est présente, ajouter l'info de l'image
+                    ImageIcon icon = (ImageIcon) button.getIcon();
+                    if (icon != null) {
+                        sb.append(", Icon: ").append(icon.getDescription());
+                    } else {
+                        sb.append(", No Image");
+                    }
+                    
+                    sb.append("] ");
+                }
+            }
+        } else {
+            sb.append("Empty");
+        }
+        
+        sb.append("]");
+        return sb.toString();
+    }
+
+    
 }

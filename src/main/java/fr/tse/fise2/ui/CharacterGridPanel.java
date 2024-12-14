@@ -3,6 +3,7 @@ package fr.tse.fise2.ui;
 import javax.swing.*;
 
 import fr.tse.fise2.model.CharacterInfo;
+import fr.tse.fise2.ui.components.CharacterTile;
 
 import java.awt.*;
 import java.util.List;

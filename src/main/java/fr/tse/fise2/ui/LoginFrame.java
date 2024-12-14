@@ -2,6 +2,7 @@ package fr.tse.fise2.ui;
 
 import fr.tse.fise2.db.DatabaseManager;
 import fr.tse.fise2.model.User;
+import fr.tse.fise2.ui.HomePage;
 
 import javax.swing.*;
 import java.awt.*;
@@ -11,6 +12,7 @@ public class LoginFrame extends JFrame {
     private final CardLayout cardLayout;
     private final JPanel cards;
     private final DatabaseManager dbManager;
+    private HomePage homePage;
     public static User loggedInUser;
 
     // Composants Login
@@ -24,13 +26,14 @@ public class LoginFrame extends JFrame {
     private JPasswordField confirmPasswordField;
     private JLabel registerMessageLabel;
 
-    public LoginFrame() {
+    public LoginFrame(HomePage homePage) {
         setTitle("ComicVerse - Connexion/Inscription");
         setSize(400, 400);
         setLocationRelativeTo(null);
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);
         setResizable(false);
 
+        this.homePage = homePage;
         dbManager = new DatabaseManager();
         cardLayout = new CardLayout();
         cards = new JPanel(cardLayout);
@@ -154,6 +157,10 @@ public class LoginFrame extends JFrame {
                     // Gérer la connexion réussie : Stocker l'utilisateur connecté
                     User user = dbManager.getUserByUsername(conn, username);
                     loggedInUser = user; 
+                    // Mettre à jour la page d'accueil
+                    if (homePage != null) {
+                        homePage.refreshAfterLogin();
+                    }
                     dispose();
                 } else {
                     loginMessageLabel.setText("Nom d'utilisateur ou mot de passe incorrect");
@@ -212,8 +219,4 @@ public class LoginFrame extends JFrame {
     public static boolean isUserLoggedIn() {
         return loggedInUser != null; // Retourne true si un utilisateur est connecté, false sinon.
     }
-    
-
-
-
 }

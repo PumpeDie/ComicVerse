@@ -6,6 +6,8 @@ import org.junit.jupiter.api.Test;
 import javax.swing.*;
 import java.awt.*;
 import fr.tse.fise2.model.CharacterInfo;
+import fr.tse.fise2.ui.components.CharacterTile;
+
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 

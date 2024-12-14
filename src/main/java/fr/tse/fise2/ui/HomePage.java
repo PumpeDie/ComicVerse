@@ -7,6 +7,8 @@ import java.awt.event.*;
 import java.io.File;
 import java.io.IOException;
 
+import fr.tse.fise2.ui.components.FavoritePanel;
+
 import javax.swing.*;
 import javax.swing.border.*;
 
@@ -126,7 +128,7 @@ public class HomePage extends JPanel {
         loginPanel.addMouseListener(new MouseAdapter() {
             @Override
             public void mouseClicked(MouseEvent e) {
-                LoginFrame loginFrame = new LoginFrame();
+                LoginFrame loginFrame = new LoginFrame(HomePage.this);
                 loginFrame.setVisible(true);
             }
             @Override
@@ -191,17 +193,25 @@ public class HomePage extends JPanel {
         contentPanel.add(recommandation, "À la une");
         contentPanel.add(new JLabel("Content for Pour vous"), "Pour vous");
         contentPanel.add(new JLabel("Content for Ma bibliothèque"), "Ma bibliothèque");
-        contentPanel.add(new JLabel("Content for Favoris"), "Favoris");
+        FavoritePanel favoritePanel= new FavoritePanel(); //ajout du panel des favoris
+        contentPanel.add(favoritePanel, "Favoris");
         contentPanel.add(new JLabel("Content for Liste d'achat"), "Liste d'achat");
         contentPanel.add(new JLabel ("Content for Résultat de la recherche"), "Résultat de la recherche");
         add(contentPanel, BorderLayout.CENTER);
 
         // Add action listeners to the buttons to switch content
         CardLayout cardLayout = (CardLayout) contentPanel.getLayout();
-        tab1Button.addActionListener(e -> cardLayout.show(contentPanel, "À la une"));
+        tab1Button.addActionListener(e -> {cardLayout.show(contentPanel, "À la une");
+        
+        recommandation.refreshPanel(); // Rafraîchir le contenu
+        });
+        
         tab2Button.addActionListener(e -> cardLayout.show(contentPanel, "Pour vous"));
         tab3Button.addActionListener(e -> cardLayout.show(contentPanel, "Ma bibliothèque"));
-        tab4Button.addActionListener(e -> cardLayout.show(contentPanel, "Favoris"));
+        
+        tab4Button.addActionListener(e -> {cardLayout.show(contentPanel, "Favoris");
+        favoritePanel.loadFavorites(); // Rafraîchir le contenu
+        });
         
     }
 
@@ -235,5 +245,26 @@ public class HomePage extends JPanel {
             // TODO: Implement actual search logic
             System.out.println("Searching for: " + searchQuery);
         }
+    }
+
+    // Méthode pour rafrachir le contenu après la connexion
+    public void refreshAfterLogin() {
+        SwingUtilities.invokeLater(() -> {
+            // Rafraîchir directement le panel actuel
+            CardLayout cardLayout = (CardLayout) contentPanel.getLayout();
+            
+            // Forcer le rafraîchissement de "À la une"
+            for (Component comp : contentPanel.getComponents()) {
+                if (comp instanceof GeneralRecommandation) {
+                    ((GeneralRecommandation) comp).refreshPanel();
+                }
+                if (comp instanceof FavoritePanel) {
+                    ((FavoritePanel) comp).loadFavorites();
+                }
+            }
+            
+            // Réafficher le panel actuel
+            cardLayout.show(contentPanel, "À la une");
+        });
     }
 }

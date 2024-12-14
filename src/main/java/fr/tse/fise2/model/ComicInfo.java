@@ -19,25 +19,36 @@ public class ComicInfo {
     private final String deck; // Résumé succinct
     private final String description; // Description détaillée
     private final String coverDate; // Date de publication imprimée sur la couverture
+    private Boolean inFavorite; // Pour savoir si le comic est dans les favoris
+    private Boolean inLibrary; // Pour savoir si le comic est dans la bibliothèque
+    private  Boolean inPurchase;  // Pour savoir si le comic est dans la liste d'achat
+    
+        public ComicInfo(
+            String name,
+            String imageUrl,
+            List<String> aliases,
+            String apiDetailUrl,
+            List<String> characterCredits,
+            String deck,
+            String description,
+            String coverDate
+        ) {
+            this.name = name;
+            this.imageUrl = imageUrl;
+            this.aliases = aliases;
+            this.apiDetailUrl = apiDetailUrl;
+            this.characterCredits = characterCredits;
+            this.deck = deck;
+            this.description = description;
+            this.coverDate = coverDate;
+            ComicInfoListSetter();
+        }
+    
+        public void ComicInfoListSetter(){
+            this.inFavorite=false;
+            this.inLibrary=false;
+            this.inPurchase=false;
 
-    public ComicInfo(
-        String name,
-        String imageUrl,
-        List<String> aliases,
-        String apiDetailUrl,
-        List<String> characterCredits,
-        String deck,
-        String description,
-        String coverDate
-    ) {
-        this.name = name;
-        this.imageUrl = imageUrl;
-        this.aliases = aliases;
-        this.apiDetailUrl = apiDetailUrl;
-        this.characterCredits = characterCredits;
-        this.deck = deck;
-        this.description = description;
-        this.coverDate = coverDate;
     }
 
     // Getters
@@ -73,6 +84,31 @@ public class ComicInfo {
         return coverDate;
     }
 
+
+    public Boolean getInFavorite() {
+        return inFavorite;
+    }
+
+    public Boolean getInLibrary() {
+        return inLibrary;
+    }
+
+    public Boolean getInPurchase() {
+        return inPurchase;
+    }
+
+    public void setInFavorite(Boolean inFavorite) {
+        this.inFavorite = inFavorite;
+    }
+
+    public void setInLibrary(Boolean inLibrary) {
+        this.inLibrary = inLibrary;
+    }
+
+    public void setInPurchase(Boolean inPurchase) {
+        this.inPurchase = inPurchase;
+    }
+
     @Override
     public String toString() {
         return "ComicInfo{" +
@@ -84,6 +120,9 @@ public class ComicInfo {
                 ", deck='" + deck + '\'' +
                 ", description='" + description + '\'' +
                 ", coverDate='" + coverDate + '\'' +
+                ", inFavorite=" + inFavorite +
+               ", inLibrary=" + inLibrary +
+               ", inPurchase=" + inPurchase +
                 '}';
     }
 }
