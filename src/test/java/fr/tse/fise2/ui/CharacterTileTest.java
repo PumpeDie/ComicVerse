@@ -5,18 +5,18 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import javax.swing.*;
 import java.awt.*;
-import fr.tse.fise2.model.CharacterInfo;
-import fr.tse.fise2.ui.components.CharacterTile;
+import fr.tse.fise2.model.ComicsCharacter;
+import fr.tse.fise2.ui.components.CharacterCard;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
 class CharacterTileTest {
-    private CharacterInfo character;
+    private ComicsCharacter character;
 
     @BeforeEach
     void setUp() {
-        character = new CharacterInfo(
+        character = new ComicsCharacter(
                 "Spider-Man",
                 "Peter Parker",
                 "Spidey",
@@ -31,7 +31,7 @@ class CharacterTileTest {
 
     @Test
     void testCharacterTileCreation() {
-        CharacterTile tile = new CharacterTile(character);
+        CharacterCard tile = new CharacterCard(character);
 
         // Vérifie que le JPanel a été bien créé
         assertNotNull(tile);
@@ -45,7 +45,7 @@ class CharacterTileTest {
     @Test
     void testMissingImage() {
         // Crée un personnage sans photo URL pour tester le cas où l'image est manquante
-        CharacterInfo characterWithoutImage = new CharacterInfo(
+        ComicsCharacter characterWithoutImage = new ComicsCharacter(
                 "Iron Man",
                 "Tony Stark",
                 "Shellhead",
@@ -56,7 +56,7 @@ class CharacterTileTest {
                 "Marvel Comics",
                 "http://publisher-image.com"
         );
-        CharacterTile tile = new CharacterTile(characterWithoutImage);
+        CharacterCard tile = new CharacterCard(characterWithoutImage);
 
         // Vérifie que le fond du bouton image est noir lorsque l'image est manquante
         JButton imageButton = (JButton) tile.getComponent(0); // Récupère le bouton de l'image
@@ -66,7 +66,7 @@ class CharacterTileTest {
 
     @Test
     void testCharacterTileNameAndTag() {
-        CharacterTile tile = new CharacterTile(character);
+        CharacterCard tile = new CharacterCard(character);
 
         // Vérifie que le nom du personnage est présent
         JButton nameButton = (JButton) ((JPanel) tile.getComponent(1)).getComponent(0); // Récupère le bouton du nom
@@ -82,7 +82,7 @@ class CharacterTileTest {
 
     @Test
     void testButtonActions() {
-        CharacterTile tile = new CharacterTile(character);
+        CharacterCard tile = new CharacterCard(character);
 
         // Crée un ActionListener pour vérifier les actions des boutons
         JButton nameButton = (JButton) ((JPanel) tile.getComponent(1)).getComponent(0); // Récupère le bouton du nom

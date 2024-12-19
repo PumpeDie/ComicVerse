@@ -2,7 +2,7 @@ package fr.tse.fise2.ui.components;
 
 import javax.swing.*;
 
-import fr.tse.fise2.model.ComicInfo;
+import fr.tse.fise2.model.Comic;
 import fr.tse.fise2.ui.LoginFrame;
 import fr.tse.fise2.ui.components.ComicButton.ButtonType;
 
@@ -16,13 +16,13 @@ import java.net.URL;
  * 
  * @autor Lauriane TUTALAMO
  */
- public class ComicTile extends JPanel {
-    private final ComicInfo comic;
+ public class ComicCard extends JPanel {
+    private final Comic comic;
     private final JButton nameButton;
     private final JPanel buttonsPanel;
     private final JButton imageButton;
 
-    public ComicTile(ComicInfo comic) {
+    public ComicCard(Comic comic) {
         this.comic = comic;
         this.nameButton =  new JButton(comic.getName());
         this.buttonsPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT, 5, 5));

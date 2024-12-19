@@ -1,8 +1,8 @@
 package fr.tse.fise2.ui.demo;
 
-import fr.tse.fise2.model.ComicInfo;
+import fr.tse.fise2.model.Comic;
 import fr.tse.fise2.ui.LoginFrame;
-import fr.tse.fise2.ui.components.ComicTile;
+import fr.tse.fise2.ui.components.ComicCard;
 import fr.tse.fise2.model.User;
 
 import javax.swing.*;
@@ -36,15 +36,15 @@ public class ComicTileDemo {
         frame.setSize(300, 500);
         frame.setLayout(new BorderLayout());
         
-        ComicInfo demoComic = createDemoComic();
-        ComicTile comicTile = new ComicTile(demoComic);
+        Comic demoComic = createDemoComic();
+        ComicCard comicTile = new ComicCard(demoComic);
         frame.add(comicTile, BorderLayout.CENTER);
         
         addWindowListener();
     }
 
-    private ComicInfo createDemoComic() {
-        return new ComicInfo(
+    private Comic createDemoComic() {
+        return new Comic(
             "Amazing Spider-Man #1",
             "https://www.nicepng.com/png/detail/46-465451_spider-man-png-spiderman-png.png",
             List.of(),

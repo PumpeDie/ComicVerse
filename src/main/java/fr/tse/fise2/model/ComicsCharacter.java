@@ -1,12 +1,13 @@
 package fr.tse.fise2.model;
-/*
- * Classe CharacterInfo
+
+/**
+ * Classe Character
  * Cette classe permet de stocker les informations d'un personnage.
  * 
- *  @autor Lauriane TUTALAMO
+ * @version 1.0
+ * @author Lauriane TUTALAMO
  */
-
-public class CharacterInfo {
+public class ComicsCharacter {
     private final String heroName;
     private final String realName;
     private final String aliases;
@@ -17,10 +18,9 @@ public class CharacterInfo {
     private final String publisherName;
     private final String publisherImage;
 
-
-    public CharacterInfo(String heroName, String realName, String aliases, String photoUrl, String birthDate,
-                         String shortDescription, int issueCount, String publisherName, String publisherImage
-                         ) {
+    // Constructeur 
+    public ComicsCharacter(String heroName, String realName, String aliases, String photoUrl, String birthDate,
+                         String shortDescription, int issueCount, String publisherName, String publisherImage) {
         this.heroName = heroName;
         this.realName = realName;
         this.aliases = aliases;
@@ -29,9 +29,10 @@ public class CharacterInfo {
         this.shortDescription = shortDescription;
         this.issueCount = issueCount;
         this.publisherName = publisherName;
-        this.publisherImage = publisherImage; }
-        
+        this.publisherImage = publisherImage; 
+    }        
 
+    // Getters
     public String getHeroName() {
         return heroName;
     }
@@ -68,21 +69,19 @@ public class CharacterInfo {
         return publisherImage;
     }
 
-    
-
+    // Méthode toString
     @Override
-public String toString() {
-    return "Character Information:\n" +
-            "----------------------\n" +
-            "Hero Name: " + (heroName != null ? heroName : "Inconnu") + "\n" +
-            "Real Name: " + (realName != null ? realName : "Inconnu") + "\n" +
-            "Aliases: " + (aliases != null ? aliases : "Aucun alias") + "\n" +
-            "Photo URL: " + (photoUrl != null ? photoUrl : "Aucune photo") + "\n" +
-            "Birth Date: " + (birthDate != null ? birthDate : "Inconnue") + "\n" +
-            "Short Description: " + (shortDescription != null ? shortDescription : "Aucune description") + "\n" +
-            "Issue Count: " + issueCount + "\n" +
-            "Publisher: " + (publisherName != null ? publisherName : "Inconnu") + "\n" +
-            "Publisher Image URL: " + (publisherImage != null ? publisherImage : "Aucune image") + "\n";
-}
-
+    public String toString() {
+        return "Character Information:\n" +
+                "----------------------\n" +
+                "Hero Name: " + (heroName != null ? heroName : "Inconnu") + "\n" +
+                "Real Name: " + (realName != null ? realName : "Inconnu") + "\n" +
+                "Aliases: " + (aliases != null ? aliases : "Aucun alias") + "\n" +
+                "Photo URL: " + (photoUrl != null ? photoUrl : "Aucune photo") + "\n" +
+                "Birth Date: " + (birthDate != null ? birthDate : "Inconnue") + "\n" +
+                "Short Description: " + (shortDescription != null ? shortDescription : "Aucune description") + "\n" +
+                "Issue Count: " + issueCount + "\n" +
+                "Publisher: " + (publisherName != null ? publisherName : "Inconnu") + "\n" +
+                "Publisher Image URL: " + (publisherImage != null ? publisherImage : "Aucune image") + "\n";
+    }
 }

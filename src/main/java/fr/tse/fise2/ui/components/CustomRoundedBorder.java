@@ -9,11 +9,15 @@ import java.awt.Insets;
 
 import javax.swing.border.AbstractBorder;
 
-public class RoundedBorder extends AbstractBorder {
+/**
+ * Classe permettant de créer une bordure arrondie
+ * Source: https://stackoverflow.com/questions/15025092/how-to-make-a-rounded-border-with-java-swing
+ */
+public class CustomRoundedBorder extends AbstractBorder {
     private int radius;
     private Color color;
 
-    public RoundedBorder(int radius, Color color) {
+    public CustomRoundedBorder(int radius, Color color) {
         this.radius = radius;
         this.color = color;
     }

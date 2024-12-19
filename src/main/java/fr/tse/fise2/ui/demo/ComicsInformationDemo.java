@@ -4,7 +4,7 @@ import java.util.Arrays;
 
 import javax.swing.JFrame;
 
-import fr.tse.fise2.model.ComicInfo;
+import fr.tse.fise2.model.Comic;
 import fr.tse.fise2.ui.ComicsInformation;
 
 public class ComicsInformationDemo {
@@ -14,7 +14,7 @@ public class ComicsInformationDemo {
     frame.setSize(1000, 800);
 
     // Create a sample ComicInfo object
-    ComicInfo sampleComic = new ComicInfo("Sample Comic", "http://example.com/image.jpg",
+    Comic sampleComic = new Comic("Sample Comic", "http://example.com/image.jpg",
             Arrays.asList("Alias 1", "Alias 2"), "http://example.com", Arrays.asList("Character 1", "Character 2", "spider"),
             "This is a sample synopsis of the comic.", "This is a detailed description of the comic.",
             "2023-10-01");
