@@ -1,7 +1,9 @@
+
 package fr.tse.fise2.ui.components;
 
 import fr.tse.fise2.model.Comic;
 import fr.tse.fise2.model.Favorite;
+import fr.tse.fise2.model.LibraryManager;
 
 import javax.swing.*;
 
@@ -30,7 +32,7 @@ public class ComicButton extends JButton {
     // Enumération des types de boutons
     public enum ButtonType {
         FAVORITE("Ajouter aux favoris","favorite_normal.png","favorite_clicked.png"), //Ajout pour chaque type de bouton , une icône normale et une qui apparait quand on clique dessus
-        LIBRARY("Ajouter à la bibliothèque",null,null),
+        LIBRARY("Ajouter à la bibliothèque","plus.png","moins.png"),
         WISHLIST("Ajouter à la liste d'achats",null,null);
 
         private final String label;
@@ -70,17 +72,38 @@ public class ComicButton extends JButton {
             this.setText(null);
             this.setMargin(new Insets(0, 0, 0, 0)); 
         }
+        
+        if(type.equals(ButtonType.LIBRARY)) {
+            //Pour centrer l'image quand c'est un bouton de la bibliothèque (même problème qu'avant), à modifier
+        	// dans la construction du tag
+            this.setText(null);
+            this.setMargin(new Insets(0, 0, 0, 0)); 
+        }
 
         // Charger les icônes dynamiques
         this.imageIconNormal = loadIcon(type.getNormalIcon());
         this.imageIconClicked = loadIcon(type.getClickedIcon());
 
         // Appliquer l'icône initiale
-        if (comic.getInFavorite() == null || comic.getInFavorite()==false) {
-            setIcon(imageIconNormal);  // Icône normale si pas favori
-        } else {
-            setIcon(imageIconClicked); // Icône cliquée si favori
+        if (type==ButtonType.FAVORITE){
+            
+            if (comic.getInFavorite() == null || comic.getInFavorite()==false) {
+                setIcon(imageIconNormal);  // Icône normale si pas favori
+            } else {
+                setIcon(imageIconClicked); // Icône cliquée si favori
+            }
         }
+       
+
+        if (type==ButtonType.LIBRARY){
+
+            if (comic.getInLibrary() == null || comic.getInLibrary()==false) {
+                setIcon(imageIconNormal);  // Icône normale si pas favori
+            } else {
+                setIcon(imageIconClicked); // Icône cliquée si favori
+            }
+        }
+        
         
         addActionListener(createActionListener());
     }
@@ -141,7 +164,23 @@ public class ComicButton extends JButton {
 
     private void handleLibrary() {
         // Simuler l'ajout du comic à la bibliothèque
-        System.out.println("Le comic " + comic.getName() + " a été ajouté à la bibliothèque.");
+    	if (LibraryManager.isInLibrary(comic)) {
+    		toggleIcon();
+    		System.out.println("Le comic " + comic.getName() + " a été retiré de la bibliothèque.");
+    		LibraryManager.removeComicFromLibrary(comic);
+    		
+    	} else {
+    		
+    		LibraryManager.readingStatus(comic);
+    		if (comic.getReadingStatus()==0 ||comic.getReadingStatus()==1 ||comic.getReadingStatus()==2) {
+    			toggleIcon();
+    			System.out.println("Le comic " + comic.getName() + " a été ajouté à la bibliothèque.");
+    			LibraryManager.addComicToLibrary(comic);
+    		}
+    		
+    	}
+    	
+    	
     }
 
     private void handleWishlist() {

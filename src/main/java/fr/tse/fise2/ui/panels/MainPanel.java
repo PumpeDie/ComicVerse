@@ -5,6 +5,7 @@ import fr.tse.fise2.exception.ApiException;
 import fr.tse.fise2.model.ComicsCharacter;
 import fr.tse.fise2.ui.LoginFrame;
 import fr.tse.fise2.ui.components.CustomRoundedBorder;
+import fr.tse.fise2.ui.components.LibraryPanel;
 
 import java.awt.*;
 import java.awt.event.*;
@@ -485,7 +486,8 @@ public class MainPanel extends JPanel implements MainView {
 		contentPanel.add(recommandation, "Home"); // Anciennement "À la une"
 		contentPanel.add(new JLabel("Content for For You"), "For You"); // Anciennement "Pour vous"
 		contentPanel.add(new JLabel("Content for Continue Reading"), "Continue Reading"); // Anciennement "Reprendre votre lecture"
-		contentPanel.add(new JLabel("Content for My Library"), "My Library"); // Anciennement "Ma bibliothèque"
+		LibraryPanel library= new LibraryPanel();
+		contentPanel.add(library, "My Library"); // Anciennement "Ma bibliothèque"
 		FavoritePanel favoritePanel = new FavoritePanel();
 		contentPanel.add(favoritePanel, "Favorites"); // Anciennement "Favoris"
 		contentPanel.add(new JLabel("Content for Shopping List"), "Shopping List"); // Anciennement "Liste d'achat"

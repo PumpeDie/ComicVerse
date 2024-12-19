@@ -23,9 +23,10 @@ public class Comic {
     private String coverDate; // Date de publication imprimée sur la couverture
     private Boolean inFavorite; // Pour savoir si le comic est dans les favoris
     private Boolean inLibrary; // Pour savoir si le comic est dans la bibliothèque
-    private  Boolean inPurchase;  // Pour savoir si le comic est dans la liste d'achat
+    private Boolean inPurchase;  // Pour savoir si le comic est dans la liste d'achat
     private List<String> personCredits; // Liste des crédits des personnes
     private final int id; 
+    private int readingStatus; // 0-lecture prévue ,1-lecture en cours ,2-lecture finie 
 
     public Comic(String name, String imageUrl,List<String> aliases, String apiDetailUrl,
                     List<String> characterCredits, List<String> personCredits, String deck, String description, String coverDate, int id) {
@@ -46,6 +47,7 @@ public class Comic {
         this.inFavorite=false;
         this.inLibrary=false;
         this.inPurchase=false;
+        this.readingStatus=-1;
 
     }
 
@@ -103,6 +105,14 @@ public class Comic {
     public Boolean getInPurchase() {
         return inPurchase;
     }
+    
+    public int getReadingStatus() {
+		return readingStatus;
+	}
+    
+    public void setReadingStatus(int readingStatus) {
+		this.readingStatus = readingStatus;
+	}
 
     public int getId(){
         return id;

@@ -1,0 +1,169 @@
+package fr.tse.fise2.ui.components;
+
+import java.awt.BorderLayout;
+import java.awt.CardLayout;
+import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.FlowLayout;
+import java.awt.GridLayout;
+import java.util.List;
+import java.util.concurrent.Flow;
+
+import javax.swing.JButton;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.JScrollBar;
+import javax.swing.JScrollPane;
+import javax.swing.SwingConstants;
+import javax.swing.plaf.basic.BasicScrollBarUI;
+
+import fr.tse.fise2.model.ComicInfo;
+import fr.tse.fise2.model.LibraryManager;
+import fr.tse.fise2.ui.GeneralRecommandation;
+
+public class LibraryPanel extends JPanel {
+	
+    // Define the panel for each card
+    private JPanel lecturePrevuePanel;
+    private JPanel lectureEnCoursPanel;
+    private JPanel lectureFiniePanel;
+
+    // CardLayout to manage switching between panels
+    private CardLayout cardLayout;
+    
+    private List<ComicInfo> comics;
+
+    public LibraryPanel () {
+        // Set the layout to CardLayout
+        cardLayout = new CardLayout();
+        setLayout(cardLayout);
+
+        // Initialize each panel
+        lecturePrevuePanel = createPanel(LibraryManager.getComicsLibrary(), 0);
+        lectureEnCoursPanel = createPanel(LibraryManager.getComicsLibrary(), 1);
+        lectureFiniePanel = createPanel(LibraryManager.getComicsLibrary(), 2);
+
+        // Add the panels to the CardLayout
+        add(lecturePrevuePanel, "Lecture prévue");
+        add(lectureEnCoursPanel, "Lecture en cours");
+        add(lectureFiniePanel, "Lecture finie");
+
+        
+    }
+
+    
+
+    // Method to create the individual panels
+    private JPanel createPanel(List<ComicInfo> comics, int choice) {
+        JPanel globalPanel = new JPanel();
+        JPanel panel = new JPanel();
+        panel.setBackground(Color.white);
+        panel.setLayout(new GridLayout(0, 4, 20, 20));
+
+        for (ComicInfo comic : comics) {
+            if (comic.getReadingStatus() == choice)
+                panel.add(new ComicTile(comic));
+        }
+
+        globalPanel.setLayout(new BorderLayout());
+
+        // Ajouter le navpanel au scrollPane
+        JScrollPane scrollPane = new JScrollPane(panel);
+        scrollPane.setPreferredSize(new Dimension(400, 300));
+
+        JScrollBar verticalScrollBar = scrollPane.getVerticalScrollBar();
+        verticalScrollBar.setUnitIncrement(16);
+        verticalScrollBar.setUI(new BasicScrollBarUI() {
+            @Override
+            protected void configureScrollBarColors() {
+                this.thumbColor = Color.CYAN;
+                this.trackColor = Color.LIGHT_GRAY;
+            }
+        });
+        
+        globalPanel.add(scrollPane, BorderLayout.CENTER);
+
+        // panel pour switch entre les panels
+        JPanel navPanel =new JPanel();
+        navPanel.setLayout(new FlowLayout());
+        // Button to switch to "Lecture prévue"
+        JButton lecturePrevueButton = new JButton("Lecture prévue");
+        lecturePrevueButton.setBackground(new Color(0, 123, 255)); // Light blue
+        lecturePrevueButton.setForeground(Color.WHITE); // White text
+        lecturePrevueButton.addActionListener(e -> cardLayout.show(this, "Lecture prévue"));
+    
+        navPanel.add(lecturePrevueButton);
+        
+        // Button to switch to "Lecture en cours"
+        JButton lectureEnCoursButton = new JButton("Lecture en cours");
+        lectureEnCoursButton.addActionListener(e -> cardLayout.show(this, "Lecture en cours"));
+        lectureEnCoursButton.setBackground(new Color(0, 123, 255)); // Light blue
+        lectureEnCoursButton.setForeground(Color.WHITE); // White text
+        navPanel.add(lectureEnCoursButton);
+        
+        // Button to switch to "Lecture finie"
+        JButton lectureFinieButton = new JButton("Lecture finie");
+        lectureFinieButton.addActionListener(e -> cardLayout.show(this, "Lecture finie"));
+        lectureFinieButton.setBackground(new Color(0, 123, 255)); // Light blue
+        lectureFinieButton.setForeground(Color.WHITE); // White text
+        navPanel.add(lectureFinieButton);
+
+
+        
+        globalPanel.add(navPanel, BorderLayout.SOUTH);
+        
+        // Add the Refresh button at the top (North) of the global panel
+        JButton refreshButton = new JButton("Refresh");
+        refreshButton.addActionListener(e -> refreshAllPanels(comics));
+        globalPanel.add(refreshButton, BorderLayout.NORTH);
+        
+        return globalPanel;
+    }
+    
+    // Method to refresh the panel content
+    private void refreshPanel(JScrollPane scrollPane, List<ComicInfo> comics, int choice) {
+        // Get the panel inside the JScrollPane (assuming it's a JPanel)
+        JPanel panel = (JPanel) scrollPane.getViewport().getView();
+
+        // Remove all current components from the panel (clearing the old comics)
+        panel.removeAll();
+
+        // Recreate the panel with the updated comics
+        JPanel newPanel = new JPanel();
+        newPanel.setBackground(Color.white);
+        newPanel.setLayout(new GridLayout(0, 4, 20, 20));
+
+        for (ComicInfo comic : comics) {
+            if (comic.getReadingStatus() == choice)
+                newPanel.add(new ComicTile(comic));
+        }
+
+        // Replace the old panel with the new one
+        scrollPane.setViewportView(newPanel);
+
+        // Revalidate and repaint the panel to update the layout
+        newPanel.revalidate();
+        newPanel.repaint();
+    }
+    
+   // Method to refresh all three panels at the same time
+    public void refreshAllPanels(List<ComicInfo> comics) {
+        // Refresh each panel by calling refreshPanel for each one
+        refreshPanel((JScrollPane) lecturePrevuePanel.getComponent(0), comics, 0); // "Lecture prévue"
+        refreshPanel((JScrollPane) lectureEnCoursPanel.getComponent(0), comics, 1); // "Lecture en cours"
+        refreshPanel((JScrollPane) lectureFiniePanel.getComponent(0), comics, 2); // "Lecture finie"
+    }
+
+    // Method to switch to a specific card
+    public void showCard(String cardName) {
+        cardLayout.show(this, cardName);
+    }
+    
+    
+    public void setComics(List<ComicInfo> comics) {
+        this.comics = comics;
+    }
+    public void getComics(List<ComicInfo> comics) {
+        this.comics = comics;
+    }
+}
