@@ -51,7 +51,7 @@ import java.net.URL;
         }
         imageButton.setFocusPainted(false); // Désactiver le focus visuel pour un rendu propre
         imageButton.addActionListener(e -> {
-            System.out.println("Opening comic details for: " + comic.getName());
+            System.out.println("Opening comic details for: " + comic.getName()+" id="+ comic.getId());
         });
         add(imageButton, BorderLayout.CENTER);
 
@@ -64,7 +64,8 @@ import java.net.URL;
         nameButton.setHorizontalAlignment(SwingConstants.CENTER); // Centrer le texte
         nameButton.setFocusPainted(false);
         nameButton.addActionListener(e -> {
-            System.out.println("Opening comic details for: " + comic.getName());
+            System.out.println("Opening comic details for: " + comic.getName()+" id="+ comic.getId());
+            System.out.println("Description: "+ comic.getDescription());
         });
         nameButton.setToolTipText(comic.getName()); 
         bottomPanel.add(this.nameButton); // Ajouter le nom à la première ligne
@@ -192,6 +193,4 @@ import java.net.URL;
         sb.append("]");
         return sb.toString();
     }
-
-    
 }

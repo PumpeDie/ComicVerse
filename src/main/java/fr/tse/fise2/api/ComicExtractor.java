@@ -8,12 +8,15 @@ import java.util.List;
 
 import com.fasterxml.jackson.databind.JsonNode;
 
+// TODO: Revoir le fonctionnement de cette classe comme pour CharacterExtractor (regardez la classe ComicsCharacter pour les informations nécessaires et CharacterExtractor pour savoir comment les récupérer sinon demander à Lauriane)
+// TODO: faire 2 fonctions (getComicByName anciennement getComicInfo et getComicById) pour récupérer les informations d'un comic par son nom ou son ID (encore une fois regardez la classe ComicsCharacter pour les informations nécessaires et CharacterExtractor pour savoir comment les récupérer sinon demander à Lauriane)
+
 /**
  * Classe pour extraire les informations des comics
  * 
  * @version 1.0
- * @author Vivien KIM
- */
+ * @author Vivien KIM et Lauriane TUTALAMO
+ */ 
 public class ComicExtractor {
 
 	public static List<Comic> getComicInfo(ApiClient apiClient, String queryParams) throws ApiException {
@@ -50,6 +53,10 @@ public class ComicExtractor {
 				// Date de publication imprimée sur la couverture
 				String coverDate=comicNode.has("cover_date") ? comicNode.get("cover_date").asText() : "Inconnu";
 				
+				// ID du comic
+				int comicId = comicNode.has("id") ? comicNode.get("id").asInt() : null;
+
+				// TODO: Bien sûr qu'il n'y a pas ces informations pour l'instant, il faut les récupérer (car elles sont primordiales pour l'affichage des détails du comic et peut être pour la recommandation de Bob) en appelant getComicById (à créer) pour récupérer les informations détaillées du comic (voir la classe CharacterExtractor pour avoir une idée de comment faire sinon demander à Lauriane)
 				// pas les infos
 				List<String> aliases = new ArrayList<>();
 				List<String> characterCredits = new ArrayList<>();
@@ -61,9 +68,11 @@ public class ComicExtractor {
 						aliases,
 						apiDetailUrl,
 						characterCredits,
+						null, // TODO: null pour l'instant mais doit être rempli
 						deck,
 						description,
-						coverDate
+						coverDate,
+						comicId
 				);
 
 				// Ajouter l'objet CharacterInfo à la liste

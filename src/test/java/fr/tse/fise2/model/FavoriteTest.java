@@ -16,8 +16,8 @@ public class FavoriteTest {
     @BeforeEach
     public void setUp() {
         // Initialiser les comics pour les tests
-        comic1 = new Comic("Comic 1", "url1", null, "url1", null, "deck1", "description1", "2024-12-01");
-        comic2 = new Comic("Comic 2", "url2", null, "url2", null, "deck2", "description2", "2024-12-02");
+        comic1 = new Comic("Comic 1", "url1", null, "url1",null, null, "deck1", "description1", "2024-12-01",7);
+        comic2 = new Comic("Comic 2", "url2", null, "url2", null,null,"deck2", "description2", "2024-12-02",6);
 
         // Réinitialiser les favoris avant chaque test
         Favorite.resetFavorites();

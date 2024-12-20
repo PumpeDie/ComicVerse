@@ -15,6 +15,8 @@ import java.util.logging.FileHandler;
 import java.util.logging.Logger;
 import java.util.logging.SimpleFormatter;
 
+// TODO: Revoir ce qui doit être affiché et comment l'afficher (regardez la classe ComicsCharacter pour les informations disponibles et CharacterExtractor pour savoir comment les récupérer sinon demander à Lauriane)
+
 /** 
  * This class is used to display the information of a character chosen by the user.
  * The JLabel displays the name of the character and the JTextArea displays the information of the character.
@@ -82,7 +84,7 @@ public class CharactersInformation extends JPanel {
         addInfoComponent(panel, "Real Name: " + character.getRealName(), gbc, 1, 0.1);
         addInfoComponent(panel, "Birth: " + character.getBirthDate(), gbc, 2, 0.1);
         addInfoComponent(panel, "First appearance: " + character.getAliases(), gbc, 3, 0.1);
-        addInfoComponent(panel, "Count of issue appeareance: " + character.getIssueCount(), gbc, 4, 0.1);
+        addInfoComponent(panel, "Appears in the comics: " + character.getIssueCredits(), gbc, 4, 0.1); // TODO: voir si on affiche issueCredits, VolumeCredits ou les deux
 
         // Ajout d'une description qui prend la moitié inférieure du panneau
         JTextArea descriptionArea = new JTextArea("Description: " + character.getShortDescription());

@@ -19,7 +19,7 @@ class ComicTileTest {
     
     @Test
     void shouldCreateComicTileWithoutUser() {
-        Comic comic = new Comic("Test Comic", "", List.of(), "", List.of(), "", "", "");
+        Comic comic = new Comic("Test Comic", "", List.of(), "", List.of(), null, "", "", "",5);
         ComicCard tile = new ComicCard(comic);
         
         assertNotNull(tile);
@@ -30,7 +30,7 @@ class ComicTileTest {
     void shouldCreateComicTileWithUser() {
         User testUser = new User("testUser", "password");
         LoginFrame.loggedInUser = testUser;
-        Comic comic = new Comic("Test Comic", "", List.of(), "", List.of(), "", "", "");
+        Comic comic = new Comic("Test Comic", "", List.of(), "", List.of(),null, "", "", "",4);
         
         ComicCard tile = new ComicCard(comic);
         
@@ -40,7 +40,7 @@ class ComicTileTest {
     @Test
     void shouldDisplayComicName() {
         String expectedName = "Test Comic";
-        Comic comic = new Comic(expectedName, "", List.of(), "", List.of(), "", "", "");
+        Comic comic = new Comic(expectedName, "", List.of(), "", List.of(),null, "", "", "",9);
         
         ComicCard tile = new ComicCard(comic);
         

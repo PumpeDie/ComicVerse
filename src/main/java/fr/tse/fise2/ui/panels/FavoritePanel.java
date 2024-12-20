@@ -22,7 +22,7 @@ public class FavoritePanel extends JPanel {
 
 	private final JPanel favoritesGridPanel;        // Panneau pour afficher les comics favoris
 	private final JTextField searchField;           // Barre de recherche pour filtrer les comics favoris
-	private List<Comic> favorites;              // Liste des comics favoris
+	private List<Comic> favorites;              	// Liste des comics favoris
 	private final FavoriteController controller;    // Contrôleur pour gérer les favoris
 
 	public FavoritePanel() {
@@ -39,7 +39,7 @@ public class FavoritePanel extends JPanel {
 		add(scrollPane, BorderLayout.CENTER);
 
 		// Barre de recherche
-		// TODO: Modifier la barre de recherche pour qu'elle soit plus intuitive et plus efficace
+		// TODO: Modifier la barre de recherche pour qu'elle soit plus intuitive et plus efficace et si possible plus attrayante
 		JPanel searchPanel = new JPanel(new BorderLayout());
 		searchField = new JTextField();
 		searchField.setToolTipText("Search for comics by name"); // Info-bulle pour la barre de recherche
@@ -125,8 +125,8 @@ public class FavoritePanel extends JPanel {
 	 * Cette méthode est appelée lorsque l'utilisateur clique sur le bouton "Reset".
 	 */
 	public void resetSearch() {
-		searchField.setText("");    // Effacer le texte de recherche
-		loadFavorites();    // Recharger tous les comics favoris
+		searchField.setText("");		// Effacer le texte de recherche
+		loadFavorites();    			// Recharger tous les comics favoris
 	}
 
 	public List<Comic> getFavorites(){
