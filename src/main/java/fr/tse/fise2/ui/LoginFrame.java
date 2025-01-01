@@ -204,6 +204,14 @@ public class LoginFrame extends JFrame {
 	
 		JButton loginButton = new JButton("Login");
 		JButton showRegisterButton = new JButton("Create an account");
+
+		// Définir le fond des boutons en noir
+		loginButton.setBackground(Color.BLACK);
+		showRegisterButton.setBackground(Color.BLACK);
+
+		// Définir la couleur du texte des boutons en blanc
+		loginButton.setForeground(Color.WHITE);
+		showRegisterButton.setForeground(Color.WHITE);
 	
 		// Ajout des composants
 		addComponent(panel, userLabel, 0, 1, 1);
@@ -263,7 +271,15 @@ public class LoginFrame extends JFrame {
 	
 		registerButton = new JButton("Sign Up");
 		JButton backToLoginButton = new JButton("Back to Login");
-	
+
+		// Définir le fond des boutons en noir
+		registerButton.setBackground(Color.BLACK);
+		backToLoginButton.setBackground(Color.BLACK);
+
+		// Définir la couleur du texte des boutons en blanc
+		registerButton.setForeground(Color.WHITE);
+		backToLoginButton.setForeground(Color.WHITE);
+			
 		// Ajout des composants (décalés d'une ligne pour l'icône)
 		addComponent(panel, usernameRegisterLabel, 0, 1, 1);
 		addComponent(panel, registerUsernameField, 1, 1, 1);

@@ -40,6 +40,7 @@ public class FavoritePanel extends JPanel {
 
 		// Barre de recherche
 		// TODO: Modifier la barre de recherche pour qu'elle soit plus intuitive et plus efficace et si possible plus attrayante
+		// TODO: Utiliser le LoaadingPanel pour le temps de chargement
 		JPanel searchPanel = new JPanel(new BorderLayout());
 		searchField = new JTextField();
 		searchField.setToolTipText("Search for comics by name"); // Info-bulle pour la barre de recherche
