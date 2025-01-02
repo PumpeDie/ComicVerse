@@ -5,7 +5,7 @@ import fr.tse.fise2.exception.ApiException;
 import fr.tse.fise2.model.ComicsCharacter;
 import fr.tse.fise2.ui.LoginFrame;
 import fr.tse.fise2.ui.components.CustomRoundedBorder;
-import fr.tse.fise2.ui.components.LibraryPanel;
+
 
 import java.awt.*;
 import java.awt.event.*;

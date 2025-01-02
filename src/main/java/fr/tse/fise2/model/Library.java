@@ -6,9 +6,11 @@ import java.util.List;
 import java.util.logging.Logger;
 
 import javax.swing.JOptionPane;
+import javax.swing.JScrollPane;
 
 import fr.tse.fise2.db.DatabaseManager;
 import fr.tse.fise2.ui.LoginFrame;
+import fr.tse.fise2.ui.panels.LibraryPanel;
 
 
 
@@ -24,17 +26,18 @@ public class Library {
 
 	public static void  readingStatus(Comic comic) {
 		
-		String[] options = {"Lecture prévue","En cours de lecture", "Lecture finie"};
-        int choice = JOptionPane.showOptionDialog(
-                null,
-                "Sélectionnez l'état de lecture du comic:",
-                "Choisir un statut de lecture",
-                JOptionPane.DEFAULT_OPTION,
-                JOptionPane.INFORMATION_MESSAGE,
-                null, // No icon
-                options, // The three options to choose from
-                options[0] // Default option ("Lecture prévue")
+		String[] options = {"Planned to read", "Currently reading", "Completed"};
+       int choice = JOptionPane.showOptionDialog(
+        null,
+        "Select the reading status of the comic:",
+        "Choose a reading status",
+        JOptionPane.DEFAULT_OPTION,
+        JOptionPane.INFORMATION_MESSAGE,
+        null, // No icon
+        options, // The three options to choose from
+        options[0] // Default option ("Planned to read")
         );
+
         // Handle the choice
         if (choice != -1) { // -1 means the user closed the dialog without making a choice
             
@@ -60,7 +63,7 @@ public class Library {
 			LOGGER.severe("Erreur d'ajout " + ex.getMessage());// pas necessaire
 		}
 
-            //updateFavoritePanel(); // Rafraîchir le panneau des favoris
+            
         }
     }
 
@@ -77,15 +80,11 @@ public class Library {
             } catch (SQLException ex) {
                 LOGGER.severe("Erreur pour supprimer " + ex.getMessage());// pas necessaire
             }
-    
-            //updateFavoritePanel(); // Rafraîchir le panneau des favoris
+            
         }
     }
 
-    // TODO: méthode pour initialiser la liste de la bibliothèque
-    // en faisant recours à une methode qui prend en entrée une liste d'id et une liste de reading status
-    // et qui va remplir la liste de la bibliothèque. méthode qui est appelé au moment de la connexion
-
+    
 	
 	public static boolean isInLibrary(Comic comic) {
 		return comicsLibrary.contains(comic);		

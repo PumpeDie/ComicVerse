@@ -21,15 +21,15 @@ import fr.tse.fise2.ui.components.ComicCard;
 public class LibraryPanel extends JPanel {
 	
     // Define the panel for each card
-    private JPanel lecturePrevuePanel;
-    private JPanel lectureEnCoursPanel;
-    private JPanel lectureFiniePanel;
-    private JPanel allLibraryPanel;
+    private static JPanel lecturePrevuePanel;
+    private static JPanel lectureEnCoursPanel;
+    private static JPanel lectureFiniePanel;
+    private static JPanel allLibraryPanel;
 
     // CardLayout to manage switching between panels
     private CardLayout cardLayout;
     
-    private List<Comic> comics=Library.getComicsLibrary();
+    private static List<Comic> comics=Library.getComicsLibrary();
 
     public LibraryPanel () {
         // Set the layout to CardLayout
@@ -44,9 +44,9 @@ public class LibraryPanel extends JPanel {
         allLibraryPanel =createPanel(comics,3);
 
         // Add the panels to the CardLayout
-        add(lecturePrevuePanel, "Lecture prévue");
-        add(lectureEnCoursPanel, "Lecture en cours");
-        add(lectureFiniePanel, "Lecture finie");
+        add(lecturePrevuePanel, "Plan to read");
+        add(lectureEnCoursPanel, "reading");
+        add(lectureFiniePanel, "Completed");
         add(allLibraryPanel,"all");
 
         
@@ -60,21 +60,13 @@ public class LibraryPanel extends JPanel {
         JPanel panel = new JPanel();
         panel.setBackground(Color.white);
         panel.setLayout(new GridLayout(0, 4, 20, 20));
+        
 
-        if (choice==3 ){
-            for (Comic comic : comics) {
-
-                panel.add(new ComicCard(comic));
-            }
-
-        }
-        else
-        {
         for (Comic comic : comics) {
-            if (comic.getReadingStatus() == choice)
-                panel.add(new ComicCard(comic));
-                }
-        }       
+            if (choice == 3 || comic.getReadingStatus() == choice) {
+            panel.add(new ComicCard(comic));
+            }
+        }   
 
         globalPanel.setLayout(new BorderLayout());
 
@@ -130,14 +122,14 @@ public class LibraryPanel extends JPanel {
         
         // Add the Refresh button at the top (North) of the global panel
         JButton refreshButton = new JButton("Refresh");
-        refreshButton.addActionListener(e -> refreshAllPanels(comics));
+        refreshButton.addActionListener(e -> refreshAllPanels());
         globalPanel.add(refreshButton, BorderLayout.NORTH);
         
         return globalPanel;
     }
     
     // Method to refresh the panel content
-    private void refreshPanel(JScrollPane scrollPane, List<Comic> comics, int choice) {
+    public static void refreshPanel(JScrollPane scrollPane, int choice) {
         // Get the panel inside the JScrollPane (assuming it's a JPanel)
         JPanel panel = (JPanel) scrollPane.getViewport().getView();
         
@@ -150,20 +142,12 @@ public class LibraryPanel extends JPanel {
         newPanel.setBackground(Color.white);
         newPanel.setLayout(new GridLayout(0, 4, 20, 20));
 
-        if (choice==3 ){
-            for (Comic comic : Library.getComicsLibrary()) {
-
-                newPanel.add(new ComicCard(comic));
-            }
-
-        }
-        else
-        {
         for (Comic comic : Library.getComicsLibrary()) {
-            if (comic.getReadingStatus() == choice)
-                newPanel.add(new ComicCard(comic));
-                }
-        }       
+            if (choice == 3 || comic.getReadingStatus() == choice) {
+            newPanel.add(new ComicCard(comic));
+            }
+        }   
+
         // Replace the old panel with the new one
         scrollPane.setViewportView(newPanel);
 
@@ -173,12 +157,12 @@ public class LibraryPanel extends JPanel {
     }
     
    // Method to refresh all three panels at the same time
-    public void refreshAllPanels(List<Comic> comics) {
+    public static void refreshAllPanels() {
         // Refresh each panel by calling refreshPanel for each one
-        refreshPanel((JScrollPane) lecturePrevuePanel.getComponent(0), comics, 0); // "Lecture prévue"
-        refreshPanel((JScrollPane) lectureEnCoursPanel.getComponent(0), comics, 1); // "Lecture en cours"
-        refreshPanel((JScrollPane) lectureFiniePanel.getComponent(0), comics, 2); // "Lecture finie"
-        refreshPanel((JScrollPane) allLibraryPanel.getComponent(0), comics, 3); // "Lecture finie"
+        refreshPanel((JScrollPane) lecturePrevuePanel.getComponent(0), 0); // "Lecture prévue"
+        refreshPanel((JScrollPane) lectureEnCoursPanel.getComponent(0), 1); // "Lecture en cours"
+        refreshPanel((JScrollPane) lectureFiniePanel.getComponent(0), 2); // "Lecture finie"
+        refreshPanel((JScrollPane) allLibraryPanel.getComponent(0), 3); // "all"
     }
 
     // Method to switch to a specific card
@@ -187,10 +171,30 @@ public class LibraryPanel extends JPanel {
     }
     
     
-    public void setComics(List<Comic> comics) {
-        this.comics = comics;
+    public static void setComics(List<Comic> comicsList) {
+        comics = comicsList;
     }
-    public void getComics(List<Comic> comics) {
-        this.comics = comics;
+    public static List<Comic> getComics() {
+        return comics;
     }
+
+    public static JPanel getLecturePrevuePanel(){
+        return lecturePrevuePanel;
+    }
+
+    public static JPanel getLectureEnCoursPanel(){
+        return lectureEnCoursPanel;
+    }
+
+    public static JPanel getLectureFiniePanel(){
+        return lectureFiniePanel;
+    }
+
+    public static JPanel getAllPanel(){
+        return  allLibraryPanel;
+    }
+
+
+
+    
 }
