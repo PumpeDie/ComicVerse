@@ -1,0 +1,175 @@
+package fr.tse.fise2.ui;
+
+import fr.tse.fise2.exception.CharacterDisplayException;
+import fr.tse.fise2.model.ComicsCharacter;
+
+import java.awt.*;
+import javax.swing.*;
+import java.net.URL;
+import java.io.File;
+import java.io.IOException;
+import javax.imageio.ImageIO;
+
+import java.util.Objects;
+import java.util.logging.FileHandler;
+import java.util.logging.Logger;
+import java.util.logging.SimpleFormatter;
+
+/** 
+ * This class is used to display the information of a character chosen by the user.
+ * The JLabel displays the name of the character and the JTextArea displays the information of the character.
+ * The information displayed are the name, the real name, the birth date, the aliases, the count of issue appeareance, the associated image, a mark and a description.
+ * 
+ * @author Luc SHANG
+ */
+public class CharactersInformation extends JPanel {
+    private static final Logger LOGGER = Logger.getLogger(CharactersInformation.class.getName());
+    private static final int MAX_IMAGE_WIDTH = 500;
+    private static final int MAX_IMAGE_HEIGHT = 600;
+    
+    private final ComicsCharacter character;
+    private final JPanel rightPanel;
+    private final JPanel leftPanel;
+    
+    // Initialisation du logger
+    static {
+        try {
+            // Créez le dossier log s'il n'existe pas
+            File logDir = new File("./logs");
+            if (!logDir.exists()) {
+                logDir.mkdir();
+            }
+
+            // Configurez le FileHandler pour enregistrer les logs dans un fichier
+            FileHandler fileHandler = new FileHandler("./logs/CharactersInformation.log", true);
+            fileHandler.setFormatter(new SimpleFormatter());
+            LOGGER.addHandler(fileHandler);
+            LOGGER.config("Logger initialisé avec succès.");
+        } catch (IOException e) {
+            LOGGER.severe("Erreur lors de la configuration du FileHandler : " + e.getMessage());
+        }
+    }
+    
+    /**
+     * Constructeur de la classe CharactersInformation
+     * Affiche les informations détaillées d'un personnage.
+     * 
+     * @param character les informations du personnage à afficher
+     */    
+    public CharactersInformation(ComicsCharacter character) {
+        this.character = Objects.requireNonNull(character, "Character cannot be null");
+        LOGGER.info("Création panneau pour: " + character.getHeroName());
+
+        // Mise en place du panel principal avec BorderLayout
+        setLayout(new BorderLayout());
+        this.rightPanel = createRightPanel();
+        this.leftPanel = createLeftPanel();
+        
+        // JSplitPane pour séparer les deux panels
+        configureSplitPane();
+    }
+    
+    private JPanel createRightPanel() {
+        JPanel panel = new JPanel(new GridBagLayout());
+        panel.setBackground(Color.BLACK);
+        
+        GridBagConstraints gbc = new GridBagConstraints();
+        gbc.insets = new Insets(5, 5, 5, 5);    // Marges entre les composants
+        gbc.fill = GridBagConstraints.HORIZONTAL;
+        gbc.weightx = 1.0;
+        
+        addInfoComponent(panel, "Name: " + character.getHeroName(), gbc, 0, 0.1);
+        addInfoComponent(panel, "Real Name: " + character.getRealName(), gbc, 1, 0.1);
+        addInfoComponent(panel, "Birth: " + character.getBirthDate(), gbc, 2, 0.1);
+        addInfoComponent(panel, "First appearance: " + character.getAliases(), gbc, 3, 0.1);
+        addInfoComponent(panel, "Count of issue appeareance: " + character.getIssueCount(), gbc, 4, 0.1);
+
+        // Ajout d'une description qui prend la moitié inférieure du panneau
+        JTextArea descriptionArea = new JTextArea("Description: " + character.getShortDescription());
+        descriptionArea.setLineWrap(true);
+        descriptionArea.setWrapStyleWord(true);
+        descriptionArea.setEditable(false);
+        descriptionArea.setBackground(Color.BLACK); 
+        descriptionArea.setForeground(Color.WHITE); 
+        gbc.gridy = 5;
+        gbc.weighty = 0.5; // Permet au synopsis de prendre 50% de l'espace vertical
+        gbc.fill = GridBagConstraints.BOTH;
+        panel.add(new JScrollPane(descriptionArea), gbc);
+        
+        return panel;
+    }
+    
+    private void addInfoComponent(JPanel panel, String text, GridBagConstraints gbc, int gridy, double weighty) {
+        gbc.gridy = gridy;
+        gbc.weighty = weighty;
+        JLabel label = new JLabel(text);
+        label.setForeground(Color.WHITE);
+        panel.add(label, gbc);
+    }
+    
+    private JPanel createLeftPanel() {
+        JPanel panel = new JPanel();
+        panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
+        panel.setBackground(Color.BLACK);
+        
+        try {
+            JLabel imageLabel = loadImage(character.getPhotoUrl());
+            panel.add(imageLabel);
+        } catch (CharacterDisplayException e) {
+            LOGGER.warning(e.getMessage());
+            panel.add(createErrorLabel());
+        }
+        
+        return panel;
+    }
+    
+    private JLabel loadImage(String imageUrl) throws CharacterDisplayException {
+        JLabel imageLabel = new JLabel();
+        try {
+            URL url = new URL(imageUrl);
+            Image image = ImageIO.read(url);
+            Image scaledImage = scaleImage(image);
+            imageLabel.setIcon(new ImageIcon(scaledImage));
+        } catch (IOException e) {
+            throw new CharacterDisplayException("Image loading failed", e);
+        }
+        return imageLabel;
+    }
+    
+    private Image scaleImage(Image image) {
+        int width = image.getWidth(null);
+        int height = image.getHeight(null);
+        
+        if (width > MAX_IMAGE_WIDTH || height > MAX_IMAGE_HEIGHT) {
+            double scale = Math.min((double)MAX_IMAGE_WIDTH/width, 
+                                  (double)MAX_IMAGE_HEIGHT/height);
+            return image.getScaledInstance(
+                (int)(width * scale),
+                (int)(height * scale),
+                Image.SCALE_SMOOTH
+            );
+        }
+        
+        return image;
+    }
+    
+    private JLabel createErrorLabel() {
+        JLabel label = new JLabel("Image not available");
+        label.setForeground(Color.RED);
+        return label;
+    }
+    
+    private void configureSplitPane() {
+        JSplitPane splitPane = new JSplitPane(
+            JSplitPane.HORIZONTAL_SPLIT,
+            leftPanel,
+            rightPanel
+        );
+        splitPane.setDividerLocation(MAX_IMAGE_WIDTH);  // Position fixe du diviseur à la largeur max du leftPanel
+        splitPane.setResizeWeight(0.5);             // 50% pour le panel gauche
+        splitPane.setDividerSize(0);                // Cache le diviseur
+        
+        // Ajout du JSplitPane au panel principal
+        add(splitPane, BorderLayout.CENTER);
+    }
+}
