@@ -42,6 +42,25 @@ public class Comic {
         this.id = id;
         ComicInfoListSetter();
     }
+
+    public Comic(String apiDetailUrl,
+                   int id,int readStatus,String name,String image_url) {
+        this.name = name;
+        this.imageUrl = image_url;
+        this.aliases = null;
+        this.apiDetailUrl = apiDetailUrl;
+        this.characterCredits = null;
+        this.deck = null;
+        this.description = null;
+        this.coverDate = null;
+        this.id=id;
+        this.inFavorite=false;
+        this.inLibrary=true;
+        this.inPurchase=false;
+        this.readingStatus=readStatus;
+    }
+
+
     
     public void ComicInfoListSetter() {
         this.inFavorite=false;
@@ -109,14 +128,15 @@ public class Comic {
     public int getReadingStatus() {
 		return readingStatus;
 	}
+
+    public int getId(){
+        return id;
+    }
     
     public void setReadingStatus(int readingStatus) {
 		this.readingStatus = readingStatus;
 	}
 
-    public int getId(){
-        return id;
-    }
     
     // Setters
     public void setName(String name) {

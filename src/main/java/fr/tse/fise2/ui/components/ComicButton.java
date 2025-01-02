@@ -3,7 +3,7 @@ package fr.tse.fise2.ui.components;
 
 import fr.tse.fise2.model.Comic;
 import fr.tse.fise2.model.Favorite;
-import fr.tse.fise2.model.LibraryManager;
+import fr.tse.fise2.model.Library;
 
 import javax.swing.*;
 
@@ -98,9 +98,9 @@ public class ComicButton extends JButton {
         if (type==ButtonType.LIBRARY){
 
             if (comic.getInLibrary() == null || comic.getInLibrary()==false) {
-                setIcon(imageIconNormal);  // Icône normale si pas favori
+                setIcon(imageIconNormal);  // Icône normale si pas dans la bibliothèque
             } else {
-                setIcon(imageIconClicked); // Icône cliquée si favori
+                setIcon(imageIconClicked); // Icône cliquée si dans la bibliothèque
             }
         }
         
@@ -164,18 +164,19 @@ public class ComicButton extends JButton {
 
     private void handleLibrary() {
         // Simuler l'ajout du comic à la bibliothèque
-    	if (LibraryManager.isInLibrary(comic)) {
+    	if (Library.isInLibrary(comic)) {
     		toggleIcon();
     		System.out.println("Le comic " + comic.getName() + " a été retiré de la bibliothèque.");
-    		LibraryManager.removeComicFromLibrary(comic);
+    		Library.removeComicFromLibrary(comic);
     		
     	} else {
     		
-    		LibraryManager.readingStatus(comic);
+    		Library.readingStatus(comic);
     		if (comic.getReadingStatus()==0 ||comic.getReadingStatus()==1 ||comic.getReadingStatus()==2) {
     			toggleIcon();
+                //appeler méthode pour ajouter un comic dans la database
     			System.out.println("Le comic " + comic.getName() + " a été ajouté à la bibliothèque.");
-    			LibraryManager.addComicToLibrary(comic);
+    			Library.addComicToLibrary(comic);
     		}
     		
     	}
