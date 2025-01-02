@@ -33,9 +33,10 @@ public class FavoritePanelTest {
 			Arrays.asList("Superhero1", "AdventurerX"),
 			"https://example.com/api/comic1",
 			Arrays.asList("Hero1", "Villain1", "Sidekick2"),
+			null,
 			"An exciting tale of a superhero's journey",
 			"SuperComic Adventures is about a superhero who fights evil in a futuristic city...",
-			"2023-10-01");
+			"2023-10-01",7);
 
 		// Ajouter le comic aux favoris
 		favoritePanel.addComicToFavorites(comic);
@@ -50,7 +51,7 @@ public class FavoritePanelTest {
 
 	@Test
 	public void testRemoveComicFromFavorites() {
-		Comic comic = new Comic("Comic 1", "https://example.com/comic1.jpg", null, null, null, null, null, null);
+		Comic comic = new Comic("Comic 1", "https://example.com/comic1.jpg", null,null, null, null, null, null, null,3);
 		favoritePanel.addComicToFavorites(comic);
 
 		// Vérifier que le comic a bien été ajouté
@@ -69,8 +70,8 @@ public class FavoritePanelTest {
 	@Test
 	public void testLoadFavorites() {
 		// Arrange: Ajoutez quelques comics aux favoris
-		Comic comic1 = new Comic("Comic 1", "https://example.com/comic1.jpg", null, null, null, null, null, null);
-		Comic comic2 = new Comic("Comic 2", "https://example.com/comic2.jpg", null, null, null, null, null, null);
+		Comic comic1 = new Comic("Comic 1", "https://example.com/comic1.jpg", null, null, null,null, null, null, null,9);
+		Comic comic2 = new Comic("Comic 2", "https://example.com/comic2.jpg", null, null, null,null,null, null, null,78);
 		
 		Favorite.addComicToFavorites(comic1);
 		Favorite.addComicToFavorites(comic2);
@@ -92,25 +93,28 @@ public class FavoritePanelTest {
 			Arrays.asList("Superhero1", "AdventurerX"),
 			"https://example.com/api/comic1",
 			Arrays.asList("Hero1", "Villain1", "Sidekick2"),
+			null,
 			"An exciting tale of a superhero's journey",
 			"SuperComic Adventures is about a superhero who fights evil in a futuristic city...",
-			"2023-10-01");
+			"2023-10-01",456);
 
 		Comic comic2 = new Comic("Comic 2", "https://example.com/mightyleague2.jpg",
 			Arrays.asList("MightyHero", "Captain Victory"),
 			"https://example.com/api/comic2",
 			Arrays.asList("Champion1", "Villainess", "Supporter3"),
+			null,
 			"The greatest heroes of all time unite to stop a new threat",
 			"Mighty League of Heroes follows the formation of a team of heroes working together to defeat a powerful enemy...",
-			"2023-11-15");
+			"2023-11-15",754);
 
 		Comic comic3 = new Comic("Special Comic","https://example.com/chronicles3.jpg",
 			Arrays.asList("KingdomExplorer", "The Last Monarch"),
 			"https://example.com/api/comic3",
 			Arrays.asList("ExplorerX", "MysteriousSorcerer"),
+			null,
 			"An epic tale of a forgotten kingdom and its rise from the ashes",
 			"Chronicles of the Lost Kingdom unveils the history of an ancient, forgotten kingdom and its quest to reclaim its former glory...",
-			"2024-01-30");
+			"2024-01-30",678);
 
 		Favorite.addComicToFavorites(comic1);
 		Favorite.addComicToFavorites(comic2);

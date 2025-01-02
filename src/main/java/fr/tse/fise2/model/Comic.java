@@ -2,6 +2,8 @@ package fr.tse.fise2.model;
 
 import java.util.List;
 
+import org.jsoup.Jsoup;
+
 /**
  * Classe Comic
  * Cette classe permet de stocker les informations des comics.
@@ -11,28 +13,32 @@ import java.util.List;
  * @author Lauriane TUTALAMO
  */
 public class Comic {
-    private final String name;
-    private final String imageUrl;
-    private final List<String> aliases; // Liste des alias
-    private final String apiDetailUrl; // URL des détails
-    private final List<String> characterCredits; // Liste des personnages
-    private final String deck; // Résumé succinct
-    private final String description; // Description détaillée
-    private final String coverDate; // Date de publication imprimée sur la couverture
+    private String name;
+    private  String imageUrl;
+    private  List<String> aliases; // Liste des alias
+    private  String apiDetailUrl; // URL des détails
+    private  List<String> characterCredits; // Liste des personnages
+    private  String deck; // Résumé succinct
+    private  String description; // Description détaillée
+    private String coverDate; // Date de publication imprimée sur la couverture
     private Boolean inFavorite; // Pour savoir si le comic est dans les favoris
     private Boolean inLibrary; // Pour savoir si le comic est dans la bibliothèque
     private  Boolean inPurchase;  // Pour savoir si le comic est dans la liste d'achat
-    
+    private List<String> personCredits; // Liste des crédits des personnes
+    private final int id; 
+
     public Comic(String name, String imageUrl,List<String> aliases, String apiDetailUrl,
-                    List<String> characterCredits, String deck, String description, String coverDate) {
+                    List<String> characterCredits, List<String> personCredits, String deck, String description, String coverDate, int id) {
         this.name = name;
         this.imageUrl = imageUrl;
         this.aliases = aliases;
         this.apiDetailUrl = apiDetailUrl;
         this.characterCredits = characterCredits;
+        this.personCredits = personCredits;
         this.deck = deck;
         this.description = description;
         this.coverDate = coverDate;
+        this.id = id;
         ComicInfoListSetter();
     }
     
@@ -41,6 +47,11 @@ public class Comic {
         this.inLibrary=false;
         this.inPurchase=false;
 
+    }
+
+    // Méthode pour supprimer les balises HTML pour le cas où on arrive à extraire la description html du volume 
+    private String removeHtmlTags(String html) {
+        return Jsoup.parse(html).text();
     }
 
     // Getters
@@ -62,6 +73,10 @@ public class Comic {
 
     public List<String> getCharacterCredits() {
         return characterCredits;
+    }
+
+    public List<String> getPersonCredits() {
+        return personCredits;
     }
 
     public String getDeck() {
@@ -89,6 +104,47 @@ public class Comic {
         return inPurchase;
     }
 
+    public int getId(){
+        return id;
+    }
+    
+    // Setters
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setImageUrl(String imageUrl) {
+        this.imageUrl = imageUrl;
+    }
+
+    public void setAliases(List<String> aliases) {
+        this.aliases = aliases;
+    }
+
+    public void setApiDetailUrl(String apiDetailUrl) {
+        this.apiDetailUrl = apiDetailUrl;
+    }
+
+    public void setCharacterCredits(List<String> characterCredits) {
+        this.characterCredits = characterCredits;
+    }
+
+    public void setPersonCredits(List<String> personCredits) {
+        this.personCredits = personCredits;
+    }
+
+    public void setDeck(String deck) {
+        this.deck = deck;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    public void setCoverDate(String coverDate) {
+        this.coverDate = coverDate;
+    }
+
     public void setInFavorite(Boolean inFavorite) {
         this.inFavorite = inFavorite;
     }
@@ -110,12 +166,14 @@ public class Comic {
                 ", aliases=" + String.join(", ", aliases) +
                 ", apiDetailUrl='" + apiDetailUrl + '\'' +
                 ", characterCredits=" + String.join(", ", characterCredits) +
+                ", personCredits=" + String.join(", ", personCredits) +
                 ", deck='" + deck + '\'' +
                 ", description='" + description + '\'' +
                 ", coverDate='" + coverDate + '\'' +
                 ", inFavorite=" + inFavorite +
                ", inLibrary=" + inLibrary +
-               ", inPurchase=" + inPurchase +
+               ", inPurchase=" + inPurchase + '\'' +
+               ", id=" + id +
                 '}';
     }
 }

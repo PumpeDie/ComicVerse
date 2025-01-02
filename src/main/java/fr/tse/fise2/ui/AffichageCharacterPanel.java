@@ -27,7 +27,7 @@ import java.util.List;
                 String characterName = "super"; // Exemple : "Frankenstein" ou "Spider-Man" ou "Batman" ou "green%20lantern"
 
                 // Appel à la méthode pour récupérer la liste des personnages
-                List<ComicsCharacter> characters = CharacterExtractor.getCharacterInfo(apiClient, characterName);
+                List<ComicsCharacter> characters = CharacterExtractor.getCharacterByName(apiClient, characterName);
 
                 // Affichage dans le terminal pour le suivi
                 System.out.println("Liste des personnages récupérés :");

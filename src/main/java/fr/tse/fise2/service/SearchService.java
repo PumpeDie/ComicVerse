@@ -24,7 +24,7 @@ public class SearchService {
 
 	public List<ComicsCharacter> searchCharacters(String query) throws ApiException {
 		String formattedQuery = formatCharacterNameForUrl(query);
-		return CharacterExtractor.getCharacterInfo(apiClient, formattedQuery);
+		return CharacterExtractor.getCharacterByName(apiClient, formattedQuery);
 	}
 
 	private String formatCharacterNameForUrl(String characterName) {

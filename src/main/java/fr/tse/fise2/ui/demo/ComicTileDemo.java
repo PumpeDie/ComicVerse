@@ -50,9 +50,11 @@ public class ComicTileDemo {
             List.of(),
             "",
             List.of(),
+            null,
             "Demo deck",
             "Demo description",
-            "2024-03"
+            "2024-03",
+            4
         );
     }
     

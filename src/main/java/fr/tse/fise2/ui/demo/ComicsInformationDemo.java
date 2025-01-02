@@ -15,9 +15,9 @@ public class ComicsInformationDemo {
 
     // Create a sample ComicInfo object
     Comic sampleComic = new Comic("Sample Comic", "http://example.com/image.jpg",
-            Arrays.asList("Alias 1", "Alias 2"), "http://example.com", Arrays.asList("Character 1", "Character 2", "spider"),
+            Arrays.asList("Alias 1", "Alias 2"), "http://example.com", Arrays.asList("Character 1", "Character 2", "spider"),null,
             "This is a sample synopsis of the comic.", "This is a detailed description of the comic.",
-            "2023-10-01");
+            "2023-10-01",2);
 
     // Add the ComicsInformation panel to the frame
     ComicsInformation comicInfoPanel = new ComicsInformation(sampleComic);
