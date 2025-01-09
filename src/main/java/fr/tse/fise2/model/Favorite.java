@@ -1,8 +1,12 @@
 package fr.tse.fise2.model;
 
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.logging.Logger;
 
+import fr.tse.fise2.db.DatabaseManager;
+import fr.tse.fise2.ui.LoginFrame;
 import fr.tse.fise2.ui.panels.FavoritePanel;
 
 /**
@@ -12,6 +16,8 @@ import fr.tse.fise2.ui.panels.FavoritePanel;
  * @author Lauriane TUTALAMO
  */
 public class Favorite {
+	private static final Logger LOGGER = Logger.getLogger(LoginFrame.class.getName());
+    private static DatabaseManager dbManager=new DatabaseManager();
 	// TODO: Intégerer les favoris dans la base de données
 
 	// Liste statique représentant les favoris
@@ -31,6 +37,17 @@ public class Favorite {
 			favorites.add(comic);
 			comic.setInFavorite(true);
 			updateFavoritePanel(); // Rafraîchir le panneau des favoris
+
+			try {
+            DatabaseManager.executeInTransaction(conn -> {
+                dbManager.addComicToFavorites(conn, comic,LoginFrame.getLoggedInUser());
+               
+               
+            });
+        } catch (SQLException ex) {
+            LOGGER.severe("Erreur d'ajout aux favoris" + ex.getMessage());// pas necessaire
+        }
+
 		}
 	}
 
@@ -39,6 +56,16 @@ public class Favorite {
 		if (favorites.remove(comic)) {
 			comic.setInFavorite(false);
 			updateFavoritePanel(); // Rafraîchir le panneau des favoris
+		
+			try {
+                DatabaseManager.executeInTransaction(conn -> {
+                    dbManager.deleteComicInFavorites(conn, comic,LoginFrame.getLoggedInUser());
+                   
+                });
+            } catch (SQLException ex) {
+                LOGGER.severe("Erreur pour supprimer des favoris" + ex.getMessage());// pas necessaire
+            }
+
 		}
 	}
 

@@ -396,4 +396,91 @@ public class DatabaseManager {
     public interface SqlOperation {
         void execute(Connection conn) throws SQLException;
     }
-}
+
+    // Méthode pour ajouter un comic à la base de donnée pour les favoris
+    public void addComicToFavorites(Connection conn, Comic comic, User user) throws SQLException {
+       
+        String sql = "INSERT INTO favorites (user_id,comic_id,comic_title,comic_favorite_status,comic_detail_url,comic_short_description,comic_image_url) VALUES (?, ?, ?, ?, ?, ?, ?)";
+        try (PreparedStatement pstmt = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+
+
+            pstmt.setInt(1, user.getId());
+            pstmt.setInt(2, comic.getId());
+            pstmt.setString(3,comic.getName());
+            pstmt.setString(4,comic.getInFavorite().toString());
+            pstmt.setString(5, comic.getApiDetailUrl());
+            pstmt.setString(6, comic.getDeck());
+            pstmt.setString(7, comic.getImageUrl());
+            pstmt.executeUpdate();
+
+
+           
+            LOGGER.info("Comic ajouté aux favoris: " + comic.getName());
+           
+        } catch (SQLException e) {
+            LOGGER.severe("Erreur ajout comic aux favoris: " + e.getMessage());
+            throw e;
+        }
+    }
+
+    // Méthode pour retirer un comic à la base de donnée pour les favoris
+    public void deleteComicInFavorites(Connection conn, Comic comic, User user) throws SQLException {
+        String sql = "DELETE FROM favorites WHERE user_id = ? AND comic_id = ?";
+       
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, user.getId());
+            pstmt.setInt(2, comic.getId());
+            int rowsAffected = pstmt.executeUpdate();
+           
+            if (rowsAffected > 0) {
+                LOGGER.info("Comic deleted from favorites: " + comic.getName());
+            } else {
+                LOGGER.warning("No comic found to delete for user in favorites: " + user.getUsername());
+            }
+           
+        } catch (SQLException e) {
+            LOGGER.severe("Error deleting comic from favorite: " + e.getMessage());
+            throw e;
+        }
+    }
+
+    public List <Comic> getComicFromFavoritesDatabase(Connection conn,User user) throws SQLException{
+
+
+        List<Comic> comicsFavoritesList = new ArrayList<>();
+        String sql = "select user_id,comic_id,comic_title,comic_favorite_status,comic_detail_url,comic_short_description,comic_image_url WHERE user_id = ? ";
+       
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, user.getId());
+           
+            try (ResultSet rs = pstmt.executeQuery()) {
+                while (rs.next()) {
+                    int idComic = rs.getInt("comic_id");  // Get the comic ID
+                    boolean inFavorite = true;
+                    String detail_url=rs.getString("comic_detail_url");
+                    String name =rs.getString("comic_title");
+                    String image =rs.getString("comic_image_url");
+                    String deck=rs.getString("comic_short_description");
+
+
+                    Comic comic = new Comic(name, image,null, detail_url,null,null,deck,null,null,idComic);
+                    comic.setInFavorite(inFavorite);
+                    comicsFavoritesList.add(comic);
+                   
+                    // Create a new ComicStatus object and add it to the list
+                   
+                    }
+                } catch (SQLException e) {
+                    LOGGER.severe("Error getting comics from favorites: " + e.getMessage());
+                    throw e;
+                }
+                return comicsFavoritesList;
+            }
+        }
+        
+
+        }
+           
+
+
+
