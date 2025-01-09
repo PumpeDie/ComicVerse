@@ -31,6 +31,11 @@ public class Favorite {
 		favoritePanel = panel;
 	}
 
+	public static void setFavorites(List<Comic> comics) {
+		favorites = comics;
+		//updateFavoritePanel();
+	}
+
 	// Méthode pour ajouter un comic aux favoris
 	public static void addComicToFavorites(Comic comic) {
 		if (!isFavorite(comic)) {
