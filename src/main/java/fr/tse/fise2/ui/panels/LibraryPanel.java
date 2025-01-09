@@ -5,6 +5,7 @@ import java.awt.CardLayout;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
+import java.awt.Graphics;
 import java.awt.GridLayout;
 import java.util.List;
 
@@ -13,6 +14,8 @@ import javax.swing.JPanel;
 import javax.swing.JScrollBar;
 import javax.swing.JScrollPane;
 import javax.swing.plaf.basic.BasicScrollBarUI;
+
+import org.springframework.stereotype.Component;
 
 import fr.tse.fise2.model.Comic;
 import fr.tse.fise2.model.Library;
@@ -135,7 +138,7 @@ public class LibraryPanel extends JPanel {
         
 
         // Remove all current components from the panel (clearing the old comics)
-        panel.removeAll();
+        panel.removeAll();  
 
         // Recreate the panel with the updated comics
         JPanel newPanel = new JPanel();
@@ -165,6 +168,47 @@ public class LibraryPanel extends JPanel {
         refreshPanel((JScrollPane) allLibraryPanel.getComponent(0), 3); // "all"
     }
 
+    public static void addComicCard(Comic comic) {
+        // Create a new ComicCard
+        ComicCard newCard1 = new ComicCard(comic);
+        ComicCard newCard2 = new ComicCard(comic);
+    
+        // Get the correct panel depending on the comic's status
+        int status = comic.getReadingStatus(); // 0 for 'Plan to Read', 1 for 'Reading', 2 for 'Completed'
+    
+        // Check if card is being added correctly to each panel
+        System.out.println("Adding comic card to the panels...");
+        
+        if (status == 0) {
+            // Get the panel inside the JScrollPane for "Plan to Read"
+            JPanel panel = (JPanel) ((JScrollPane) lecturePrevuePanel.getComponent(0)).getViewport().getView();
+            panel.add(newCard1);
+            System.out.println("Added to 'Plan to Read' panel");
+        } else if (status == 1) {
+            // Get the panel inside the JScrollPane for "Reading"
+            JPanel panel = (JPanel) ((JScrollPane) lectureEnCoursPanel.getComponent(0)).getViewport().getView();
+            panel.add(newCard1);
+            System.out.println("Added to 'Reading' panel");
+        } else if (status == 2) {
+            // Get the panel inside the JScrollPane for "Completed"
+            JPanel panel = (JPanel) ((JScrollPane) lectureFiniePanel.getComponent(0)).getViewport().getView();
+            panel.add(newCard1);
+            System.out.println("Added to 'Completed' panel");
+        }  
+    
+        // Get the panel inside the JScrollPane for "All Comics"
+        JPanel allPanel = (JPanel) ((JScrollPane) allLibraryPanel.getComponent(0)).getViewport().getView();
+        allPanel.add(newCard2);
+        System.out.println("Added to 'All Comics' panel");
+
+    
+    }
+
+    
+    
+      
+    
+    
     // Method to switch to a specific card
     public void showCard(String cardName) {
         cardLayout.show(this, cardName);

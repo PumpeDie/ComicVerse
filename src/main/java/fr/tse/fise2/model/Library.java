@@ -52,6 +52,8 @@ public class Library {
         if (!isInLibrary(comic)) {
             comicsLibrary.add(comic);
             comic.setInLibrary(true);
+            LibraryPanel.addComicCard(comic);
+            
 
             try {
 			DatabaseManager.executeInTransaction(conn -> {

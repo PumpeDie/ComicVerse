@@ -430,7 +430,7 @@ public class MainPanel extends JPanel implements MainView {
 		CardLayout cardLayout = (CardLayout) contentPanel.getLayout();
 		tab1Button.addActionListener(e -> {
 			cardLayout.show(contentPanel, "Home");
-			((GeneralRecommandationPanel) contentPanel.getComponent(0)).refreshPanel(); // Assuming "Home" matches "À la une"
+			//((GeneralRecommandationPanel) contentPanel.getComponent(0)).refreshPanel(); // Assuming "Home" matches "À la une"
 		});
 		tab2Button.addActionListener(e -> cardLayout.show(contentPanel, "For You"));
 		tab3Button.addActionListener(e -> cardLayout.show(contentPanel, "My Library"));

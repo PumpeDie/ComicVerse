@@ -16,7 +16,7 @@ import java.net.URL;
  * 
  * @autor Lauriane TUTALAMO
  */
- public class ComicCard extends JPanel {
+ public class ComicCard extends JPanel  {
     private final Comic comic;
     private final JButton nameButton;
     private final JPanel buttonsPanel;
@@ -142,6 +142,10 @@ import java.net.URL;
         return comic.getName();
     }
 
+    public Comic getComic(){
+        return comic;
+    }
+
     public JButton getNameButton() {
         return nameButton;
     }
@@ -193,4 +197,6 @@ import java.net.URL;
         sb.append("]");
         return sb.toString();
     }
+
+    
 }

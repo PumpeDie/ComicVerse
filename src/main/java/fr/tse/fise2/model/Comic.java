@@ -1,8 +1,12 @@
 package fr.tse.fise2.model;
 
+import java.beans.PropertyChangeListener;
+import java.beans.PropertyChangeSupport;
 import java.util.List;
 
 import org.jsoup.Jsoup;
+
+import fr.tse.fise2.ui.components.ComicButton;
 
 /**
  * Classe Comic
@@ -27,6 +31,10 @@ public class Comic {
     private List<String> personCredits; // Liste des crédits des personnes
     private final int id; 
     private int readingStatus; // 0-lecture prévue ,1-lecture en cours ,2-lecture finie 
+
+
+    private final PropertyChangeSupport pcs = new PropertyChangeSupport(this);
+
 
     public Comic(String name, String imageUrl,List<String> aliases, String apiDetailUrl,
                     List<String> characterCredits, List<String> personCredits, String deck, String description, String coverDate, int id) {
@@ -180,7 +188,9 @@ public class Comic {
     }
 
     public void setInLibrary(Boolean inLibrary) {
+        Boolean oldInLibrary = this.inLibrary;
         this.inLibrary = inLibrary;
+        pcs.firePropertyChange("inLibrary", oldInLibrary, inLibrary);
     }
 
     public void setInPurchase(Boolean inPurchase) {
@@ -206,4 +216,15 @@ public class Comic {
                ", id=" + id +
                 '}';
     }
+
+     // Add property change listeners
+    public void addPropertyChangeListener(PropertyChangeListener listener) {
+        pcs.addPropertyChangeListener(listener);
+    }
+
+    public void removePropertyChangeListener(PropertyChangeListener listener) {
+        pcs.removePropertyChangeListener(listener);
+    }
+
+    
 }
