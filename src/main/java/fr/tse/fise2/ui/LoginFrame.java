@@ -332,7 +332,11 @@ public class LoginFrame extends JFrame {
 					
 					
 
-					//Favorite.setFavorites(dbManager.getComicFromFavoritesDatabase(conn, user));
+					try {
+						Favorite.setFavorites(dbManager.getComicFromFavoritesDatabase(conn, user));
+					} catch (SQLException ex) {
+						LOGGER.severe("Erreur lors de la récupération des favoris via la base de donnée: " + ex.getMessage());
+					}
 
                     // Mettre à jour la page d'accueil
                     if (mainPanel != null) {

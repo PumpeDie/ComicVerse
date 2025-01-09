@@ -33,7 +33,7 @@ public class Favorite {
 
 	public static void setFavorites(List<Comic> comics) {
 		favorites = comics;
-		//updateFavoritePanel();
+		
 	}
 
 	// Méthode pour ajouter un comic aux favoris

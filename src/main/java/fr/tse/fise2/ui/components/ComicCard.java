@@ -163,8 +163,8 @@ import java.net.URL;
     }
 
     // Getters pour les tests unitaires
-    public String getComicName() {
-        return comic.getName();
+    public Comic getComic() {
+        return comic;
     }
 
     public Comic getComic(){

@@ -447,7 +447,7 @@ public class DatabaseManager {
 
 
         List<Comic> comicsFavoritesList = new ArrayList<>();
-        String sql = "select user_id,comic_id,comic_title,comic_detail_url,comic_deck,comic_image_url WHERE user_id = ? ";
+        String sql = "select user_id,comic_id,comic_title,comic_detail_url,comic_deck,comic_image_url FROM favorites WHERE user_id = ? ";
        
         try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setInt(1, user.getId());
@@ -465,9 +465,10 @@ public class DatabaseManager {
                     Comic comic = new Comic(name, image,null, detail_url,null,null,deck,null,null,idComic);
                     comic.setInFavorite(inFavorite);
                     comicsFavoritesList.add(comic);
+
+                    Logger.getLogger(DatabaseManager.class.getName()).info("Comic added to favorites via base de données");
                    
-                    // Create a new ComicStatus object and add it to the list
-                   
+                
                     }
                 } catch (SQLException e) {
                     LOGGER.severe("Error getting comics from favorites: " + e.getMessage());
