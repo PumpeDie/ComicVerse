@@ -33,7 +33,10 @@ CREATE TABLE IF NOT EXISTS favorites (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     user_id INTEGER NOT NULL,
     comic_id TEXT NOT NULL,         -- Référence directe au comic dans la base de données de l'API
-    added_at TEXT NOT NULL,
+    comic_title TEXT NOT NULL,
+    comic_detail_url TEXT,
+    comic_deck TEXT,
+    comic_image_url TEXT,
     FOREIGN KEY(user_id) REFERENCES users(id),
     UNIQUE(user_id, comic_id)       -- Empêche d'ajouter plusieurs fois le même comic aux favoris
 );

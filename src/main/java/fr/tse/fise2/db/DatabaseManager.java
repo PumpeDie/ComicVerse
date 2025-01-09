@@ -400,17 +400,16 @@ public class DatabaseManager {
     // Méthode pour ajouter un comic à la base de donnée pour les favoris
     public void addComicToFavorites(Connection conn, Comic comic, User user) throws SQLException {
        
-        String sql = "INSERT INTO favorites (user_id,comic_id,comic_title,comic_favorite_status,comic_detail_url,comic_short_description,comic_image_url) VALUES (?, ?, ?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO favorites (user_id,comic_id,comic_title,comic_detail_url,comic_deck,comic_image_url) VALUES (?, ?, ?, ?, ?, ?)";
         try (PreparedStatement pstmt = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
 
 
             pstmt.setInt(1, user.getId());
             pstmt.setInt(2, comic.getId());
             pstmt.setString(3,comic.getName());
-            pstmt.setString(4,comic.getInFavorite().toString());
-            pstmt.setString(5, comic.getApiDetailUrl());
-            pstmt.setString(6, comic.getDeck());
-            pstmt.setString(7, comic.getImageUrl());
+            pstmt.setString(4, comic.getApiDetailUrl());
+            pstmt.setString(5, comic.getDeck());
+            pstmt.setString(6, comic.getImageUrl());
             pstmt.executeUpdate();
 
 
@@ -448,7 +447,7 @@ public class DatabaseManager {
 
 
         List<Comic> comicsFavoritesList = new ArrayList<>();
-        String sql = "select user_id,comic_id,comic_title,comic_favorite_status,comic_detail_url,comic_short_description,comic_image_url WHERE user_id = ? ";
+        String sql = "select user_id,comic_id,comic_title,comic_detail_url,comic_deck,comic_image_url WHERE user_id = ? ";
        
         try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setInt(1, user.getId());
@@ -460,7 +459,7 @@ public class DatabaseManager {
                     String detail_url=rs.getString("comic_detail_url");
                     String name =rs.getString("comic_title");
                     String image =rs.getString("comic_image_url");
-                    String deck=rs.getString("comic_short_description");
+                    String deck=rs.getString("comic_deck");
 
 
                     Comic comic = new Comic(name, image,null, detail_url,null,null,deck,null,null,idComic);
