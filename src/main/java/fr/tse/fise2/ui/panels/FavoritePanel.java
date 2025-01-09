@@ -31,7 +31,7 @@ public class FavoritePanel extends JPanel {
 
 		// Panneau principal contenant les vignettes de comics
 		favoritesGridPanel = new JPanel();
-		favoritesGridPanel.setLayout(new GridLayout(0, 3, 10, 10)); // Grid avec 3 colonnes
+		favoritesGridPanel.setLayout(new GridLayout(0, 5, 10, 10)); // Grid avec 3 colonnes
 		favoritesGridPanel.setBackground(Color.BLACK);
 
 		// Ajouter le panneau de favoris dans un JScrollPane pour permettre le défilement
@@ -105,22 +105,23 @@ public class FavoritePanel extends JPanel {
 	 * Cette méthode est appelée à chaque fois que l'utilisateur tape dans la barre de recherche.
 	 */
 	public void filterFavorites() {
-		// TODO: Améliorer la méthode de filtrage pour qu'elle soit plus efficace
-		// TODO: Faire un drop down plutôt que refresh tout le panel
-		String searchText = searchField.getText().toLowerCase();    // Obtenir le texte de recherche
-		List<Comic> filteredFavorites = controller.filterFavorites(searchText); // Filtrer les favoris
-
-		favoritesGridPanel.removeAll();
-
-		for (Comic comic : filteredFavorites) {
-			ComicCard comicTile = new ComicCard(comic);
-			favoritesGridPanel.add(comicTile);
+		String searchText = searchField.getText().toLowerCase();
+	
+		for (Component component : favoritesGridPanel.getComponents()) {
+			if (component instanceof ComicCard) {
+				ComicCard comicTile = (ComicCard) component;
+				Comic comic = comicTile.getComic();
+				
+				// Masquer ou afficher en fonction de la correspondance
+				boolean matches = comic.getName().toLowerCase().contains(searchText);
+				comicTile.setVisible(matches);
+			}
 		}
-
+	
 		favoritesGridPanel.revalidate();
 		favoritesGridPanel.repaint();
 	}
-
+	
 	/**
 	 * Réinitialiser la recherche et afficher tous les comics favoris.
 	 * Cette méthode est appelée lorsque l'utilisateur clique sur le bouton "Reset".
