@@ -469,11 +469,13 @@ public class MainPanel extends JPanel implements MainView {
 		navigationPanel.setPreferredSize(new Dimension(200, 600));
 
 		// Create tab buttons
-		JButton tab1Button = createTabButton("Home", new Color(93, 153, 43));
+		JButton tab1Button = createTabButton("Home", new Color(93, 153, 43));		
+		tab1Button.setForeground(Color.YELLOW);
 		JButton tab2Button = createTabButton("For You", new Color(173, 137, 99));
 		JButton tab3Button = createTabButton("My Library",new Color(244, 146, 34));
 		JButton tab4Button = createTabButton("Favorites", new Color(183, 69, 168));
 		JButton tab5Button = createTabButton("Continue Reading", new Color(35, 89, 86)); 
+
 
 		navigationPanel.add(tab1Button);
 		if (userConnected) {

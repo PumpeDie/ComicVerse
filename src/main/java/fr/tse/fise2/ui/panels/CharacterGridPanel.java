@@ -22,7 +22,7 @@ public class CharacterGridPanel extends JPanel {
     private static final Logger logger = Logger.getLogger(CharacterGridPanel.class.getName()); // Logger pour la classe
 
     private static final int GRID_COLS = 5; // Nombre de colonnes fixes
-    private static final int GRID_ROWS = 2; // Nombre de lignes fixes
+    private static final int GRID_ROWS = 3; // Nombre de lignes fixes
     private static final int TILE_WIDTH = 200; // Largeur d'une vignette
     private static final int TILE_HEIGHT = 350; // Hauteur d'une vignette
     private static final int CHARACTERS_PER_PAGE = GRID_COLS * GRID_ROWS; // 25 personnages par page
@@ -47,17 +47,23 @@ public class CharacterGridPanel extends JPanel {
         // Créer le CardLayout et le panneau contenant les cartes
         cardLayout = new CardLayout();
         cardsPanel = new JPanel(cardLayout);
-
         
         // Créer le panneau de la grille
         gridPanel = new JPanel(new GridLayout(GRID_ROWS, GRID_COLS, 20, 20));
+
+        // Ajouter le panneau de la grille dans un JScrollPane personnalisé
+        JScrollPane scrollPane = CustomScrollBarUI.createScrollPane(gridPanel);
+
+        // Ajouter le panneau de favoris (grille avec barre de défilement) au CardLayout
+        cardsPanel.add(scrollPane, "Grid");
+
 
         // Créer et ajouter le LoadingPanel
         LoadingPanel loadingPanel = new LoadingPanel();
         cardsPanel.add(loadingPanel, "Loading");
 
         // Ajouter le panneau de la grille au CardLayout
-        cardsPanel.add(gridPanel, "Grid");
+        //cardsPanel.add(gridPanel, "Grid");
 
         // Ajouter le panneau contenant les cartes (CardLayout) au CharacterGridPanel
         add(cardsPanel, BorderLayout.CENTER);
