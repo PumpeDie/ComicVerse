@@ -23,8 +23,6 @@ public class CharacterGridPanel extends JPanel {
 
     private static final int GRID_COLS = 5; // Nombre de colonnes fixes
     private static final int GRID_ROWS = 3; // Nombre de lignes fixes
-    private static final int TILE_WIDTH = 200; // Largeur d'une vignette
-    private static final int TILE_HEIGHT = 350; // Hauteur d'une vignette
     private static final int CHARACTERS_PER_PAGE = GRID_COLS * GRID_ROWS; // 25 personnages par page
 
     private List<ComicsCharacter> characters; // Liste des personnages
@@ -35,9 +33,6 @@ public class CharacterGridPanel extends JPanel {
 
     private CardLayout cardLayout; // Layout pour changer de carte (vue)
     private JPanel cardsPanel; // Panneau contenant les cartes (vignettes et loading)
-
-    private CustomScrollBarUI customScrollBarUI; // UI personnalisée pour la barre de défilement
-    
     
     public CharacterGridPanel(List<ComicsCharacter> characters) {
         this.characters = characters;
@@ -49,7 +44,7 @@ public class CharacterGridPanel extends JPanel {
         cardsPanel = new JPanel(cardLayout);
         
         // Créer le panneau de la grille
-        gridPanel = new JPanel(new GridLayout(GRID_ROWS, GRID_COLS, 20, 20));
+        gridPanel = new JPanel(new GridLayout(0, GRID_COLS, 10, 10));
 
         // Ajouter le panneau de la grille dans un JScrollPane personnalisé
         JScrollPane scrollPane = CustomScrollBarUI.createScrollPane(gridPanel);
@@ -143,18 +138,10 @@ public class CharacterGridPanel extends JPanel {
         // Ajouter les personnages de la page actuelle
         for (int i = start; i < end; i++) {
             CharacterCard tile = new CharacterCard(characters.get(i));
-            tile.setPreferredSize(new Dimension(TILE_WIDTH, TILE_HEIGHT));
             gridPanel.add(tile);
         }
 
-        // Ajouter des panneaux vides pour compléter la grille si nécessaire
-        int emptySlots = CHARACTERS_PER_PAGE - (end - start);
-        for (int i = 0; i < emptySlots; i++) {
-            JPanel emptyPanel = new JPanel();
-            emptyPanel.setPreferredSize(new Dimension(TILE_WIDTH, TILE_HEIGHT));
-            emptyPanel.setOpaque(false);
-            gridPanel.add(emptyPanel);
-        }
+        
 
         gridPanel.revalidate();
         gridPanel.repaint();
