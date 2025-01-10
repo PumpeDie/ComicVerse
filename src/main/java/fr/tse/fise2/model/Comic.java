@@ -197,6 +197,22 @@ public class Comic {
         this.inPurchase = inPurchase;
     }
 
+    public void setComic(Comic comic){
+        this.name = comic.getName();
+        this.imageUrl = comic.getImageUrl();
+        this.aliases = comic.getAliases();
+        this.apiDetailUrl = comic.getApiDetailUrl();
+        this.characterCredits = comic.getCharacterCredits();
+        this.deck = comic.getDeck();
+        this.description = comic.getDescription();
+        this.coverDate = comic.getCoverDate();
+        //this.id=comic.getId();
+        this.inFavorite=comic.getInFavorite();
+        this.inLibrary=comic.getInLibrary();
+        this.inPurchase=comic.getInPurchase();
+        this.readingStatus=comic.getReadingStatus();
+    }
+
     // Méthode pour afficher les informations du comic
     @Override
     public String toString() {

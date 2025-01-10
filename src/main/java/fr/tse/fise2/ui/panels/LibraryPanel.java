@@ -123,10 +123,6 @@ public class LibraryPanel extends JPanel {
         
         globalPanel.add(navPanel, BorderLayout.SOUTH);
         
-        // Add the Refresh button at the top (North) of the global panel
-        JButton refreshButton = new JButton("Refresh");
-        refreshButton.addActionListener(e -> refreshAllPanels());
-        globalPanel.add(refreshButton, BorderLayout.NORTH);
         
         return globalPanel;
     }
