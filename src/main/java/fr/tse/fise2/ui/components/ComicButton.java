@@ -177,15 +177,17 @@ public class ComicButton extends JButton implements PropertyChangeListener  {
     private void handleLibrary() {
         // Simuler l'ajout du comic à la bibliothèque
     	if (Library.isInLibrary(comic)) {
+            
     		toggleIcon();
     		System.out.println("Le comic " + comic.getName() + " a été retiré de la bibliothèque.");
     		Library.removeComicFromLibrary(comic);
             
+            
 
-            //removeComicCardFromPanel();
+            
     		
     	} else {
-    		
+            
     		Library.readingStatus(comic);
     		if (comic.getReadingStatus()==0 ||comic.getReadingStatus()==1 ||comic.getReadingStatus()==2) {
     			toggleIcon();
@@ -193,6 +195,7 @@ public class ComicButton extends JButton implements PropertyChangeListener  {
     			System.out.println("Le comic " + comic.getName() + " a été ajouté à la bibliothèque.");
     			Library.addComicToLibrary(comic);
     		}
+        
     		
     	}
     	
@@ -235,32 +238,8 @@ public class ComicButton extends JButton implements PropertyChangeListener  {
         }
     }
 
-    private void removeComicCardFromPanel() {
-        // Get the parent of the comic card panel
-        Container parent = getParent(); // This is the immediate parent container of the button
-       
-         // Traverse upwards to find the correct parent that contains the ComicCard
-        while (parent != null) {
-        // Check if the parent is a ComicCardPanel
-        if (parent instanceof ComicCard) {
-            ComicCard comicCard = (ComicCard) parent;
-            
-            // Get the parent of the ComicCard (the container that holds the comic card)
-            Container grandParent = comicCard.getParent();
-            if (grandParent != null) {
-                // Remove the ComicCard from its parent container
-                grandParent.remove(comicCard); 
-                grandParent.revalidate(); // Revalidate the layout
-                grandParent.repaint(); // Repaint the container to update the UI
-                System.out.println("Le comic card a été retiré de la bibliothèque.");
-                break; // Exit the loop after removing the comic card
-            }
-        } else {
-            // If the parent is not a ComicCard, traverse further up the hierarchy
-            parent = parent.getParent();
-        }
-    }
-  }
+      
+  
 
    
 }

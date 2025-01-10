@@ -199,9 +199,47 @@ public class LibraryPanel extends JPanel {
         // Get the panel inside the JScrollPane for "All Comics"
         JPanel allPanel = (JPanel) ((JScrollPane) allLibraryPanel.getComponent(0)).getViewport().getView();
         allPanel.add(newCard2);
-        System.out.println("Added to 'All Comics' panel");
+        System.out.println("Added to 'All Comics' panel");    
+    }
 
+
+    public static void removeComicCard(Comic comic) {
+        // Get the correct panel depending on the comic's status
+        int status = comic.getReadingStatus(); // 0 for 'Plan to Read', 1 for 'Reading', 2 for 'Completed'
     
+        // Remove the comic card from the corresponding panel
+        if (status == 0) {
+            removeCardFromPanel(lecturePrevuePanel, comic);
+        } else if (status == 1) {
+            removeCardFromPanel(lectureEnCoursPanel, comic);
+        } else if (status == 2) {
+            removeCardFromPanel(lectureFiniePanel, comic);
+        }
+    
+        // Also remove the comic card from the "All Comics" panel
+        removeCardFromPanel(allLibraryPanel, comic);
+    }
+    
+    // Helper method to remove a specific card from the panel
+    private static void removeCardFromPanel(JPanel panel, Comic comic) {
+        // Get the panel inside the JScrollPane
+        JPanel scrollPanel = (JPanel) ((JScrollPane) panel.getComponent(0)).getViewport().getView();
+    
+        // Iterate over the components to find the corresponding ComicCard
+        for (int i = 0; i < scrollPanel.getComponentCount(); i++) {
+            if (scrollPanel.getComponent(i) instanceof ComicCard) {
+                ComicCard card = (ComicCard) scrollPanel.getComponent(i);
+                if (card.getComic().equals(comic)) {
+                    // Remove the card from the panel
+                    scrollPanel.remove(i);
+                    break;
+                }
+            }
+        }
+    
+        // Revalidate and repaint the panel to update the view
+        scrollPanel.revalidate();
+        scrollPanel.repaint();
     }
 
     

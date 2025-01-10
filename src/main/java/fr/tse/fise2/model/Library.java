@@ -73,6 +73,7 @@ public class Library {
     public static void removeComicFromLibrary(Comic comic) {
         if (comicsLibrary.remove(comic)) {
             comic.setInLibrary(false);
+            LibraryPanel.removeComicCard(comic);
 
             try {
                 DatabaseManager.executeInTransaction(conn -> {
@@ -89,11 +90,20 @@ public class Library {
     
 	
 	public static boolean isInLibrary(Comic comic) {
-		return comicsLibrary.contains(comic);		
+		return getComicsID().contains(comic.getId());	
 	}
 
 	public static List<Comic> getComicsLibrary() {
         return comicsLibrary;
+    }
+
+    public static List<Integer> getComicsID(){
+        List<Integer> listId=new ArrayList<>();
+        for(Comic comic :getComicsLibrary()){
+            listId.add(comic.getId());
+        }
+        return listId;
+
     }
     public static void setComicsLibrary(List<Comic> newComicsLibrary) {
         // Replace the current list with the new one

@@ -478,7 +478,7 @@ public class MainPanel extends JPanel implements MainView {
 	 * @return 
 	 */
 	private JPanel createContentPanel() {
-		JPanel contentPanel = new JPanel();
+		contentPanel = new JPanel();
 		contentPanel.setLayout(new CardLayout());
 		contentPanel.setBackground(Color.WHITE);
 
@@ -526,6 +526,7 @@ public class MainPanel extends JPanel implements MainView {
 		contentPanel.add(newPanel); // Add the new panel
 		contentPanel.revalidate();  // Revalidate the layout
 		contentPanel.repaint();     // Redraw the panel
+		
 	}
 
 	// Méthode pour effectuer une recherche
@@ -547,6 +548,7 @@ public class MainPanel extends JPanel implements MainView {
 		// Mise à jour de la partie supérieure (upperPart)
 		refreshUpperPart(); // Appel à la méthode qui recrée la upperPart
 		refreshNavigationPanel(); // Appel à la méthode qui recrée le panneau de navigation
+		LibraryPanel.refreshAllPanels();//Appel à la méthode qui recrée le panel de la bibliothèque
 
 		SwingUtilities.invokeLater(() -> {
 			// Rafraîchir directement le panel actuel
