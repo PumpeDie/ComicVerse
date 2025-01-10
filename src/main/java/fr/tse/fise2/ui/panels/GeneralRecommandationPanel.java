@@ -3,7 +3,10 @@ package fr.tse.fise2.ui.panels;
 import fr.tse.fise2.exception.ApiException;
 import fr.tse.fise2.model.Comic;
 import fr.tse.fise2.model.ComicManager;
+import fr.tse.fise2.model.Favorite;
+import fr.tse.fise2.model.Favorite;
 import fr.tse.fise2.model.Library;
+import fr.tse.fise2.ui.LoginFrame;
 import fr.tse.fise2.ui.components.ComicCard;
 import fr.tse.fise2.ui.components.CustomScrollBarUI;
 import fr.tse.fise2.controller.GeneralRecommandationController;
@@ -24,6 +27,7 @@ public class GeneralRecommandationPanel extends JPanel {
     private JPanel recommandationPanel;                 // Panel contenant les comics affichés
     private static final JLabel titleLabel = new JLabel("New", JLabel.CENTER); // Label pour le titre
     private GeneralRecommandationController controller;
+    private Favorite favoriteController;
             
     /**
      * Constructeur de la classe GeneralRecommandationPanel
@@ -77,14 +81,46 @@ public class GeneralRecommandationPanel extends JPanel {
                 if (allComic.getId()==comic.getId()){
                     panel.add(new ComicCard(allComic));
                     trouvé=true;
+                    System.out.println("Le comic "+comic.getId()+" est déjà dans la bibliothèque.");
                 }
                 
             }
+
+            for(Comic favoriteComic : Favorite.getFavorites()){
+                if (favoriteComic.getId()==comic.getId()){
+                    panel.add(new ComicCard(favoriteComic));
+                    trouvé=true;
+                    System.out.println("Le comic "+comic.getId()+" est déjà dans les favoris.");
+                }
+            }
+
             if(!trouvé){
                 panel.add(new ComicCard(comic));
             }
          
         }
+        System.out.println("Les boutons ont été mis à jour.");
+                
+        
+        /**
+            for (Component component : panel.getComponents()) {
+                if (component instanceof ComicCard) {
+                    ComicCard comicCard = (ComicCard) component;
+                    Comic comic = comicCard.getComic();
+                    
+                    // Vérifier si le bouton favoris n'est pas nul avant d'appeler setSelected
+                    if (userConnected && favorites.contains(comic) && comicCard.getBoutonFavoris() != null) {
+                        comicCard.getBoutonFavoris().setSelected(true);
+                        System.out.println("Le bouton favoris a été mis à jour pour : " + comic.getId());
+                    } else {
+                        // Gestion du cas où getBoutonFavoris() retourne null (si nécessaire)
+                        System.out.println("Le bouton favoris est nul pour le comic : " + comic.getId());
+                    }
+                }
+            }
+        */
+
+
         return panel;
     }
 

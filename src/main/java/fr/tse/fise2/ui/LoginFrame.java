@@ -338,6 +338,10 @@ public class LoginFrame extends JFrame {
 						LOGGER.severe("Erreur lors de la récupération des favoris via la base de donnée: " + ex.getMessage());
 					}
 
+					Library.setComicsLibrary(dbManager.getComicFromLibraryDatabase(conn, user));
+		
+					
+
                     // Mettre à jour la page d'accueil
                     if (mainPanel != null) {
                         mainPanel.refreshAfterLogin();

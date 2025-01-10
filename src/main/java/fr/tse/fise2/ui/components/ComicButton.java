@@ -229,7 +229,7 @@ public class ComicButton extends JButton implements PropertyChangeListener  {
         System.out.println("Le comic " + comic.getName() + " a été ajouté à la wishLIst.");
     }
 
-    private void updateIcon() {
+    public void updateIcon() {
         switch (type) {
             case FAVORITE:
                 if (comic.getInFavorite() == null || !comic.getInFavorite()) {
@@ -262,6 +262,10 @@ public class ComicButton extends JButton implements PropertyChangeListener  {
             updateIcon(); // Update the button text based on the new state
         }
         if ("inPurchase".equals(evt.getPropertyName())) {
+            updateIcon(); // Update the button text based on the new state
+        }
+
+        if ("inFavorite".equals(evt.getPropertyName())) {
             updateIcon(); // Update the button text based on the new state
         }
     }

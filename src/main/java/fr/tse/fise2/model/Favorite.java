@@ -31,8 +31,9 @@ public class Favorite {
 		favoritePanel = panel;
 	}
 
-	public static void setFavorites(List<Comic> comics) {
-		favorites = comics;
+	public static void setFavorites(List<Comic> newFavorites) {
+		favorites = newFavorites;
+		System.out.println("Les favoris ont été mis à jour.");
 		
 	}
 
