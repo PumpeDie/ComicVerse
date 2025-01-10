@@ -129,7 +129,7 @@ public class CharacterGridPanel extends JPanel {
     }
     
     // Met à jour la grille pour afficher les personnages de la page actuelle
-    private void updateGrid() {
+    public void updateGrid() {
         logger.info("Mise à jour de la grille pour la page: " + (currentPage + 1));
         gridPanel.removeAll(); // Supprime tous les composants actuels
         int start = currentPage * CHARACTERS_PER_PAGE;
@@ -150,9 +150,61 @@ public class CharacterGridPanel extends JPanel {
     }
 
     // Met à jour le label de la page
-    private void updatePageLabel() {
+    public void updatePageLabel() {
         int totalPages = (int) Math.ceil((double) characters.size() / CHARACTERS_PER_PAGE);
         pageLabel.setText("Page " + (currentPage + 1) + " / " + totalPages);
         logger.info("Mise à jour du label de page: Page " + (currentPage + 1) + " / " + totalPages);
     }
+
+    //Getter et setter
+    public int getCurrentPage() {
+        return currentPage;
+    }
+
+    public void setCurrentPage(int currentPage) {
+        this.currentPage = currentPage;
+        showLoadingAndUpdateGrid();
+    }
+
+    public List<ComicsCharacter> getCharacters() {
+        return characters;
+    }
+
+    public void setCharacters(List<ComicsCharacter> characters) {
+        this.characters = characters;
+        showLoadingAndUpdateGrid();
+    }
+    public JPanel getGridPanel() {
+        return gridPanel;
+    }
+
+    public void setGridPanel(JPanel gridPanel) {
+        this.gridPanel = gridPanel;
+    }
+
+    public JLabel getPageLabel() {
+        return pageLabel;
+    }
+
+    public void setPageLabel(JLabel pageLabel) {
+        this.pageLabel = pageLabel;
+    }
+
+    public CardLayout getCardLayout() {
+        return cardLayout;
+    }
+
+    public void setCardLayout(CardLayout cardLayout) {
+        this.cardLayout = cardLayout;
+    }
+
+    public JPanel getCardsPanel() {
+        return cardsPanel;
+    }
+
+    public void setCardsPanel(JPanel cardsPanel) {
+        this.cardsPanel = cardsPanel;
+    }
+
+    
 }

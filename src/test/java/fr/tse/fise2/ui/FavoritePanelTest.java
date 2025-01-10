@@ -9,6 +9,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
+import java.time.LocalDateTime;
 import java.util.Arrays;
 import java.util.List;
 
@@ -18,6 +19,10 @@ public class FavoritePanelTest {
 
 	@BeforeEach
 	public void setUp() {
+		//Création d'un nouvel utilisateur pour les tests
+ 		LoginFrame.loggedInUser = new User(1, "test", "test", LocalDateTime.now());
+
+
 		// Réinitialiser les favoris avant chaque test
 		Favorite.resetFavorites(); 
 		favoritePanel = new FavoritePanel();
@@ -25,9 +30,7 @@ public class FavoritePanelTest {
 
 	@Test
 	public void testAddComicToFavorites() {
-		// Création d'un utilisateur
-		LoginFrame.loggedInUser = new User("demo", "demo");
-
+		
 		// Création d'un comic de test
 		Comic comic = new Comic("Comic 1",  "https://example.com/supercomic1.jpg",
 			Arrays.asList("Superhero1", "AdventurerX"),
