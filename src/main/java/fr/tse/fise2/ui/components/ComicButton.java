@@ -1,13 +1,21 @@
+
 package fr.tse.fise2.ui.components;
 
 import fr.tse.fise2.model.Comic;
 import fr.tse.fise2.model.Favorite;
+import fr.tse.fise2.model.Library;
+import fr.tse.fise2.ui.panels.LibraryPanel;
 
 import javax.swing.*;
 
+import org.springframework.stereotype.Component;
+
+import java.awt.Container;
 import java.awt.Image;
 import java.awt.Insets;
 import java.awt.event.ActionListener;
+import java.beans.PropertyChangeEvent;
+import java.beans.PropertyChangeListener;
 import java.net.URL;
 
 
@@ -18,7 +26,7 @@ import java.net.URL;
  * 
  * @autor Lauriane TUTALAMO & *** ***
  */
-public class ComicButton extends JButton {
+public class ComicButton extends JButton implements PropertyChangeListener  {
 
     private final Comic comic;
     private final ButtonType type;
@@ -30,7 +38,7 @@ public class ComicButton extends JButton {
     // Enumération des types de boutons
     public enum ButtonType {
         FAVORITE("Ajouter aux favoris","favorite_normal.png","favorite_clicked.png"), //Ajout pour chaque type de bouton , une icône normale et une qui apparait quand on clique dessus
-        LIBRARY("Ajouter à la bibliothèque",null,null),
+        LIBRARY("Ajouter à la bibliothèque","plus.png","moins.png"),
         WISHLIST("Ajouter à la liste d'achats",null,null);
 
         private final String label;
@@ -65,22 +73,49 @@ public class ComicButton extends JButton {
         this.comic = comic;
         this.type = type;
 
+        // Add listener to comic for property changes
+        comic.addPropertyChangeListener(this);
+        
+
         if(type.equals(ButtonType.FAVORITE)) {
             //Pour centrer l'image quand c'est un bouton favoris
             this.setText(null);
             this.setMargin(new Insets(0, 0, 0, 0)); 
         }
+        
+        if(type.equals(ButtonType.LIBRARY)) {
+            //Pour centrer l'image quand c'est un bouton de la bibliothèque (même problème qu'avant), à modifier
+        	// dans la construction du tag
+            this.setText(null);
+            this.setMargin(new Insets(0, 0, 0, 0)); 
+        }
+
+      
 
         // Charger les icônes dynamiques
         this.imageIconNormal = loadIcon(type.getNormalIcon());
         this.imageIconClicked = loadIcon(type.getClickedIcon());
 
         // Appliquer l'icône initiale
-        if (comic.getInFavorite() == null || comic.getInFavorite()==false) {
-            setIcon(imageIconNormal);  // Icône normale si pas favori
-        } else {
-            setIcon(imageIconClicked); // Icône cliquée si favori
+        if (type==ButtonType.FAVORITE){
+            
+            if (comic.getInFavorite() == null || comic.getInFavorite()==false) {
+                setIcon(imageIconNormal);  // Icône normale si pas favori
+            } else {
+                setIcon(imageIconClicked); // Icône cliquée si favori
+            }
         }
+       
+
+        if (type==ButtonType.LIBRARY){
+
+            if (comic.getInLibrary() == null || comic.getInLibrary()==false) {
+                setIcon(imageIconNormal);  // Icône normale si pas dans la bibliothèque
+            } else {
+                setIcon(imageIconClicked); // Icône cliquée si dans la bibliothèque
+            }
+        }
+        
         
         addActionListener(createActionListener());
     }
@@ -141,11 +176,70 @@ public class ComicButton extends JButton {
 
     private void handleLibrary() {
         // Simuler l'ajout du comic à la bibliothèque
-        System.out.println("Le comic " + comic.getName() + " a été ajouté à la bibliothèque.");
+    	if (Library.isInLibrary(comic)) {
+            
+    		toggleIcon();
+    		System.out.println("Le comic " + comic.getName() + " a été retiré de la bibliothèque.");
+    		Library.removeComicFromLibrary(comic);
+            
+            
+
+            
+    		
+    	} else {
+            
+    		Library.readingStatus(comic);
+    		if (comic.getReadingStatus()==0 ||comic.getReadingStatus()==1 ||comic.getReadingStatus()==2) {
+    			toggleIcon();
+                //appeler méthode pour ajouter un comic dans la database
+    			System.out.println("Le comic " + comic.getName() + " a été ajouté à la bibliothèque.");
+    			Library.addComicToLibrary(comic);
+    		}
+        
+    		
+    	}
+    	
+    	
     }
 
     private void handleWishlist() {
         // Simuler l'ajout du comic à la liste d'achats
         System.out.println("Le comic " + comic.getName() + " a été ajouté à la liste d'achats.");
     }
+
+    private void updateIcon() {
+        switch (type) {
+            case FAVORITE:
+                if (comic.getInFavorite() == null || !comic.getInFavorite()) {
+                    setIcon(imageIconNormal);
+                } else {
+                    setIcon(imageIconClicked);
+                }
+                break;
+            case LIBRARY:
+                if (comic.getInLibrary() == null || !comic.getInLibrary()) {
+                    setIcon(imageIconNormal);
+                } else {
+                    setIcon(imageIconClicked);
+                }
+                break;
+            case WISHLIST:
+                // Handle wishlist icon (if needed)
+                setIcon(imageIconNormal);  // Assuming one normal icon for wishlist
+                break;
+        }
+    }
+
+    @Override
+    public void propertyChange(PropertyChangeEvent evt) {
+        // If the property changes for the corresponding button type, update the button's text
+        if ("inLibrary".equals(evt.getPropertyName())) {
+            updateIcon(); // Update the button text based on the new state
+        }
+    }
+
+      
+  
+
+   
 }

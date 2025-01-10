@@ -1,10 +1,16 @@
 package fr.tse.fise2.db;
 
+
+import fr.tse.fise2.exception.ApiException;
+import fr.tse.fise2.model.Comic;
 import fr.tse.fise2.model.User;
+import fr.tse.fise2.service.ComicService;
 
 import java.io.File;
 import java.io.IOException;
 import java.util.logging.Logger;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.logging.FileHandler;
 import java.util.logging.SimpleFormatter;
 import java.nio.file.Files;
@@ -274,6 +280,93 @@ public class DatabaseManager {
         User user = getUserByUsername(conn, username);
         return user != null && user.getPassword().equals(password);
     }
+
+
+     /**
+     * Récupère un utilisateur par son nom d'utilisateur
+     * 
+     * @param username le nom d'utilisateur
+     * @return l'utilisateur trouvé, ou null si aucun utilisateur n'est trouvé
+     * @throws SQLException si la requête échoue
+     */
+    public void addComicToLibrary(Connection conn, Comic comic, User user) throws SQLException {
+        
+        String sql = "INSERT INTO user_libraries (user_id,comic_id,comic_title,comic_read_status,comic_detail_url,comic_title,comic_image_url) VALUES (?, ?, ?, ?, ?, ?, ?)";
+        try (PreparedStatement pstmt = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+
+            pstmt.setInt(1, user.getId());
+            pstmt.setInt(2, comic.getId());
+            pstmt.setString(3,comic.getName());
+            pstmt.setInt(4,comic.getReadingStatus());
+            pstmt.setString(5, comic.getApiDetailUrl());
+            pstmt.setString(6, comic.getName());
+            pstmt.setString(7, comic.getImageUrl());
+            pstmt.executeUpdate();
+
+           
+            LOGGER.info("Comic ajouté : " + comic.getName());
+            
+        } catch (SQLException e) {
+            LOGGER.severe("Erreur ajout comic : " + e.getMessage());
+            throw e;
+        }
+    }
+
+    public void deleteComicInLibrary(Connection conn, Comic comic, User user) throws SQLException {
+        String sql = "DELETE FROM user_libraries WHERE user_id = ? AND comic_id = ?";
+        
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, user.getId());
+            pstmt.setInt(2, comic.getId());
+            int rowsAffected = pstmt.executeUpdate();
+            
+            if (rowsAffected > 0) {
+                LOGGER.info("Comic deleted from library: " + comic.getName());
+            } else {
+                LOGGER.warning("No comic found to delete for user: " + user.getUsername());
+            }
+            
+        } catch (SQLException e) {
+            LOGGER.severe("Error deleting comic from library: " + e.getMessage());
+            throw e;
+        }
+    }
+    
+
+    public List <Comic> getComicFromLibraryDatabase(Connection conn,User user) throws SQLException{
+
+        List<Comic> comicsList = new ArrayList<>();
+        String sql = "select comic_id,comic_read_status,comic_detail_url,comic_title,comic_image_url from user_libraries WHERE user_id = ? ";
+        
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, user.getId());
+            
+            try (ResultSet rs = pstmt.executeQuery()) {
+                while (rs.next()) {
+                    int idComic = rs.getInt("comic_id");  // Get the comic ID
+                    int readStatus = rs.getInt("comic_read_status"); // Get the read status
+                    String detail_url=rs.getString("comic_detail_url");
+                    String name =rs.getString("comic_title");
+                    String image =rs.getString("comic_image_url");
+
+                    Comic comic=new Comic(detail_url, idComic, readStatus,name,image);
+                    comicsList.add(comic);
+                    
+                    // Create a new ComicStatus object and add it to the list
+                   
+                }
+            }
+            return comicsList;
+            
+            
+        } catch (SQLException e) {
+            LOGGER.severe("Error deleting comic from library: " + e.getMessage());
+            throw e;
+        }
+    }
+
+
+
 
     /**
      * Interface fonctionnelle pour exécuter une opération SQL

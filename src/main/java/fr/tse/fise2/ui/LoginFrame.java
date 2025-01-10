@@ -1,7 +1,11 @@
 package fr.tse.fise2.ui;
 
+
 import fr.tse.fise2.db.DatabaseManager;
+import fr.tse.fise2.exception.ApiException;
+import fr.tse.fise2.model.Library;
 import fr.tse.fise2.model.User;
+import fr.tse.fise2.service.ComicService;
 import fr.tse.fise2.ui.panels.MainPanel;
 
 import javax.swing.*;
@@ -318,6 +322,13 @@ public class LoginFrame extends JFrame {
 					// Gérer la connexion réussie : Stocker l'utilisateur connecté
 					User user = dbManager.getUserByUsername(conn, username);
 					loggedInUser = user; 
+					
+					Library.setComicsLibrary(dbManager.getComicFromLibraryDatabase(conn, user));
+					
+							
+					
+					
+					
                     // Mettre à jour la page d'accueil
                     if (mainPanel != null) {
                         mainPanel.refreshAfterLogin();

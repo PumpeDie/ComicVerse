@@ -2,6 +2,7 @@ package fr.tse.fise2.ui.panels;
 
 import fr.tse.fise2.exception.ApiException;
 import fr.tse.fise2.model.Comic;
+import fr.tse.fise2.model.Library;
 import fr.tse.fise2.ui.components.ComicCard;
 import fr.tse.fise2.ui.components.CustomScrollBarUI;
 import fr.tse.fise2.controller.GeneralRecommandationController;
@@ -70,7 +71,18 @@ public class GeneralRecommandationPanel extends JPanel {
         panel.setBackground(Color.white);
 
         for (Comic comic : comicList) {
-            panel.add(new ComicCard(comic));
+            boolean trouvé=false;
+            for(Comic libraryComic : Library.getComicsLibrary()){
+                if (libraryComic.getId()==comic.getId()){
+                    panel.add(new ComicCard(libraryComic));
+                    trouvé=true;
+                }
+                
+            }
+            if(!trouvé){
+                panel.add(new ComicCard(comic));
+            }
+         
         }
         return panel;
     }

@@ -6,6 +6,7 @@ import fr.tse.fise2.model.ComicsCharacter;
 import fr.tse.fise2.ui.LoginFrame;
 import fr.tse.fise2.ui.components.CustomRoundedBorder;
 
+
 import java.awt.*;
 import java.awt.event.*;
 import java.io.File;
@@ -429,7 +430,7 @@ public class MainPanel extends JPanel implements MainView {
 		CardLayout cardLayout = (CardLayout) contentPanel.getLayout();
 		tab1Button.addActionListener(e -> {
 			cardLayout.show(contentPanel, "Home");
-			((GeneralRecommandationPanel) contentPanel.getComponent(0)).refreshPanel(); // Assuming "Home" matches "À la une"
+			//((GeneralRecommandationPanel) contentPanel.getComponent(0)).refreshPanel(); // Assuming "Home" matches "À la une"
 		});
 		tab2Button.addActionListener(e -> cardLayout.show(contentPanel, "For You"));
 		tab3Button.addActionListener(e -> cardLayout.show(contentPanel, "My Library"));
@@ -477,7 +478,7 @@ public class MainPanel extends JPanel implements MainView {
 	 * @return 
 	 */
 	private JPanel createContentPanel() {
-		JPanel contentPanel = new JPanel();
+		contentPanel = new JPanel();
 		contentPanel.setLayout(new CardLayout());
 		contentPanel.setBackground(Color.WHITE);
 
@@ -485,7 +486,8 @@ public class MainPanel extends JPanel implements MainView {
 		contentPanel.add(recommandation, "Home"); // Anciennement "À la une"
 		contentPanel.add(new JLabel("Content for For You"), "For You"); // Anciennement "Pour vous"
 		contentPanel.add(new JLabel("Content for Continue Reading"), "Continue Reading"); // Anciennement "Reprendre votre lecture"
-		contentPanel.add(new JLabel("Content for My Library"), "My Library"); // Anciennement "Ma bibliothèque"
+		LibraryPanel library= new LibraryPanel();
+		contentPanel.add(library, "My Library"); // Anciennement "Ma bibliothèque"
 		FavoritePanel favoritePanel = new FavoritePanel();
 		contentPanel.add(favoritePanel, "Favorites"); // Anciennement "Favoris"
 		contentPanel.add(new JLabel("Content for Shopping List"), "Shopping List"); // Anciennement "Liste d'achat"
@@ -524,6 +526,7 @@ public class MainPanel extends JPanel implements MainView {
 		contentPanel.add(newPanel); // Add the new panel
 		contentPanel.revalidate();  // Revalidate the layout
 		contentPanel.repaint();     // Redraw the panel
+		
 	}
 
 	// Méthode pour effectuer une recherche
@@ -545,6 +548,7 @@ public class MainPanel extends JPanel implements MainView {
 		// Mise à jour de la partie supérieure (upperPart)
 		refreshUpperPart(); // Appel à la méthode qui recrée la upperPart
 		refreshNavigationPanel(); // Appel à la méthode qui recrée le panneau de navigation
+		LibraryPanel.refreshAllPanels();//Appel à la méthode qui recrée le panel de la bibliothèque
 
 		SwingUtilities.invokeLater(() -> {
 			// Rafraîchir directement le panel actuel

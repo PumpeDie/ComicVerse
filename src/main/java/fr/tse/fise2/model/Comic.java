@@ -1,8 +1,12 @@
 package fr.tse.fise2.model;
 
+import java.beans.PropertyChangeListener;
+import java.beans.PropertyChangeSupport;
 import java.util.List;
 
 import org.jsoup.Jsoup;
+
+import fr.tse.fise2.ui.components.ComicButton;
 
 /**
  * Classe Comic
@@ -23,9 +27,14 @@ public class Comic {
     private String coverDate; // Date de publication imprimée sur la couverture
     private Boolean inFavorite; // Pour savoir si le comic est dans les favoris
     private Boolean inLibrary; // Pour savoir si le comic est dans la bibliothèque
-    private  Boolean inPurchase;  // Pour savoir si le comic est dans la liste d'achat
+    private Boolean inPurchase;  // Pour savoir si le comic est dans la liste d'achat
     private List<String> personCredits; // Liste des crédits des personnes
     private final int id; 
+    private int readingStatus; // 0-lecture prévue ,1-lecture en cours ,2-lecture finie 
+
+
+    private final PropertyChangeSupport pcs = new PropertyChangeSupport(this);
+
 
     public Comic(String name, String imageUrl,List<String> aliases, String apiDetailUrl,
                     List<String> characterCredits, List<String> personCredits, String deck, String description, String coverDate, int id) {
@@ -41,11 +50,31 @@ public class Comic {
         this.id = id;
         ComicInfoListSetter();
     }
+
+    public Comic(String apiDetailUrl,
+                   int id,int readStatus,String name,String image_url) {
+        this.name = name;
+        this.imageUrl = image_url;
+        this.aliases = null;
+        this.apiDetailUrl = apiDetailUrl;
+        this.characterCredits = null;
+        this.deck = null;
+        this.description = null;
+        this.coverDate = null;
+        this.id=id;
+        this.inFavorite=false;
+        this.inLibrary=true;
+        this.inPurchase=false;
+        this.readingStatus=readStatus;
+    }
+
+
     
     public void ComicInfoListSetter() {
         this.inFavorite=false;
         this.inLibrary=false;
         this.inPurchase=false;
+        this.readingStatus=-1;
 
     }
 
@@ -103,10 +132,19 @@ public class Comic {
     public Boolean getInPurchase() {
         return inPurchase;
     }
+    
+    public int getReadingStatus() {
+		return readingStatus;
+	}
 
     public int getId(){
         return id;
     }
+    
+    public void setReadingStatus(int readingStatus) {
+		this.readingStatus = readingStatus;
+	}
+
     
     // Setters
     public void setName(String name) {
@@ -150,11 +188,29 @@ public class Comic {
     }
 
     public void setInLibrary(Boolean inLibrary) {
+        Boolean oldInLibrary = this.inLibrary;
         this.inLibrary = inLibrary;
+        pcs.firePropertyChange("inLibrary", oldInLibrary, inLibrary);
     }
 
     public void setInPurchase(Boolean inPurchase) {
         this.inPurchase = inPurchase;
+    }
+
+    public void setComic(Comic comic){
+        this.name = comic.getName();
+        this.imageUrl = comic.getImageUrl();
+        this.aliases = comic.getAliases();
+        this.apiDetailUrl = comic.getApiDetailUrl();
+        this.characterCredits = comic.getCharacterCredits();
+        this.deck = comic.getDeck();
+        this.description = comic.getDescription();
+        this.coverDate = comic.getCoverDate();
+        //this.id=comic.getId();
+        this.inFavorite=comic.getInFavorite();
+        this.inLibrary=comic.getInLibrary();
+        this.inPurchase=comic.getInPurchase();
+        this.readingStatus=comic.getReadingStatus();
     }
 
     // Méthode pour afficher les informations du comic
@@ -176,4 +232,15 @@ public class Comic {
                ", id=" + id +
                 '}';
     }
+
+     // Add property change listeners
+    public void addPropertyChangeListener(PropertyChangeListener listener) {
+        pcs.addPropertyChangeListener(listener);
+    }
+
+    public void removePropertyChangeListener(PropertyChangeListener listener) {
+        pcs.removePropertyChangeListener(listener);
+    }
+
+    
 }

@@ -12,8 +12,9 @@ CREATE TABLE IF NOT EXISTS users (
 CREATE TABLE IF NOT EXISTS user_libraries (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     user_id INTEGER NOT NULL,
-    comic_id TEXT NOT NULL,         -- ID du comic dans la base de données de l'API
+    comic_id INTEGER NOT NULL,         -- ID du comic dans la base de données de l'API
     comic_title TEXT NOT NULL,      -- infos utilisées pour comicInfoUI
+    comic_read_status INTEGER NOT NULL, --valeur donnant l'état de lecture d'un comic
     comic_image_url TEXT,
     comic_aliases TEXT,
     comic_detail_url TEXT,
