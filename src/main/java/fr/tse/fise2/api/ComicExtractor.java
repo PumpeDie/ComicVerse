@@ -20,7 +20,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 public class ComicExtractor {
 
 	public static List<Comic> getComicInfo(ApiClient apiClient, String queryParams) throws ApiException {
-		String endpoint = "issues";
+		String endpoint = "volumes";
 		
 		// Appel à l'API pour récupérer la liste des personnages correspondant au nom
 		JsonNode response = apiClient.sendRequest(endpoint, queryParams);
