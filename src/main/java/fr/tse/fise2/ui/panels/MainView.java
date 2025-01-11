@@ -1,10 +1,11 @@
 package fr.tse.fise2.ui.panels;
 
-import fr.tse.fise2.model.ComicsCharacter;
-
 import java.util.List;
 
 import javax.swing.JPanel;
+
+import fr.tse.fise2.model.Comic;
+import fr.tse.fise2.model.ComicsCharacter;
 
 /**
  * Interface pour la vue principale
@@ -15,6 +16,7 @@ import javax.swing.JPanel;
 public interface MainView {
 	void updateContentPanel(JPanel panel);
 	void refreshAfterLogin();
-	JPanel createSearchResultsPanel(List<ComicsCharacter> characters);
+	JPanel createCharactersSearchResultsPanel(List<ComicsCharacter> characters);
+	JPanel createComicsSearchResultsPanel(List<Comic> comics);
 	void showError(String message);
 }

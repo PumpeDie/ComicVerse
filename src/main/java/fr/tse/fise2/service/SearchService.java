@@ -1,13 +1,15 @@
 package fr.tse.fise2.service;
 
-import fr.tse.fise2.api.ApiClient;
-import fr.tse.fise2.api.CharacterExtractor;
-import fr.tse.fise2.exception.ApiException;
-import fr.tse.fise2.model.ComicsCharacter;
-
 import java.io.UnsupportedEncodingException;
 import java.net.URLEncoder;
 import java.util.List;
+
+import fr.tse.fise2.api.ApiClient;
+import fr.tse.fise2.api.CharacterExtractor;
+import fr.tse.fise2.api.ComicExtractor;
+import fr.tse.fise2.exception.ApiException;
+import fr.tse.fise2.model.Comic;
+import fr.tse.fise2.model.ComicsCharacter;
 
 /**
  * Service de recherche
@@ -25,6 +27,10 @@ public class SearchService {
 	public List<ComicsCharacter> searchCharacters(String query) throws ApiException {
 		String formattedQuery = formatCharacterNameForUrl(query);
 		return CharacterExtractor.getCharacterByName(apiClient, formattedQuery);
+	}
+
+	public List<Comic> searchComics(String query) throws ApiException {
+		return ComicExtractor.getComicsByName(apiClient, query);
 	}
 
 	private String formatCharacterNameForUrl(String characterName) {

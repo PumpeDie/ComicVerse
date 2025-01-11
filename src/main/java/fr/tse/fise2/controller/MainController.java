@@ -1,11 +1,12 @@
 package fr.tse.fise2.controller;
 
+import java.util.List;
+
 import fr.tse.fise2.exception.ApiException;
+import fr.tse.fise2.model.Comic;
 import fr.tse.fise2.model.ComicsCharacter;
 import fr.tse.fise2.service.SearchService;
 import fr.tse.fise2.ui.panels.MainView;
-
-import java.util.List;
 
 /**
  * Contrôleur principal de l'application
@@ -27,20 +28,38 @@ public class MainController {
 	}
 
 	/**
-	 * Méthode appelée lorsqu'un utilisateur effectue une recherche
+	 * Méthode appelée lorsqu'un utilisateur effectue une recherche par personnage.
 	 * @param query Requête de recherche
 	 */
-	public void performSearch(String query) {
-		if (query == null || query.trim().isEmpty()) {
-			mainview.showError("Please enter a search query");
+	public void performSearchCharacters(String query) {
+		if (query == null || query.isEmpty()) {
+			mainview.showError("Please enter a search query.");
 			return;
 		}
 
 		try {
 			List<ComicsCharacter> characters = searchService.searchCharacters(query);
-			mainview.updateContentPanel(mainview.createSearchResultsPanel(characters));
+			mainview.updateContentPanel(mainview.createCharactersSearchResultsPanel(characters));
 		} catch (ApiException e) {
-			mainview.showError("Error while searching characters: " + e.getMessage());
+			mainview.showError("Error while searching for characters: " + e.getMessage());
+		}
+	}
+
+	/**
+	 * Méthode appelée lorsqu'un utilisateur effectue une recherche par titre de comic
+	 * @param query Requête de recherche
+	 */
+	public void performSearchComics(String query) {
+		if (query == null || query.isEmpty()) {
+			mainview.showError("Please enter a search query.");
+			return;
+		}
+
+		try {
+			List<Comic> comics = searchService.searchComics(query);
+			mainview.updateContentPanel(mainview.createComicsSearchResultsPanel(comics));
+		} catch (ApiException e) {
+			mainview.showError("Error while searching for comics: " + e.getMessage());
 		}
 	}
 
