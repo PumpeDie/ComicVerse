@@ -155,7 +155,7 @@ public class ComicButton extends JButton implements PropertyChangeListener  {
         return null; // Icône par défaut si l'image est introuvable
     }
     
-    private void toggleIcon() {
+    public void toggleIcon() {
         if (getIcon() == imageIconNormal) {
             setIcon(imageIconClicked);
         } else {

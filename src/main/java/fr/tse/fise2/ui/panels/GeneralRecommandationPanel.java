@@ -75,6 +75,7 @@ public class GeneralRecommandationPanel extends JPanel {
         JPanel panel = new JPanel(new GridLayout(0, 4, 20, 20));
         panel.setBackground(Color.white);
 
+        // Créer et ajouter les ComicCards
         for (Comic comic : comicList) {
             boolean trouvé=false;
             for(Comic allComic : ComicManager.getComicsList()){
@@ -106,23 +107,19 @@ public class GeneralRecommandationPanel extends JPanel {
             for (Component component : panel.getComponents()) {
                 if (component instanceof ComicCard) {
                     ComicCard comicCard = (ComicCard) component;
-                    Comic comic = comicCard.getComic();
-                    
-                    // Vérifier si le bouton favoris n'est pas nul avant d'appeler setSelected
-                    if (userConnected && favorites.contains(comic) && comicCard.getBoutonFavoris() != null) {
-                        comicCard.getBoutonFavoris().setSelected(true);
-                        System.out.println("Le bouton favoris a été mis à jour pour : " + comic.getId());
-                    } else {
-                        // Gestion du cas où getBoutonFavoris() retourne null (si nécessaire)
-                        System.out.println("Le bouton favoris est nul pour le comic : " + comic.getId());
+                    Comic comicCardComic = comicCard.getComic();
+
+                    // Si le comic dans la card est celui qui est dans la bibliothèque
+                    if (comicCardComic.getId() == libraryComic.getId()) {
+                        comicCard.getBoutonBibliotheque().toggleIcon(); // Met à jour l'icône
+                        System.out.println("Le comic " + comicCardComic.getId() + " est déjà dans la bibliothèque.");
                     }
                 }
             }
-        */
-
-
+        }
         return panel;
     }
+
 
     // Méthode pour rafraîchir l'affichage à partir de la liste en mémoire
     public void refreshPanel() {
