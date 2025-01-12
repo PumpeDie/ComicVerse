@@ -1,12 +1,12 @@
 package fr.tse.fise2.api;
 
-import fr.tse.fise2.exception.ApiException;
-import fr.tse.fise2.model.Comic;
-
 import java.util.ArrayList;
 import java.util.List;
 
 import com.fasterxml.jackson.databind.JsonNode;
+
+import fr.tse.fise2.exception.ApiException;
+import fr.tse.fise2.model.Comic;
 
 // TODO: Revoir le fonctionnement de cette classe comme pour CharacterExtractor (regardez la classe ComicsCharacter pour les informations nécessaires et CharacterExtractor pour savoir comment les récupérer sinon demander à Lauriane)
 // TODO: faire 2 fonctions (getComicByName anciennement getComicInfo et getComicById) pour récupérer les informations d'un comic par son nom ou son ID (encore une fois regardez la classe ComicsCharacter pour les informations nécessaires et CharacterExtractor pour savoir comment les récupérer sinon demander à Lauriane)
@@ -58,20 +58,20 @@ public class ComicExtractor {
 				// TODO: Bien sûr qu'il n'y a pas ces informations pour l'instant, il faut les récupérer (car elles sont primordiales pour l'affichage des détails du comic et peut être pour la recommandation de Bob) en appelant getComicById (à créer) pour récupérer les informations détaillées du comic (voir la classe CharacterExtractor pour avoir une idée de comment faire sinon demander à Lauriane)
 				// pas les infos
 				List<String> aliases = new ArrayList<>();
-				List<String> characterCredits = new ArrayList<>();
+				List<String> comicCredits = new ArrayList<>();
 
 
 
 				//id
 				int id = comicNode.has("id") ? comicNode.get("id").asInt(): 00;
 
-				// Créer un objet CharacterInfo pour ce personnage
+				// Créer un objet Comic pour ce comic
 				Comic comicInfo = new Comic(
 						issueName,
 						imageUrl,
 						aliases,
 						apiDetailUrl,
-						characterCredits,
+						comicCredits,
 						null, // TODO: null pour l'instant mais doit être rempli
 						deck,
 						description,
@@ -79,7 +79,7 @@ public class ComicExtractor {
 						id
 				);
 
-				// Ajouter l'objet CharacterInfo à la liste
+				// Ajouter l'objet Comic à la liste
 				comicInfoList.add(comicInfo);
 			}
 		} else {
@@ -88,6 +88,52 @@ public class ComicExtractor {
 		return comicInfoList;	// Retourner la liste de issues
 	}
 
+    public static List<Comic> getComicsByName(ApiClient apiClient, String ComicName) throws ApiException {
+        String endpoint = "volumes";
+        String queryParams = "filter=name:" + ComicName + "&field_list=name,image,deck,id"; // Champs nécessaires
+    
+        // Appel à l'API pour récupérer la liste des personnages correspondant au nom
+        JsonNode response = apiClient.sendRequest(endpoint, queryParams);
+    
+        List<Comic> comicList = new ArrayList<>();
+    
+        if (response.has("results") && response.get("results").size() > 0) {
+            JsonNode comicsNode = response.get("results");
+    
+            for (JsonNode comicNode : comicsNode) {
+                // Extraction des informations de base
+                String comicName = comicNode.has("name") ? comicNode.get("name").asText() : "Unknown";
+                String photoUrl = comicNode.has("image") && comicNode.get("image").has("original_url")
+                        ? comicNode.get("image").get("original_url").asText()
+                        : null;
+                String shortDescription = comicNode.has("deck") ? comicNode.get("deck").asText() : "No description";
+                int id = comicNode.has("id") ? comicNode.get("id").asInt() : -1;
+    
+                // Création d'un Comic incomplet
+                Comic comic = new Comic(
+                        comicName,
+						photoUrl,
+						null,
+						null,
+						null,
+						null,
+						shortDescription,
+						null,
+						null,
+						id
+				);
+	
+				// Ajout du Comic à la liste
+   
+				comicList.add(comic);
+            }
+        } else {
+			throw new ApiException("Aucun résultat trouvé pour : " + ComicName);
+        }
+        
+        return comicList;
+    }
+	
 	public static Comic getComicFromURL(ApiClient apiClient, String queryParams,String URL,int readStatus) throws ApiException {
 		
 		// Appel à l'API pour récupérer la liste des personnages correspondant au nom
@@ -124,7 +170,7 @@ public class ComicExtractor {
 				// TODO: Bien sûr qu'il n'y a pas ces informations pour l'instant, il faut les récupérer (car elles sont primordiales pour l'affichage des détails du comic et peut être pour la recommandation de Bob) en appelant getComicById (à créer) pour récupérer les informations détaillées du comic (voir la classe CharacterExtractor pour avoir une idée de comment faire sinon demander à Lauriane)
 				// pas les infos
 				List<String> aliases = new ArrayList<>();
-				List<String> characterCredits = new ArrayList<>();
+				List<String> comicCredits = new ArrayList<>();
 
 				//id
 				int id = comicNode.has("id") ? comicNode.get("id").asInt(): 00;
@@ -135,7 +181,7 @@ public class ComicExtractor {
 						imageUrl,
 						aliases,
 						apiDetailUrl,
-						characterCredits,
+						comicCredits,
 						null, // TODO: null pour l'instant mais doit être rempli
 						deck,
 						description,

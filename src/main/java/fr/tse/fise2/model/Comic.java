@@ -6,8 +6,6 @@ import java.util.List;
 
 import org.jsoup.Jsoup;
 
-import fr.tse.fise2.ui.components.ComicButton;
-
 /**
  * Classe Comic
  * Cette classe permet de stocker les informations des comics.
@@ -37,7 +35,7 @@ public class Comic {
 
 
     public Comic(String name, String imageUrl,List<String> aliases, String apiDetailUrl,
-                    List<String> characterCredits, List<String> personCredits, String deck, String description, String coverDate, int id) {
+        List<String> characterCredits, List<String> personCredits, String deck, String description, String coverDate, int id) {
         this.name = name;
         this.imageUrl = imageUrl;
         this.aliases = aliases;
