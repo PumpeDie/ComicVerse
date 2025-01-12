@@ -218,56 +218,6 @@ public class MainPanel extends JPanel implements MainView {
 		return new ImageIcon(resizedImage);
 	}
 
-	/**
-	 * Créer un panel pour la barre de recherche
-	 * @return JPanel contenant la barre de recherche et le bouton de recherche
-	 */
-	/**
-		private JPanel createSearchBarPanel() {
-			JPanel searchBarPanel = new JPanel();
-			searchBarPanel.setLayout(new BoxLayout(searchBarPanel, BoxLayout.X_AXIS));
-			searchBarPanel.setOpaque(false); // Keep the same background as the parent panel
-			int cornerRadius = 30; // Adjust the radius as needed
-			Border roundedBorder = new CustomRoundedBorder(cornerRadius, Color.WHITE);
-			Border paddingBorder = new EmptyBorder(5, 5, 5, 5);
-			Border marginBorder = new EmptyBorder(0, 0, 0, 200);
-			searchBarPanel.setBorder(BorderFactory.createCompoundBorder(
-				marginBorder,
-				BorderFactory.createCompoundBorder(
-					roundedBorder,
-					paddingBorder
-				)
-			));
-			searchBarPanel.setMaximumSize(new Dimension(500, 70)); // Set maximum size to avoid taking up too much space
-			searchBarPanel.setPreferredSize(new Dimension(500, 70)); // Set preferred size to avoid taking up too much space
-	
-			searchBar = new JTextField();
-			try {
-				searchBar.setFont(Font.createFont(Font.TRUETYPE_FONT, new File(SEARCH_BAR_FONT_PATH)).deriveFont(18f));
-			} catch (FontFormatException | IOException e) {
-				e.printStackTrace();
-				searchBar.setFont(new Font("Arial", Font.BOLD, 18)); // Fallback font
-			}
-			searchBar.setOpaque(false);
-			searchBar.setBorder(null); // Remove the default border
-			searchBar.setForeground(Color.BLACK); // Set text color
-			searchBar.setMaximumSize(new Dimension(500, 30)); // Set maximum size to avoid taking up too much space
-			searchBar.setPreferredSize(new Dimension(500, 30)); // Set preferred size to avoid taking up too much space
-			searchBarPanel.add(searchBar);
-	
-			// Search button with icon
-			ImageIcon LoupeIcon = new ImageIcon(SEARCH_ICON_PATH);
-			JButton searchButton = new JButton(LoupeIcon);
-			searchButton.setOpaque(false);
-			searchButton.setContentAreaFilled(false);
-			searchButton.setBorderPainted(false);
-			searchButton.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
-			searchBarPanel.add(searchButton);
-	
-			return searchBarPanel;
-		}
-	*/
-
 	private JPanel createSearchBarPanel() {
 		JPanel searchBarPanel = new JPanel();
 		searchBarPanel.setLayout(new BoxLayout(searchBarPanel, BoxLayout.X_AXIS));
@@ -280,22 +230,24 @@ public class MainPanel extends JPanel implements MainView {
 		JCheckBox charactersCheckbox = new JCheckBox();
 		charactersCheckbox.setIcon(new ImageIcon("src/main/resources/images/characters.png")); // Icône personnalisée
 		charactersCheckbox.setSelectedIcon(new ImageIcon("src/main/resources/images/characters_selected.png")); // Icône sélectionnée
-		charactersCheckbox.setSelected(true); // Sélection par défaut
 		charactersCheckbox.setOpaque(false);
 		charactersCheckbox.setFocusPainted(false); // Supprimer le contour au focus
 		charactersCheckbox.setContentAreaFilled(false); // Supprimer le fond de la checkbox
 		charactersCheckbox.setBorderPainted(false); // Supprimer la bordure de la checkbox
 		charactersCheckbox.setToolTipText("Search Characters"); // Info-bulle pour accessibilité
+		charactersCheckbox.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR)); // Curseur main
 
 		// Checkbox pour Comics
 		JCheckBox comicsCheckbox = new JCheckBox();
 		comicsCheckbox.setIcon(new ImageIcon("src/main/resources/images/comics.png")); // Icône personnalisée
 		comicsCheckbox.setSelectedIcon(new ImageIcon("src/main/resources/images/comics_selected.png")); // Icône sélectionnée
+		comicsCheckbox.setSelected(true); // Sélection par défaut
 		comicsCheckbox.setOpaque(false);
 		comicsCheckbox.setFocusPainted(false); // Supprimer le contour au focus
 		comicsCheckbox.setContentAreaFilled(false); // Supprimer le fond de la checkbox
 		comicsCheckbox.setBorderPainted(false); // Supprimer la bordure de la checkbox
 		comicsCheckbox.setToolTipText("Search Comics"); // Info-bulle pour accessibilité
+		comicsCheckbox.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR)); // Curseur main
 
 		// Gérer la mutualité des checkboxes
 		charactersCheckbox.addItemListener(e -> {
@@ -311,9 +263,9 @@ public class MainPanel extends JPanel implements MainView {
 		});
 
 		searchBarPanel.add(Box.createHorizontalStrut(10)); // Espacement gauche
-		searchBarPanel.add(charactersCheckbox);
-		searchBarPanel.add(Box.createHorizontalStrut(5)); // Espacement entre les checkboxes
 		searchBarPanel.add(comicsCheckbox);
+		searchBarPanel.add(Box.createHorizontalStrut(5)); // Espacement entre les checkboxes
+		searchBarPanel.add(charactersCheckbox);
 		searchBarPanel.add(Box.createHorizontalStrut(5)); // Espacement entre les checkboxes
 	
 		// Champ de recherche
@@ -327,6 +279,16 @@ public class MainPanel extends JPanel implements MainView {
 		searchBar.setMaximumSize(new Dimension(350, 30)); // Limiter la largeur
 		String placeholder = "Search here...";
 		searchBar.setText(placeholder);
+		searchBar.addActionListener(l -> {
+			String query = searchBar.getText().trim();
+			if (!query.isEmpty()) {
+				if (charactersCheckbox.isSelected()) {
+					controller.performSearchCharacters(query);
+				} else {
+					controller.performSearchComics(query);
+				}
+			}
+		});
 		searchBar.addFocusListener(new FocusAdapter() {
 			@Override
 			public void focusGained(FocusEvent e) {
