@@ -50,7 +50,7 @@ public class Comic {
     }
 
     public Comic(String apiDetailUrl,
-                   int id,int readStatus,String name,String image_url) {
+                   int id,boolean inLibrary,boolean inPurchase,boolean inFavorite,int readStatus,String name,String image_url) {
         this.name = name;
         this.imageUrl = image_url;
         this.aliases = null;
@@ -60,9 +60,9 @@ public class Comic {
         this.description = null;
         this.coverDate = null;
         this.id=id;
-        this.inFavorite=false;
-        this.inLibrary=true;
-        this.inPurchase=false;
+        this.inFavorite=inFavorite;
+        this.inLibrary=inLibrary;
+        this.inPurchase=inPurchase;
         this.readingStatus=readStatus;
     }
 
@@ -192,7 +192,9 @@ public class Comic {
     }
 
     public void setInPurchase(Boolean inPurchase) {
+        Boolean oldInPurchase = this.inPurchase;
         this.inPurchase = inPurchase;
+        pcs.firePropertyChange("inPurchase", oldInPurchase, inPurchase);
     }
 
     public void setComic(Comic comic){

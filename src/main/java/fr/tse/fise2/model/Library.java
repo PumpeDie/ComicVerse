@@ -47,11 +47,14 @@ public class Library {
         //System.out.println("Le comic " + comic.getName() + " a été ajouté à la bibliothèque.");
 	}
 	
+    /* 
 	 // Méthode pour ajouter un comic aux favoris
     public static void addComicToLibrary(Comic comic) {
         if (!isInLibrary(comic)) {
-            comicsLibrary.add(comic);
+            //comicsLibrary.add(comic);
             comic.setInLibrary(true);
+            ComicManager.addComic(comic);
+           
             LibraryPanel.addComicCard(comic);
             
 
@@ -71,7 +74,7 @@ public class Library {
 
     // Méthode pour retirer un comic des favoris
     public static void removeComicFromLibrary(Comic comic) {
-        if (comicsLibrary.remove(comic)) {
+        if (ComicManager.getComicsList().remove(comic)) {
             comic.setInLibrary(false);
             LibraryPanel.removeComicCard(comic);
 
@@ -86,6 +89,7 @@ public class Library {
             
         }
     }
+        */
 
     
 	
@@ -99,12 +103,13 @@ public class Library {
 
     public static List<Integer> getComicsID(){
         List<Integer> listId=new ArrayList<>();
-        for(Comic comic :getComicsLibrary()){
+        for(Comic comic :ComicManager.getComicsList()){
             listId.add(comic.getId());
         }
         return listId;
 
     }
+    
     public static void setComicsLibrary(List<Comic> newComicsLibrary) {
         // Replace the current list with the new one
         comicsLibrary = newComicsLibrary;

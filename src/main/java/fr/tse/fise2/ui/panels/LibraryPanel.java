@@ -18,6 +18,7 @@ import javax.swing.plaf.basic.BasicScrollBarUI;
 import org.springframework.stereotype.Component;
 
 import fr.tse.fise2.model.Comic;
+import fr.tse.fise2.model.ComicManager;
 import fr.tse.fise2.model.Library;
 import fr.tse.fise2.ui.components.ComicCard;
 
@@ -141,7 +142,7 @@ public class LibraryPanel extends JPanel {
         newPanel.setBackground(Color.white);
         newPanel.setLayout(new GridLayout(0, 4, 20, 20));
 
-        for (Comic comic : Library.getComicsLibrary()) {
+        for (Comic comic : ComicManager.getComicsList()) {
             if (choice == 3 || comic.getReadingStatus() == choice) {
             newPanel.add(new ComicCard(comic));
             }

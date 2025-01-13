@@ -15,6 +15,9 @@ CREATE TABLE IF NOT EXISTS user_libraries (
     comic_id INTEGER NOT NULL,         -- ID du comic dans la base de données de l'API
     comic_title TEXT NOT NULL,      -- infos utilisées pour comicInfoUI
     comic_read_status INTEGER NOT NULL, --valeur donnant l'état de lecture d'un comic
+    in_library INTEGER NOT NULL,
+    in_favorite INTEGER NOT NULL,
+    in_wish_list INTEGER NOT NULL,
     comic_image_url TEXT,
     comic_aliases TEXT,
     comic_detail_url TEXT,
@@ -34,6 +37,8 @@ CREATE TABLE IF NOT EXISTS favorites (
     FOREIGN KEY(user_id) REFERENCES users(id),
     UNIQUE(user_id, comic_id)       -- Empêche d'ajouter plusieurs fois le même comic aux favoris
 );
+
+
 
 -- Index sur le nom d'utilisateur pour optimiser les recherches
 CREATE INDEX IF NOT EXISTS idx_username ON users(username);

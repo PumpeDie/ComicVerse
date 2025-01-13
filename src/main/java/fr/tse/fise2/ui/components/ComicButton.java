@@ -2,6 +2,7 @@
 package fr.tse.fise2.ui.components;
 
 import fr.tse.fise2.model.Comic;
+import fr.tse.fise2.model.ComicManager;
 import fr.tse.fise2.model.Favorite;
 import fr.tse.fise2.model.Library;
 import fr.tse.fise2.ui.panels.LibraryPanel;
@@ -39,7 +40,7 @@ public class ComicButton extends JButton implements PropertyChangeListener  {
     public enum ButtonType {
         FAVORITE("Ajouter aux favoris","favorite_normal.png","favorite_clicked.png"), //Ajout pour chaque type de bouton , une icône normale et une qui apparait quand on clique dessus
         LIBRARY("Ajouter à la bibliothèque","plus.png","moins.png"),
-        WISHLIST("Ajouter à la liste d'achats",null,null);
+        WISHLIST("Ajouter à la liste d'achats","addCart.png","removeCart.png");
 
         private final String label;
         private final String normalIcon;
@@ -77,18 +78,13 @@ public class ComicButton extends JButton implements PropertyChangeListener  {
         comic.addPropertyChangeListener(this);
         
 
-        if(type.equals(ButtonType.FAVORITE)) {
-            //Pour centrer l'image quand c'est un bouton favoris
-            this.setText(null);
-            this.setMargin(new Insets(0, 0, 0, 0)); 
-        }
         
-        if(type.equals(ButtonType.LIBRARY)) {
-            //Pour centrer l'image quand c'est un bouton de la bibliothèque (même problème qu'avant), à modifier
-        	// dans la construction du tag
-            this.setText(null);
-            this.setMargin(new Insets(0, 0, 0, 0)); 
-        }
+
+        this.setText(null);
+        this.setMargin(new Insets(0, 0, 0, 0)); 
+
+        
+
 
       
 
@@ -113,6 +109,15 @@ public class ComicButton extends JButton implements PropertyChangeListener  {
                 setIcon(imageIconNormal);  // Icône normale si pas dans la bibliothèque
             } else {
                 setIcon(imageIconClicked); // Icône cliquée si dans la bibliothèque
+            }
+        }
+
+        if (type==ButtonType.WISHLIST){
+            
+            if (comic.getInPurchase() == null || comic.getInPurchase()==false) {
+                setIcon(imageIconNormal);  // Icône normale si pas favori
+            } else {
+                setIcon(imageIconClicked); // Icône cliquée si favori
             }
         }
         
@@ -176,11 +181,11 @@ public class ComicButton extends JButton implements PropertyChangeListener  {
 
     private void handleLibrary() {
         // Simuler l'ajout du comic à la bibliothèque
-    	if (Library.isInLibrary(comic)) {
+    	if (ComicManager.isComicInLibrary(comic)) {
             
     		toggleIcon();
     		System.out.println("Le comic " + comic.getName() + " a été retiré de la bibliothèque.");
-    		Library.removeComicFromLibrary(comic);
+    		ComicManager.removeComicFromLibrary(comic);
             
             
 
@@ -193,7 +198,7 @@ public class ComicButton extends JButton implements PropertyChangeListener  {
     			toggleIcon();
                 //appeler méthode pour ajouter un comic dans la database
     			System.out.println("Le comic " + comic.getName() + " a été ajouté à la bibliothèque.");
-    			Library.addComicToLibrary(comic);
+    			ComicManager.addComicToLibrary(comic);
     		}
         
     		
@@ -204,7 +209,24 @@ public class ComicButton extends JButton implements PropertyChangeListener  {
 
     private void handleWishlist() {
         // Simuler l'ajout du comic à la liste d'achats
-        System.out.println("Le comic " + comic.getName() + " a été ajouté à la liste d'achats.");
+        if (ComicManager.isComicInWishList(comic)) {
+            
+    		toggleIcon();
+    		System.out.println("Le comic " + comic.getName() + " a été retiré de la wishList.");
+    	    ComicManager.removeComicFromWishList(comic);
+            
+            
+            
+
+            
+    		
+    	} else {
+            toggleIcon();
+            ComicManager.addComicToWishList(comic);
+        
+    	}
+    	
+        System.out.println("Le comic " + comic.getName() + " a été ajouté à la wishLIst.");
     }
 
     private void updateIcon() {
@@ -224,8 +246,11 @@ public class ComicButton extends JButton implements PropertyChangeListener  {
                 }
                 break;
             case WISHLIST:
-                // Handle wishlist icon (if needed)
-                setIcon(imageIconNormal);  // Assuming one normal icon for wishlist
+                if (comic.getInPurchase() == null || !comic.getInPurchase()) {
+                    setIcon(imageIconNormal);
+                } else {
+                    setIcon(imageIconClicked);
+                }
                 break;
         }
     }
@@ -234,6 +259,9 @@ public class ComicButton extends JButton implements PropertyChangeListener  {
     public void propertyChange(PropertyChangeEvent evt) {
         // If the property changes for the corresponding button type, update the button's text
         if ("inLibrary".equals(evt.getPropertyName())) {
+            updateIcon(); // Update the button text based on the new state
+        }
+        if ("inPurchase".equals(evt.getPropertyName())) {
             updateIcon(); // Update the button text based on the new state
         }
     }

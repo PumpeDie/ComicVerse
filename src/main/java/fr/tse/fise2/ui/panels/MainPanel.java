@@ -32,6 +32,8 @@ import javax.swing.JTextField;
 import javax.swing.SwingUtilities;
 import javax.swing.border.EmptyBorder;
 
+import org.springframework.boot.autoconfigure.web.WebProperties.Resources.Chain.Strategy.Content;
+
 import com.formdev.flatlaf.FlatLightLaf;
 
 import fr.tse.fise2.controller.MainController;
@@ -187,6 +189,8 @@ public class MainPanel extends JPanel implements MainView {
 		JLabel achatLogo = new JLabel(achatIconNormal);
 		achatLogo.setAlignmentX(Component.CENTER_ALIGNMENT); // Centrer l'image
 		achatPanel.add(achatLogo);
+
+		
 	
 		// Gestion des événements pour changer d'icône au survol
 		achatLogo.addMouseListener(new MouseAdapter() {
@@ -203,6 +207,11 @@ public class MainPanel extends JPanel implements MainView {
 			@Override
 			public void mouseClicked(MouseEvent e) {
 				System.out.println("Bouton d'achat cliqué !");
+				CardLayout cardLayout=(CardLayout)contentPanel.getLayout();
+				ShoppingPanel shoppingPanel=new ShoppingPanel();
+				contentPanel.add(shoppingPanel,"wishList");
+				cardLayout.show(contentPanel,"wishList");
+				
 				// Logique pour gérer l'achat
 			}
 		});
@@ -552,7 +561,9 @@ public class MainPanel extends JPanel implements MainView {
 		contentPanel.add(library, "My Library"); // Anciennement "Ma bibliothèque"
 		FavoritePanel favoritePanel = new FavoritePanel();
 		contentPanel.add(favoritePanel, "Favorites"); // Anciennement "Favoris"
-		contentPanel.add(new JLabel("Content for Shopping List"), "Shopping List"); // Anciennement "Liste d'achat"
+		//contentPanel.add(new JLabel("Content for Shopping List"), "Shopping List"); // Anciennement "Liste d'achat"
+		ShoppingPanel shoppingPanel=new ShoppingPanel();
+		contentPanel.add(shoppingPanel,"wishList");
 		contentPanel.add(new JLabel("Content for Search Results"), "Search Results"); // Anciennement "Résultat de la recherche"
 		
 		return contentPanel;
@@ -584,8 +595,10 @@ public class MainPanel extends JPanel implements MainView {
 	// Method to update the content panel in the center with a new panel (like CharacterGridPanel)
 	@Override
 	public void updateContentPanel(JPanel newPanel) {
-		contentPanel.removeAll(); 	// Remove all existing components
-		contentPanel.add(newPanel); // Add the new panel
+		//contentPanel.removeAll(); 	// Remove all existing components
+		CardLayout cardLayout=(CardLayout)contentPanel.getLayout();
+		contentPanel.add(newPanel,newPanel.getClass().getSimpleName()); // Add the new panel
+		cardLayout.show(contentPanel,newPanel.getClass().getSimpleName());
 		contentPanel.revalidate();  // Revalidate the layout
 		contentPanel.repaint();     // Redraw the panel
 		
@@ -618,6 +631,7 @@ public class MainPanel extends JPanel implements MainView {
 		refreshUpperPart(); // Appel à la méthode qui recrée la upperPart
 		refreshNavigationPanel(); // Appel à la méthode qui recrée le panneau de navigation
 		LibraryPanel.refreshAllPanels();//Appel à la méthode qui recrée le panel de la bibliothèque
+		ShoppingPanel.refresh();
 
 		SwingUtilities.invokeLater(() -> {
 			// Rafraîchir directement le panel actuel

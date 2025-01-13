@@ -3,6 +3,7 @@ package fr.tse.fise2.ui;
 
 import fr.tse.fise2.db.DatabaseManager;
 import fr.tse.fise2.exception.ApiException;
+import fr.tse.fise2.model.ComicManager;
 import fr.tse.fise2.model.Library;
 import fr.tse.fise2.model.User;
 import fr.tse.fise2.service.ComicService;
@@ -323,7 +324,7 @@ public class LoginFrame extends JFrame {
 					User user = dbManager.getUserByUsername(conn, username);
 					loggedInUser = user; 
 					
-					Library.setComicsLibrary(dbManager.getComicFromLibraryDatabase(conn, user));
+					ComicManager.setComicsList(dbManager.getComicFromDatabase(conn, user));
 					
 							
 					
