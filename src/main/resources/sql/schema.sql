@@ -45,7 +45,6 @@ CREATE TABLE IF NOT EXISTS favorites (
 
 -- Index sur le nom d'utilisateur pour optimiser les recherches
 CREATE INDEX IF NOT EXISTS idx_username ON users(username);
-
 -- Index sur les bibliothèques utilisateur
 CREATE INDEX IF NOT EXISTS idx_user_libraries ON user_libraries(user_id);
 
