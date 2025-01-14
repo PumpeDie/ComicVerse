@@ -284,22 +284,6 @@ public class DatabaseManager {
 
 
 
-    // Method to check if the record is in any of the categories (library, wishlist, favorite)
-    public boolean isInAnyCategory(Connection conn,User user,Comic comic) throws SQLException {
-        String query = "SELECT in_library, in_wish_list, in_favorite FROM user_libraries WHERE user_id = ? and comic_id=?";
-        try (PreparedStatement stmt = conn.prepareStatement(query)) {
-            stmt.setInt(1,user.getId());
-            stmt.setInt(2,comic.getId());
-            ResultSet rs = stmt.executeQuery();
-            if (rs.next()) {
-                // Check if the record is in any of the categories
-                return rs.getInt("in_library") == 1 || rs.getInt("in_wish_list") == 1 || rs.getInt("favorite") == 1;
-            }
-            return false;  // If no record is found, return false
-        }
-    }
-
-
      /**
      * Récupère un utilisateur par son nom d'utilisateur
      * 

@@ -114,21 +114,17 @@ public class ComicManager {
             {
             if (ComicManager.getComicsID().contains(comic.getId())) {
             comic.setInLibrary(false);
-            comic.setReadingStatus(-1);
             LibraryPanel.removeComicCard(comic);
+            comic.setReadingStatus(-1);
             boolean isInAnyCategory = comic.getInPurchase() || comic.getInFavorite();
             
             try {
                 DatabaseManager.executeInTransaction(conn -> {
-                    if(!isInAnyCategory){
-                        //ici ,le test est mauvais car on supprime pas quand il est dans plusieurs catégories
-                        //isInAnyCategory sert a rien ,juste regarder sur l'objet comic ces états  
-                        System.out.println("erreur 1");
+                    if(!isInAnyCategory){ 
                         dbManager.deleteComicInDatabase(conn, comic,LoginFrame.getLoggedInUser());
                         
                         }
                         else{
-                            System.out.println("erreur 2");
                             dbManager.modifyComicInDatabase(conn, comic,LoginFrame.getLoggedInUser());
                         }
                     
@@ -195,14 +191,13 @@ public class ComicManager {
                 try {
                     DatabaseManager.executeInTransaction(conn -> {
                         if(!isInAnyCategory){
-                            //ici ,le test est mauvais car on supprime pas quand il est dans plusieurs catégories
-                            //isInAnyCategory sert a rien ,juste regarder sur l'objet comic ces états  
-                            System.out.println("erreur 1");
+                            
+                          
                             dbManager.deleteComicInDatabase(conn, comic,LoginFrame.getLoggedInUser());
                             
                             }
                             else{
-                                System.out.println("erreur 2");
+                                
                                 dbManager.modifyComicInDatabase(conn, comic,LoginFrame.getLoggedInUser());
                             }
                     });

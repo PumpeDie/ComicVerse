@@ -17,7 +17,6 @@ import fr.tse.fise2.ui.panels.LibraryPanel;
 public class Library {
 	
 	// Liste statique représentant la bibliothèque
-    private static List<Comic> comicsLibrary=new ArrayList<>() ;
     private static final Logger LOGGER = Logger.getLogger(LoginFrame.class.getName());
     private static DatabaseManager dbManager=new DatabaseManager();
 
@@ -97,9 +96,6 @@ public class Library {
 		return getComicsID().contains(comic.getId());	
 	}
 
-	public static List<Comic> getComicsLibrary() {
-        return comicsLibrary;
-    }
 
     public static List<Integer> getComicsID(){
         List<Integer> listId=new ArrayList<>();
@@ -109,12 +105,7 @@ public class Library {
         return listId;
 
     }
-    
-    public static void setComicsLibrary(List<Comic> newComicsLibrary) {
-        // Replace the current list with the new one
-        comicsLibrary = newComicsLibrary;
-    }
-
+   
    
 	
 }	

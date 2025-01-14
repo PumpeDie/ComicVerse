@@ -134,6 +134,8 @@ public class ComicExtractor {
         return comicList;
     }
 
+	
+
     public static List<Comic> getComicsByID(ApiClient apiClient, String id) throws ApiException {
         String endpoint = "volume/4050-" + id;
         String queryParams = "filter=id:" + id + "&field_list=name,image,date_added,description,people,characters_credits"; // Champs nécessaires

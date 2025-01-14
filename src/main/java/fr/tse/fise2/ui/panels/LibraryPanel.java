@@ -33,7 +33,7 @@ public class LibraryPanel extends JPanel {
     // CardLayout to manage switching between panels
     private CardLayout cardLayout;
     
-    private static List<Comic> comics=Library.getComicsLibrary();
+    private static List<Comic> comics;
 
     public LibraryPanel () {
         // Set the layout to CardLayout
