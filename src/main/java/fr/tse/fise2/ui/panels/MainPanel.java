@@ -39,7 +39,7 @@ import fr.tse.fise2.exception.ApiException;
 import fr.tse.fise2.model.Comic;
 import fr.tse.fise2.model.ComicsCharacter;
 import fr.tse.fise2.ui.LoginFrame;
-
+import fr.tse.fise2.service.*;
 /**
  * Panel principal de l'application
  * 
@@ -286,7 +286,16 @@ public class MainPanel extends JPanel implements MainView {
 				if (charactersCheckbox.isSelected()) {
 					controller.performSearchCharacters(query);
 				} else {
-					controller.performSearchComics(query);
+					try {
+						SearchService searchService = new SearchService();
+						List<Comic> comics = searchService.searchComics(query);
+						contentPanel.add(createComicsSearchResultsPanel(comics), "Search Results");
+						CardLayout cardLayout = (CardLayout) contentPanel.getLayout();
+						cardLayout.show(contentPanel, "Search Results");
+						currentPanel = "Search Results";
+					} catch (ApiException ex) {
+						showError("Failed to search comics: " + ex.getMessage());
+					}
 				}
 			}
 		});
@@ -330,8 +339,18 @@ public class MainPanel extends JPanel implements MainView {
 				if (charactersCheckbox.isSelected()) {
 					controller.performSearchCharacters(query);
 				} else {
-					controller.performSearchComics(query);
+					try {
+						SearchService searchService = new SearchService();
+						List<Comic> comics = searchService.searchComics(query);
+						contentPanel.add(createComicsSearchResultsPanel(comics), "Search Results");
+						CardLayout cardLayout = (CardLayout) contentPanel.getLayout();
+						cardLayout.show(contentPanel, "Search Results");
+						currentPanel = "Search Results";
+					} catch (ApiException ex) {
+						showError("Failed to search comics: " + ex.getMessage());
+					}
 				}
+				
 			}
 		});
 	
