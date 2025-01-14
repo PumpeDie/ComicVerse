@@ -133,6 +133,45 @@ public class ComicExtractor {
         
         return comicList;
     }
+
+    public static List<Comic> getComicsByID(ApiClient apiClient, String id) throws ApiException {
+        String endpoint = "issues";
+        String queryParams = "filter=id:" + id + "&field_list=name,image,deck,id"; // Champs nécessaires
+
+		// Appel à l'API pour récupérer la liste des comics correspondant à l'ID
+		JsonNode response = apiClient.sendRequest(endpoint, queryParams);
+
+		List<Comic> comicList = new ArrayList<>();
+
+		if (response.has("results") && response.get("results").size() > 0) {
+			JsonNode comicsNode = response.get("results");
+
+			for (JsonNode comicNode : comicsNode) {
+				// Extraction des informations de base
+				String comicName = comicNode.has("name") ? comicNode.get("name").asText() : "Unknown";
+				String photoUrl = comicNode.has("image") && comicNode.get("image").has("original_url")
+						? comicNode.get("image").get("original_url").asText()
+						: null;
+				String shortDescription = comicNode.has("deck") ? comicNode.get("deck").asText() : "No description";
+				int comicId = comicNode.has("id") ? comicNode.get("id").asInt() : -1;
+
+				// Création d'un Comic incomplet
+				Comic comic = new Comic(
+						comicName,
+						photoUrl,
+						aliases,
+						apiDetailUrl,
+						comicCredits,
+						personCredits,
+						shortDescription,
+						description,
+						coverDate,
+						comicId
+				);
+
+        
+        return comicList;
+    }
 	
 	public static Comic getComicFromURL(ApiClient apiClient, String queryParams,String URL,int readStatus) throws ApiException {
 		
