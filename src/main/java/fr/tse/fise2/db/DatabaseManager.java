@@ -386,7 +386,7 @@ public class DatabaseManager {
                     boolean in_favorite=rs.getInt("in_favorite")==1;
                     boolean in_wish_list=rs.getInt("in_wish_list")==1; 
 
-                    Comic comic=new Comic(detail_url, idComic,in_library,in_favorite,in_wish_list, readStatus,name,image);
+                    Comic comic=new Comic(detail_url, idComic,in_library,in_wish_list,in_favorite,readStatus,name,image);
                     comicsList.add(comic);
                     
                     // Create a new ComicStatus object and add it to the list

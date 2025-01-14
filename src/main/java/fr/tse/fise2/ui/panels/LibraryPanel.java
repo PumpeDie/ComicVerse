@@ -66,10 +66,14 @@ public class LibraryPanel extends JPanel {
         panel.setLayout(new GridLayout(0, 4, 20, 20));
         
 
-        for (Comic comic : comics) {
-            if (choice == 3 || comic.getReadingStatus() == choice) {
+        
+        for (Comic comic : ComicManager.getComicsList()) {
+            if (comic.getReadingStatus() == choice) {
             panel.add(new ComicCard(comic));
             }
+            else if (comic.getInLibrary()==true){
+                panel.add(new ComicCard(comic));
+            }            
         }   
 
         globalPanel.setLayout(new BorderLayout());
@@ -143,9 +147,12 @@ public class LibraryPanel extends JPanel {
         newPanel.setLayout(new GridLayout(0, 4, 20, 20));
 
         for (Comic comic : ComicManager.getComicsList()) {
-            if (choice == 3 || comic.getReadingStatus() == choice) {
+            if (comic.getReadingStatus() == choice) {
             newPanel.add(new ComicCard(comic));
             }
+            else if (comic.getInLibrary()==true&& choice==3){
+                newPanel.add(new ComicCard(comic));
+            }            
         }   
 
         // Replace the old panel with the new one

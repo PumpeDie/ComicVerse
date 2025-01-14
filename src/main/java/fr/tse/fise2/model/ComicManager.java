@@ -114,6 +114,7 @@ public class ComicManager {
             {
             if (ComicManager.getComicsID().contains(comic.getId())) {
             comic.setInLibrary(false);
+            comic.setReadingStatus(-1);
             LibraryPanel.removeComicCard(comic);
             boolean isInAnyCategory = comic.getInPurchase() || comic.getInFavorite();
             
