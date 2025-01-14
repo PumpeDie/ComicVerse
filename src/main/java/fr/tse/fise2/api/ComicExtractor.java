@@ -135,8 +135,8 @@ public class ComicExtractor {
     }
 
     public static List<Comic> getComicsByID(ApiClient apiClient, String id) throws ApiException {
-        String endpoint = "issues";
-        String queryParams = "filter=id:" + id + "&field_list=name,image,deck,id"; // Champs nécessaires
+        String endpoint = "volume/4050-" + id;
+        String queryParams = "filter=id:" + id + "&field_list=name,image,date_added,description,people,characters_credits"; // Champs nécessaires
 
 		// Appel à l'API pour récupérer la liste des comics correspondant à l'ID
 		JsonNode response = apiClient.sendRequest(endpoint, queryParams);
@@ -152,25 +152,43 @@ public class ComicExtractor {
 				String photoUrl = comicNode.has("image") && comicNode.get("image").has("original_url")
 						? comicNode.get("image").get("original_url").asText()
 						: null;
-				String shortDescription = comicNode.has("deck") ? comicNode.get("deck").asText() : "No description";
+				String description = comicNode.has("description") ? comicNode.get("description").asText() : "No description";
+				String coverDate = comicNode.has("date_added") ? comicNode.get("date_added").asText() : "No date";
+				List<String> characterCredits = new ArrayList<>();
+				if (comicNode.has("characters_credits") && comicNode.get("characters_credits").isArray()) {
+					JsonNode creditsNode = comicNode.get("characters_credits");
+					for (JsonNode credit : creditsNode) {
+						characterCredits.add(credit.asText());
+					}
+				}
+				List<String> personCredits = new ArrayList<>();
+				if (comicNode.has("people") && comicNode.get("people").isArray()) {
+					JsonNode creditsNode = comicNode.get("people");
+					for (JsonNode credit : creditsNode) {
+						personCredits.add(credit.asText());
+					}
+				}
+
 				int comicId = comicNode.has("id") ? comicNode.get("id").asInt() : -1;
 
 				// Création d'un Comic incomplet
 				Comic comic = new Comic(
-						comicName,
-						photoUrl,
-						aliases,
-						apiDetailUrl,
-						comicCredits,
-						personCredits,
-						shortDescription,
-						description,
-						coverDate,
-						comicId
+					comicName,
+					photoUrl,
+					null,
+					null,
+					characterCredits,
+					personCredits,
+					null,
+					description,
+					coverDate,
+					comicId
 				);
-
-        
-        return comicList;
+				comicList.add(comic);
+			}
+		}
+		
+		return comicList;
     }
 	
 	public static Comic getComicFromURL(ApiClient apiClient, String queryParams,String URL,int readStatus) throws ApiException {
