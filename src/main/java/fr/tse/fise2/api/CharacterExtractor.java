@@ -1,14 +1,14 @@
 package fr.tse.fise2.api;
 
-import fr.tse.fise2.exception.ApiException;
-import fr.tse.fise2.model.ComicsCharacter;
-
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 
 import com.fasterxml.jackson.databind.JsonNode;
+
+import fr.tse.fise2.exception.ApiException;
+import fr.tse.fise2.model.ComicsCharacter;
 
 /**
  * Classe CharacterInfoExtractor
@@ -90,7 +90,7 @@ import com.fasterxml.jackson.databind.JsonNode;
      */
     public static ComicsCharacter getCharacterById(ApiClient apiClient, int characterId) throws ApiException {
         String id = String.valueOf(characterId);
-        String endpoint = "character/" + "4005-" + id;
+        String endpoint = "character/4005-" + id;
         String queryParams = "";
     
         // Appel à l'API pour récupérer les détails du personnage

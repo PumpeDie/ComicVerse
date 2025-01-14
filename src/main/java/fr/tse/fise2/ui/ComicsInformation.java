@@ -1,19 +1,32 @@
 package fr.tse.fise2.ui;
 
-import fr.tse.fise2.exception.CharacterDisplayException;
-import fr.tse.fise2.model.Comic;
-
-import javax.swing.*;
-import java.awt.*;
-import java.net.URL;
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.FlowLayout;
+import java.awt.GridBagConstraints;
+import java.awt.GridBagLayout;
+import java.awt.Image;
+import java.awt.Insets;
 import java.io.File;
 import java.io.IOException;
-import javax.imageio.ImageIO;
-
+import java.net.URL;
 import java.util.Objects;
 import java.util.logging.FileHandler;
 import java.util.logging.Logger;
 import java.util.logging.SimpleFormatter;
+
+import javax.imageio.ImageIO;
+import javax.swing.BoxLayout;
+import javax.swing.ImageIcon;
+import javax.swing.JButton;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JSplitPane;
+import javax.swing.JTextArea;
+
+import fr.tse.fise2.exception.CharacterDisplayException;
+import fr.tse.fise2.model.Comic;
 
 
 /** This class is used to display the information of a comic book chosen by the user.
@@ -32,6 +45,7 @@ public class ComicsInformation extends JPanel {
     private final Comic comic;
     private final JPanel rightPanel;
     private final JPanel leftPanel;
+    private final JButton backButton = new JButton("Back");
 
     // Initialisation du logger
     static {
@@ -68,6 +82,12 @@ public class ComicsInformation extends JPanel {
     private JPanel createRightPanel() {
         JPanel panel = new JPanel(new GridBagLayout());
         panel.setBackground(Color.BLACK);
+        
+        // Add backButton to the top right
+        JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
+        buttonPanel.setBackground(Color.BLACK);
+        buttonPanel.add(backButton);
+        add(buttonPanel, BorderLayout.NORTH);
         
         GridBagConstraints gbc = new GridBagConstraints();
         gbc.insets = new Insets(5, 5, 5, 5);    // Marges entre les composants
@@ -166,5 +186,9 @@ public class ComicsInformation extends JPanel {
         
         // Ajout du JSplitPane au panel principal
         add(splitPane, BorderLayout.CENTER);
+    }
+
+    public JButton getBackButton() {
+        return backButton;
     }
 }

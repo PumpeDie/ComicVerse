@@ -1,13 +1,28 @@
 package fr.tse.fise2.ui.components;
 
-import javax.swing.*;
+import java.awt.BorderLayout;
+import java.awt.CardLayout;
+import java.awt.Color;
+import java.awt.Component;
+import java.awt.Dimension;
+import java.awt.FlowLayout;
+import java.awt.Font;
+import java.awt.GridLayout;
+import java.awt.Image;
+import java.net.URL;
+
+import javax.swing.BorderFactory;
+import javax.swing.ImageIcon;
+import javax.swing.JButton;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.SwingConstants;
 
 import fr.tse.fise2.model.Comic;
+import fr.tse.fise2.ui.ComicsInformation;
 import fr.tse.fise2.ui.LoginFrame;
 import fr.tse.fise2.ui.components.ComicButton.ButtonType;
-
-import java.awt.*;
-import java.net.URL;
+import fr.tse.fise2.ui.panels.MainPanel;
 
 /**
  * Classe ComicTile
@@ -52,6 +67,13 @@ import java.net.URL;
         imageButton.setFocusPainted(false); // Désactiver le focus visuel pour un rendu propre
         imageButton.addActionListener(e -> {
             System.out.println("Opening comic details for: " + comic.getName()+" id="+ comic.getId());
+            JPanel contentPanel = MainPanel.getContentPanel();
+            CardLayout cardLayout = (CardLayout) contentPanel.getLayout();
+            String constraint = ComicsInformation.class.getSimpleName();
+            ComicsInformation comicsInformation = new ComicsInformation(comic);
+            contentPanel.add(constraint, comicsInformation);
+            cardLayout.show(contentPanel, constraint);
+            comicsInformation.getBackButton().addActionListener(e1 -> cardLayout.show(contentPanel, MainPanel.getCurrentPanel()));
         });
         add(imageButton, BorderLayout.CENTER);
 
