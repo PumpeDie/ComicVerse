@@ -24,6 +24,9 @@ import fr.tse.fise2.ui.LoginFrame;
 import fr.tse.fise2.ui.components.ComicButton.ButtonType;
 import fr.tse.fise2.ui.panels.MainPanel;
 
+import java.awt.*;
+import java.net.URL;
+
 /**
  * Classe ComicTile
  * Cette classe permet de créer des vignettes pour les comics.
