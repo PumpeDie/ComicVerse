@@ -110,7 +110,9 @@ public class ComicsInformation extends JPanel {
         
         try {
             JLabel imageLabel = loadImage(comic.getImageUrl());
-            panel.add(imageLabel);
+            imageLabel.setHorizontalAlignment(JLabel.CENTER);  // Center horizontally
+            imageLabel.setVerticalAlignment(JLabel.CENTER);    // Center vertically
+            panel.add(imageLabel, BorderLayout.CENTER);        // Add to CENTER of BorderLayout
         } catch (CharacterDisplayException e) {
             LOGGER.warning(e.getMessage());
             panel.add(createErrorLabel());
