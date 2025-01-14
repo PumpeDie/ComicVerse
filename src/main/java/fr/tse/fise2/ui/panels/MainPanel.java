@@ -58,11 +58,12 @@ public class MainPanel extends JPanel implements MainView {
 
 	private boolean userConnected; // Vérifier si un utilisateur est connecté
 
-	private JPanel contentPanel;
+	private static JPanel contentPanel;
 	private JTextField searchBar;
 	private MainController controller;
 	private JPanel upperPart;
 	private JPanel navigationPanel;
+	private static String currentPanel = "Home";
 		
 	public MainPanel() throws ApiException {
 		// Charger le thème FlatLaf
@@ -458,15 +459,29 @@ public class MainPanel extends JPanel implements MainView {
 		CardLayout cardLayout = (CardLayout) contentPanel.getLayout();
 		tab1Button.addActionListener(e -> {
 			cardLayout.show(contentPanel, "Home");
-			//((GeneralRecommandationPanel) contentPanel.getComponent(0)).refreshPanel(); // Assuming "Home" matches "À la une"
+			currentPanel = "Home";
 		});
-		tab2Button.addActionListener(e -> cardLayout.show(contentPanel, "For You"));
-		tab3Button.addActionListener(e -> cardLayout.show(contentPanel, "My Library"));
+
+		tab2Button.addActionListener(e -> {
+			cardLayout.show(contentPanel, "For You");
+			currentPanel = "For You";
+		});
+
+		tab3Button.addActionListener(e -> {
+			cardLayout.show(contentPanel, "My Library");
+			currentPanel = "My Library";
+		});
+
 		tab4Button.addActionListener(e -> {
 			cardLayout.show(contentPanel, "Favorites");
+			currentPanel = "Favorites";
 			((FavoritePanel) contentPanel.getComponent(4)).loadFavorites();
 		});
-		tab5Button.addActionListener(e -> cardLayout.show(contentPanel, "Continue Reading"));
+
+		tab5Button.addActionListener(e -> {
+			cardLayout.show(contentPanel, "Continue Reading");
+			currentPanel = "Continue Reading";
+		});
 		
 		return navigationPanel;
 	}
@@ -601,5 +616,15 @@ public class MainPanel extends JPanel implements MainView {
 			// Réafficher le panel actuel
 			cardLayout.show(contentPanel, "À la une");
 		});
+	}
+
+	// Getter pour le contentPanel
+	public static JPanel getContentPanel() {
+		return contentPanel;
+	}
+
+	// Getter pour le currentPanel
+	public static String getCurrentPanel() {
+		return currentPanel;
 	}
 }
