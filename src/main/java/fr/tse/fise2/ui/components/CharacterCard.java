@@ -5,6 +5,8 @@ import javax.swing.*;
 import fr.tse.fise2.api.ApiClient;
 import fr.tse.fise2.api.CharacterExtractor;
 import fr.tse.fise2.model.ComicsCharacter;
+import fr.tse.fise2.ui.CharactersInformation;
+import fr.tse.fise2.ui.panels.MainPanel;
 
 import java.awt.*;
 import java.awt.event.ActionEvent;
@@ -41,11 +43,15 @@ public class CharacterCard extends JPanel {
             imageButton.setText("No Image");
         }
         imageButton.setFocusPainted(false); // Désactiver le focus visuel pour un rendu propre
-        imageButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                System.out.println("Opening character details for: " + character.getHeroName());
-            }
+        imageButton.addActionListener(e -> {
+            System.out.println("Opening comic details for: " + character.getHeroName()+" id="+ character.getId());
+            JPanel contentPanel = MainPanel.getContentPanel();
+            CardLayout cardLayout = (CardLayout) contentPanel.getLayout();
+            String constraint = CharactersInformation.class.getSimpleName();
+            CharactersInformation charactersInformation = new CharactersInformation(character);
+            contentPanel.add(constraint, charactersInformation);
+            cardLayout.show(contentPanel, constraint);
+            charactersInformation.getBackButton().addActionListener(e1 -> cardLayout.show(contentPanel, MainPanel.getCurrentPanel()));
         });
         imageButton.setToolTipText(character.getShortDescription()); 
         add(imageButton, BorderLayout.CENTER);

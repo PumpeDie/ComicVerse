@@ -32,7 +32,8 @@ public class CharactersInformation extends JPanel {
     private final ComicsCharacter character;
     private final JPanel rightPanel;
     private final JPanel leftPanel;
-    
+    private final JButton backButton = new JButton("Back");
+
     // Initialisation du logger
     static {
         try {
@@ -75,6 +76,12 @@ public class CharactersInformation extends JPanel {
         JPanel panel = new JPanel(new GridBagLayout());
         panel.setBackground(Color.BLACK);
         
+        // Add backButton to the top right
+        JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
+        buttonPanel.setBackground(Color.BLACK);
+        buttonPanel.add(backButton);
+        add(buttonPanel, BorderLayout.NORTH);
+
         GridBagConstraints gbc = new GridBagConstraints();
         gbc.insets = new Insets(5, 5, 5, 5);    // Marges entre les composants
         gbc.fill = GridBagConstraints.HORIZONTAL;
@@ -110,13 +117,15 @@ public class CharactersInformation extends JPanel {
     }
     
     private JPanel createLeftPanel() {
-        JPanel panel = new JPanel();
-        panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
+        JPanel panel = new JPanel(new BorderLayout());  // Changed to BorderLayout
         panel.setBackground(Color.BLACK);
+
         
         try {
             JLabel imageLabel = loadImage(character.getPhotoUrl());
-            panel.add(imageLabel);
+            imageLabel.setHorizontalAlignment(JLabel.CENTER);  // Center horizontally
+            imageLabel.setVerticalAlignment(JLabel.CENTER);    // Center vertically
+            panel.add(imageLabel, BorderLayout.CENTER);        // Add to CENTER of BorderLayout
         } catch (CharacterDisplayException e) {
             LOGGER.warning(e.getMessage());
             panel.add(createErrorLabel());
@@ -173,5 +182,9 @@ public class CharactersInformation extends JPanel {
         
         // Ajout du JSplitPane au panel principal
         add(splitPane, BorderLayout.CENTER);
+    }
+
+    public JButton getBackButton() {
+        return backButton;
     }
 }

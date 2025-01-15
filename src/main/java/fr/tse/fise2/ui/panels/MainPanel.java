@@ -294,15 +294,24 @@ public class MainPanel extends JPanel implements MainView {
 			String query = searchBar.getText().trim();
 			if (!query.isEmpty()) {
 				if (charactersCheckbox.isSelected()) {
-					controller.performSearchCharacters(query);
+					try {
+						SearchService searchService = new SearchService();
+						List<ComicsCharacter> characters = searchService.searchCharacters(query);
+						contentPanel.add(createCharactersSearchResultsPanel(characters), "Character Search Results");
+						CardLayout cardLayout = (CardLayout) contentPanel.getLayout();
+						cardLayout.show(contentPanel, "Character Search Results");
+						currentPanel = "Character Search Results";
+					} catch (ApiException ex) {
+						showError("Failed to search comics: " + ex.getMessage());
+					}
 				} else {
 					try {
 						SearchService searchService = new SearchService();
 						List<Comic> comics = searchService.searchComics(query);
-						contentPanel.add(createComicsSearchResultsPanel(comics), "Search Results");
+						contentPanel.add(createComicsSearchResultsPanel(comics), "Comic Search Results");
 						CardLayout cardLayout = (CardLayout) contentPanel.getLayout();
-						cardLayout.show(contentPanel, "Search Results");
-						currentPanel = "Search Results";
+						cardLayout.show(contentPanel, "Comic Search Results");
+						currentPanel = "Comic Search Results";
 					} catch (ApiException ex) {
 						showError("Failed to search comics: " + ex.getMessage());
 					}
@@ -347,15 +356,24 @@ public class MainPanel extends JPanel implements MainView {
 			String query = searchBar.getText().trim();
 			if (!query.isEmpty()) {
 				if (charactersCheckbox.isSelected()) {
-					controller.performSearchCharacters(query);
+					try {
+						SearchService searchService = new SearchService();
+						List<ComicsCharacter> characters = searchService.searchCharacters(query);
+						contentPanel.add(createCharactersSearchResultsPanel(characters), "Character Search Results");
+						CardLayout cardLayout = (CardLayout) contentPanel.getLayout();
+						cardLayout.show(contentPanel, "Character Search Results");
+						currentPanel = "Character Search Results";
+					} catch (ApiException ex) {
+						showError("Failed to search comics: " + ex.getMessage());
+					}
 				} else {
 					try {
 						SearchService searchService = new SearchService();
 						List<Comic> comics = searchService.searchComics(query);
-						contentPanel.add(createComicsSearchResultsPanel(comics), "Search Results");
+						contentPanel.add(createComicsSearchResultsPanel(comics), "Comic Search Results");
 						CardLayout cardLayout = (CardLayout) contentPanel.getLayout();
-						cardLayout.show(contentPanel, "Search Results");
-						currentPanel = "Search Results";
+						cardLayout.show(contentPanel, "Comic Search Results");
+						currentPanel = "Comic Search Results";
 					} catch (ApiException ex) {
 						showError("Failed to search comics: " + ex.getMessage());
 					}

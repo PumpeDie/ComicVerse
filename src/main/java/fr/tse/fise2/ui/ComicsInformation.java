@@ -124,9 +124,9 @@ public class ComicsInformation extends JPanel {
     }
 
     private JPanel createLeftPanel() {
-        JPanel panel = new JPanel();
-        panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
+        JPanel panel = new JPanel(new BorderLayout());  // Changed to BorderLayout
         panel.setBackground(Color.BLACK);
+
         
         try {
             JLabel imageLabel = loadImage(comic.getImageUrl());
