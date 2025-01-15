@@ -19,6 +19,7 @@ public class DatabaseManagerTest {
     @BeforeAll 
     static void setUpClass() throws Exception {
         // S'assurer que la base est supprimée avant tous les tests
+        DatabaseManager.closeConnection();
         Files.deleteIfExists(DB_PATH);
     }
 
