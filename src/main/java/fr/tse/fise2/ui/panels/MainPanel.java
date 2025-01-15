@@ -663,7 +663,7 @@ public class MainPanel extends JPanel implements MainView {
 					((GeneralRecommandationPanel) comp).refreshPanel();
 				}
 				if (comp instanceof FavoritePanel) {
-					((FavoritePanel) comp).loadFavorites();
+					FavoritePanel.loadFavorites();
 				}
 			}
 			// Réafficher le panel actuel

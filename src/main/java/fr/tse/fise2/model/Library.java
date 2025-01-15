@@ -3,15 +3,11 @@ package fr.tse.fise2.model;
 import java.io.File;
 import java.io.IOException;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.logging.Logger;
-import java.util.logging.FileHandler;
-import java.util.logging.SimpleFormatter;
+import java.util.*;
+import java.util.logging.*;
 
 import javax.swing.JOptionPane;
 
-import fr.tse.fise2.db.DatabaseManager;
 import fr.tse.fise2.ui.LoginFrame;
 
 /**
@@ -24,7 +20,6 @@ public class Library {
 	// Liste statique représentant la bibliothèque
     private static List<Comic> libraryList;
     private static final Logger LOGGER = Logger.getLogger(LoginFrame.class.getName());
-    private static DatabaseManager dbManager=new DatabaseManager();
 
     // Initialisation du logger
     static {
@@ -45,7 +40,7 @@ public class Library {
         }
     }
 
-	public static void  readingStatus(Comic comic) {
+	public static void readingStatus(Comic comic) {
 		
 		String[] options = {"Planned to read", "Currently reading", "Completed"};
         int choice = JOptionPane.showOptionDialog(
@@ -67,53 +62,8 @@ public class Library {
         
         //System.out.println("Le comic " + comic.getName() + " a été ajouté à la bibliothèque.");
 	}
-	
-    /* 
-	 // Méthode pour ajouter un comic aux favoris
-    public static void addComicToLibrary(Comic comic) {
-        if (!isInLibrary(comic)) {
-            //comicsLibrary.add(comic);
-            comic.setInLibrary(true);
-            ComicManager.addComic(comic);
-           
-            LibraryPanel.addComicCard(comic);
-            
 
-            try {
-			DatabaseManager.executeInTransaction(conn -> {
-				dbManager.addComicToLibrary(conn, comic,LoginFrame.getLoggedInUser());
-				
-				
-			});
-		} catch (SQLException ex) {
-			LOGGER.severe("Erreur d'ajout " + ex.getMessage());// pas necessaire
-		}
-
-            
-        }
-    }
-
-    // Méthode pour retirer un comic des favoris
-    public static void removeComicFromLibrary(Comic comic) {
-        if (ComicManager.getComicsList().remove(comic)) {
-            comic.setInLibrary(false);
-            LibraryPanel.removeComicCard(comic);
-
-            try {
-                DatabaseManager.executeInTransaction(conn -> {
-                    dbManager.deleteComicInLibrary(conn, comic,LoginFrame.getLoggedInUser());
-                    
-                });
-            } catch (SQLException ex) {
-                LOGGER.severe("Erreur pour supprimer " + ex.getMessage());// pas necessaire
-            }
-            
-        }
-    }
-        */
-
-    
-	
+    // Méthode pour savoir si un comic est dans la bibliothèque
 	public static boolean isInLibrary(Comic comic) {
 		return getComicsID().contains(comic.getId());	
 	}

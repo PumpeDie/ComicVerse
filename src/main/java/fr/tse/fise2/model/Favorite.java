@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.logging.Logger;
 
-import fr.tse.fise2.db.DatabaseManager;
 import fr.tse.fise2.ui.LoginFrame;
 import fr.tse.fise2.ui.panels.FavoritePanel;
 
@@ -15,9 +14,7 @@ import fr.tse.fise2.ui.panels.FavoritePanel;
  * @author Lauriane TUTALAMO
  */
 public class Favorite {
-	private static final Logger LOGGER = Logger.getLogger(LoginFrame.class.getName());
-    private static DatabaseManager dbManager=new DatabaseManager();
-	
+	private static final Logger LOGGER = Logger.getLogger(LoginFrame.class.getName());	
 
 	// Liste statique représentant les favoris
 	private static List<Comic> favorites = new ArrayList<>();
@@ -33,7 +30,6 @@ public class Favorite {
 	public static void setFavorites(List<Comic> newFavorites) {
 		favorites = newFavorites;
 		System.out.println("Les favoris ont été mis à jour.");
-		
 	}
 
 	// Méthode pour ajouter un comic aux favoris
@@ -48,7 +44,6 @@ public class Favorite {
 			} catch (Exception ex) {
 				LOGGER.severe("Erreur d'ajout aux favoris: " + ex.getMessage());
 			}
-
 		}
 	}
 
@@ -57,9 +52,8 @@ public class Favorite {
 		if (favorites.remove(comic)) {
 			comic.setInFavorite(false);
 			updateFavoritePanel(); // Rafraîchir le panneau des favoris
-		
-			
-			try{
+
+			try {
 				ComicManager.removeComicFromFavorites(comic);
 			} catch (Exception ex) {
 				LOGGER.severe("Erreur de suppression des favoris: " + ex.getMessage());
@@ -92,6 +86,7 @@ public class Favorite {
 		}
 	}
 
+	// Méthode pour récupérer l'instance de FavoritePanel
 	static FavoritePanel getFavoritePanel() {
 		return favoritePanel;
 	}

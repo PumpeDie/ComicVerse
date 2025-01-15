@@ -1,15 +1,13 @@
 package fr.tse.fise2.ui.panels;
 
-import fr.tse.fise2.model.ComicsCharacter;
-import fr.tse.fise2.ui.components.CharacterCard;
-import fr.tse.fise2.ui.components.CustomScrollBarUI;
-
 import java.awt.*;
 import javax.swing.*;
 import java.util.List;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.util.logging.Logger;
+
+import fr.tse.fise2.model.ComicsCharacter;
+import fr.tse.fise2.ui.components.CharacterCard;
+import fr.tse.fise2.ui.components.CustomScrollBarUI;
 
 /**
  * Classe CharacterGridPanel
@@ -140,9 +138,6 @@ public class CharacterGridPanel extends JPanel {
             CharacterCard tile = new CharacterCard(characters.get(i));
             gridPanel.add(tile);
         }
-
-        
-
         gridPanel.revalidate();
         gridPanel.repaint();
 
@@ -205,6 +200,4 @@ public class CharacterGridPanel extends JPanel {
     public void setCardsPanel(JPanel cardsPanel) {
         this.cardsPanel = cardsPanel;
     }
-
-    
 }

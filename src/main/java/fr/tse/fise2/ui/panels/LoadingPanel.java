@@ -2,7 +2,6 @@ package fr.tse.fise2.ui.panels;
 
 import javax.swing.*;
 import java.awt.*;
-import java.io.File;
 import java.io.IOException;
 import javax.imageio.ImageIO;
 
@@ -92,20 +91,5 @@ public class LoadingPanel extends JPanel {
 
         // Démarrer l'animation
         timer.start();
-    }
-
-    public static void main(String[] args) {
-        // Créer une fenêtre JFrame
-        JFrame frame = new JFrame("Loading Animation");
-
-        // Créer un panneau LoadingPanel et l'ajouter à la fenêtre
-        LoadingPanel loadingPanel = new LoadingPanel();
-        frame.add(loadingPanel);
-
-        // Définir la taille de la fenêtre et la rendre visible
-        frame.setSize(400, 300); // Taille de la fenêtre
-        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        frame.setLocationRelativeTo(null); // Centrer la fenêtre sur l'écran
-        frame.setVisible(true);
     }
 }

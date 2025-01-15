@@ -1,31 +1,14 @@
 package fr.tse.fise2.ui.components;
 
-import java.awt.BorderLayout;
-import java.awt.CardLayout;
-import java.awt.Color;
-import java.awt.Component;
-import java.awt.Dimension;
-import java.awt.FlowLayout;
-import java.awt.Font;
-import java.awt.GridLayout;
-import java.awt.Image;
+import java.awt.*;
+import javax.swing.*;
 import java.net.URL;
-
-import javax.swing.BorderFactory;
-import javax.swing.ImageIcon;
-import javax.swing.JButton;
-import javax.swing.JLabel;
-import javax.swing.JPanel;
-import javax.swing.SwingConstants;
 
 import fr.tse.fise2.model.Comic;
 import fr.tse.fise2.ui.ComicsInformation;
 import fr.tse.fise2.ui.LoginFrame;
 import fr.tse.fise2.ui.components.ComicButton.ButtonType;
 import fr.tse.fise2.ui.panels.MainPanel;
-
-import java.awt.*;
-import java.net.URL;
 
 /**
  * Classe ComicTile
