@@ -3,10 +3,17 @@ package fr.tse.fise2.model;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
+import com.fasterxml.jackson.datatype.jsr310.ser.LocalDateTimeSerializer;
+
+import fr.tse.fise2.ui.LoginFrame;
+
 import static org.junit.jupiter.api.Assertions.*;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.time.LocalDateTime;
 
 public class FavoriteTest {
 
@@ -15,6 +22,9 @@ public class FavoriteTest {
 
     @BeforeEach
     public void setUp() {
+        //Création d'un nouvel utilisateur pour les tests
+        LoginFrame.loggedInUser = new User(1, "test", "test", LocalDateTime.now());
+
         // Initialiser les comics pour les tests
         comic1 = new Comic("Comic 1", "url1", null, "url1",null, null, "deck1", "description1", "2024-12-01",7);
         comic2 = new Comic("Comic 2", "url2", null, "url2", null,null,"deck2", "description2", "2024-12-02",6);

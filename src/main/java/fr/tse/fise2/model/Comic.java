@@ -182,7 +182,9 @@ public class Comic {
     }
 
     public void setInFavorite(Boolean inFavorite) {
+        Boolean oldInFavorite = this.inFavorite;
         this.inFavorite = inFavorite;
+        pcs.firePropertyChange("inFavorite", oldInFavorite, inFavorite);
     }
 
     public void setInLibrary(Boolean inLibrary) {

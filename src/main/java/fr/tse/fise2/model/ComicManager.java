@@ -3,10 +3,16 @@ package fr.tse.fise2.model;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.ToIntFunction;
 import java.util.logging.Logger;
+import java.util.stream.Collectors;
+import java.util.Comparator;
+
+import javax.swing.JPanel;
 
 import fr.tse.fise2.db.DatabaseManager;
 import fr.tse.fise2.ui.LoginFrame;
+import fr.tse.fise2.ui.panels.FavoritePanel;
 import fr.tse.fise2.ui.panels.LibraryPanel;
 import fr.tse.fise2.ui.panels.ShoppingPanel;
 
@@ -71,13 +77,28 @@ public class ComicManager {
         return false; // Return false if none are a favorite
     }
 
+        // Retourne une liste de tous les comics favoris
+        public static List<Comic> getFavoriteComics() {
+            List<Comic> favoriteComics = new ArrayList<>();
+            for (Comic comic : comicsList) {
+                if (comic.getInFavorite()) {
+                    favoriteComics.add(comic);
+                }
+            }
+            System.out.println("Order of favorites: " + favoriteComics.stream()
+                                                          .map(Comic::getName) // Utilise le nom au lieu de l'ID
+                                                          .collect(Collectors.toList()));
 
+            return favoriteComics;
+        }
+        
 
      // Méthode pour ajouter un comic aux favoris
     public static void addComicToLibrary(Comic comic) {
         if (!isComicInLibrary(comic)) {
             //comicsLibrary.add(comic);
             comic.setInLibrary(true);
+            System.out.println("reading statu du comic : " +comic.getReadingStatus());
             if (!ComicManager.getComicsID().contains(comic.getId())){
                 ComicManager.addComic(comic);
             }
@@ -211,6 +232,81 @@ public class ComicManager {
         }
     }
 
+    public static void addComicToFavorites(Comic comic) {
+        if (!isComicInFavorite(comic)) {
+            //comicsLibrary.add(comic);
+            comic.setInFavorite(true);
+            System.out.println("reading statu du comic : " +comic.getReadingStatus());
+            if (!ComicManager.getComicsID().contains(comic.getId())){
+                ComicManager.addComic(comic);
+            }
+            
+           
+            //FavoritePanel.getFavoritesGridPanel().addComicCard(comic);
+            
+            FavoritePanel.addComicCard(comic);
+            boolean isInAnyCategory = comic.getInLibrary() || comic.getInPurchase(); 
+
+            try {
+			DatabaseManager.executeInTransaction(conn -> {
+                if(!isInAnyCategory){
+                    System.out.println("erreur 1");
+                    dbManager.addComicToDatabase(conn, comic,LoginFrame.getLoggedInUser());
+                    
+                    }
+                    else{
+                        System.out.println("erreur 2");
+                        dbManager.modifyComicInDatabase(conn, comic,LoginFrame.getLoggedInUser());
+                    }
+				
+				
+			});
+		} catch (SQLException ex) {
+			LOGGER.severe("Erreur d'ajout " + ex.getMessage());// pas necessaire
+		}
+
+            
+        }
+    }
+
+
+    public static void removeComicFromFavorites(Comic comic) {
+        // Check if the comic is in the purchase state
+        if (comic.getInFavorite()) {
+            // Remove the comic from the list
+            if (ComicManager.getComicsID().contains(comic.getId())) {
+                // Set the comic as not in purchase state
+                comic.setInFavorite(false);
+
+                // Remove the comic card from the panel
+                FavoritePanel.removeComicCard(comic);
+                //FavoritePanel.loadFavorites();
+
+                // Optionally, handle the database update
+                boolean isInAnyCategory = comic.getInLibrary() || comic.getInPurchase(); 
+                
+                try {
+                    DatabaseManager.executeInTransaction(conn -> {
+                        if(!isInAnyCategory){
+                            
+                          
+                            dbManager.deleteComicInDatabase(conn, comic,LoginFrame.getLoggedInUser());
+                            
+                            }
+                            else{
+                                
+                                dbManager.modifyComicInDatabase(conn, comic,LoginFrame.getLoggedInUser());
+                            }
+                    });
+                } catch (SQLException ex) {
+                    LOGGER.severe("Erreur pour supprimer " + ex.getMessage()); // Logging error if necessary
+                }
+                
+            }
+        } else {
+            System.out.println("Le comic n'est pas un favoris et ne peut pas être retiré.");
+        }
+    }
 
 
 }

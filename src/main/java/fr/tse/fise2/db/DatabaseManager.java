@@ -339,14 +339,15 @@ public class DatabaseManager {
 
     // Method to modify the record (e.g., updating values)
     public void modifyComicInDatabase(Connection conn,Comic comic ,User user) throws SQLException {
-        String updateQuery = "UPDATE user_libraries SET in_library = ?, in_wish_list = ?, in_favorite = ? WHERE user_id = ? and comic_id = ?";
+        String updateQuery = "UPDATE user_libraries SET comic_read_status = ?, in_library = ?, in_wish_list = ?, in_favorite = ? WHERE user_id = ? and comic_id = ?";
         try (PreparedStatement stmt = conn.prepareStatement(updateQuery)) {
             // Modify with new values as needed
-            stmt.setInt(1, comic.getInLibrary() ? 1:0);   // Example: Setting the library flag to 0 (false)
-            stmt.setInt(2, comic.getInPurchase() ? 1:0);   // Example: Setting the wishlist flag to 0 (false)
-            stmt.setInt(3, comic.getInFavorite() ? 1:0);   // Example: Setting the favorite flag to 0 (false)
-            stmt.setInt(4,user.getId());
-            stmt.setInt(5,comic.getId());
+            stmt.setInt(1, comic.getReadingStatus());
+            stmt.setInt(2, comic.getInLibrary() ? 1:0);   // Example: Setting the library flag to 0 (false)
+            stmt.setInt(3, comic.getInPurchase() ? 1:0);   // Example: Setting the wishlist flag to 0 (false)
+            stmt.setInt(4, comic.getInFavorite() ? 1:0);   // Example: Setting the favorite flag to 0 (false)
+            stmt.setInt(5,user.getId());
+            stmt.setInt(6,comic.getId());
             stmt.executeUpdate();
         }
     }
@@ -396,4 +397,12 @@ public class DatabaseManager {
     public interface SqlOperation {
         void execute(Connection conn) throws SQLException;
     }
-}
+
+    
+        
+
+        }
+           
+
+
+

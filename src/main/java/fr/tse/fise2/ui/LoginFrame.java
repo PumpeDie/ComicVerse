@@ -5,6 +5,7 @@ import fr.tse.fise2.db.DatabaseManager;
 import fr.tse.fise2.exception.ApiException;
 import fr.tse.fise2.model.ComicManager;
 import fr.tse.fise2.model.Library;
+import fr.tse.fise2.model.Favorite;
 import fr.tse.fise2.model.User;
 import fr.tse.fise2.service.ComicService;
 import fr.tse.fise2.ui.panels.MainPanel;
@@ -327,9 +328,7 @@ public class LoginFrame extends JFrame {
 					ComicManager.setComicsList(dbManager.getComicFromDatabase(conn, user));
 					
 							
-					
-					
-					
+
                     // Mettre à jour la page d'accueil
                     if (mainPanel != null) {
                         mainPanel.refreshAfterLogin();

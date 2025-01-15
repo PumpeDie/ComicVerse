@@ -44,7 +44,7 @@ class ComicTileTest {
         
         ComicCard tile = new ComicCard(comic);
         
-        assertEquals(expectedName, tile.getComicName());
+        assertEquals(expectedName, tile.getComic().getName());
         assertEquals(expectedName, tile.getNameButton().getText());
     }
 }

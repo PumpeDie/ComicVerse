@@ -469,11 +469,12 @@ public class MainPanel extends JPanel implements MainView {
 		navigationPanel.setPreferredSize(new Dimension(200, 600));
 
 		// Create tab buttons
-		JButton tab1Button = createTabButton("Home", new Color(93, 153, 43));
+		JButton tab1Button = createTabButton("Home", new Color(93, 153, 43));		
 		JButton tab2Button = createTabButton("For You", new Color(173, 137, 99));
 		JButton tab3Button = createTabButton("My Library",new Color(244, 146, 34));
 		JButton tab4Button = createTabButton("Favorites", new Color(183, 69, 168));
 		JButton tab5Button = createTabButton("Continue Reading", new Color(35, 89, 86)); 
+
 
 		navigationPanel.add(tab1Button);
 		if (userConnected) {
@@ -503,7 +504,6 @@ public class MainPanel extends JPanel implements MainView {
 		tab4Button.addActionListener(e -> {
 			cardLayout.show(contentPanel, "Favorites");
 			currentPanel = "Favorites";
-			((FavoritePanel) contentPanel.getComponent(4)).loadFavorites();
 		});
 
 		tab5Button.addActionListener(e -> {
@@ -561,9 +561,8 @@ public class MainPanel extends JPanel implements MainView {
 		contentPanel.add(library, "My Library"); // Anciennement "Ma bibliothèque"
 		FavoritePanel favoritePanel = new FavoritePanel();
 		contentPanel.add(favoritePanel, "Favorites"); // Anciennement "Favoris"
-		//contentPanel.add(new JLabel("Content for Shopping List"), "Shopping List"); // Anciennement "Liste d'achat"
 		ShoppingPanel shoppingPanel=new ShoppingPanel();
-		contentPanel.add(shoppingPanel,"wishList");
+		contentPanel.add(shoppingPanel,"wishList");// Anciennement "Liste d'achat"
 		contentPanel.add(new JLabel("Content for Search Results"), "Search Results"); // Anciennement "Résultat de la recherche"
 		
 		return contentPanel;

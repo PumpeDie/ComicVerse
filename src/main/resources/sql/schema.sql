@@ -28,23 +28,12 @@ CREATE TABLE IF NOT EXISTS user_libraries (
     UNIQUE(user_id, comic_id)       -- Empêche d'ajouter plusieurs fois le même comic à la bibliothèque
 );
 
--- Table des favoris
-CREATE TABLE IF NOT EXISTS favorites (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    user_id INTEGER NOT NULL,
-    comic_id TEXT NOT NULL,         -- Référence directe au comic dans la base de données de l'API
-    added_at TEXT NOT NULL,
-    FOREIGN KEY(user_id) REFERENCES users(id),
-    UNIQUE(user_id, comic_id)       -- Empêche d'ajouter plusieurs fois le même comic aux favoris
-);
+
 
 
 
 -- Index sur le nom d'utilisateur pour optimiser les recherches
 CREATE INDEX IF NOT EXISTS idx_username ON users(username);
-
 -- Index sur les bibliothèques utilisateur
 CREATE INDEX IF NOT EXISTS idx_user_libraries ON user_libraries(user_id);
 
--- Index sur les favoris
-CREATE INDEX IF NOT EXISTS idx_favorites ON favorites(user_id);

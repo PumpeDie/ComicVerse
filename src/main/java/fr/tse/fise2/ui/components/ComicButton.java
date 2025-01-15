@@ -155,7 +155,7 @@ public class ComicButton extends JButton implements PropertyChangeListener  {
         return null; // Icône par défaut si l'image est introuvable
     }
     
-    private void toggleIcon() {
+    public void toggleIcon() {
         if (getIcon() == imageIconNormal) {
             setIcon(imageIconClicked);
         } else {
@@ -166,15 +166,16 @@ public class ComicButton extends JButton implements PropertyChangeListener  {
 
     private void handleFavorite() {
         // Vérifier si le comic est déjà dans les favoris
-        if (Favorite.isFavorite(comic)) {
+        if (ComicManager.isComicInFavorite(comic)) {
             // Si c'est déjà un favori, on le retire
-            Favorite.removeComicFromFavorites(comic); 
             toggleIcon();
+            ComicManager.removeComicFromFavorites(comic); 
+            
             System.out.println("Le comic " + comic.getName() + " a été retiré des favoris.");
         } else {
             // Sinon, on l'ajoute aux favoris
-            Favorite.addComicToFavorites(comic);
             toggleIcon();
+            ComicManager.addComicToFavorites(comic);
             System.out.println("Le comic " + comic.getName() + " a été ajouté aux favoris.");
         }
     }
@@ -213,23 +214,17 @@ public class ComicButton extends JButton implements PropertyChangeListener  {
             
     		toggleIcon();
     		System.out.println("Le comic " + comic.getName() + " a été retiré de la wishList.");
-    	    ComicManager.removeComicFromWishList(comic);
-            
-            
-            
-
-            
-    		
+    	    ComicManager.removeComicFromWishList(comic);  
     	} else {
             toggleIcon();
             ComicManager.addComicToWishList(comic);
-        
+            System.out.println("Le comic " + comic.getName() + " a été ajouté à la wishLIst.");
     	}
     	
-        System.out.println("Le comic " + comic.getName() + " a été ajouté à la wishLIst.");
+        
     }
 
-    private void updateIcon() {
+    public void updateIcon() {
         switch (type) {
             case FAVORITE:
                 if (comic.getInFavorite() == null || !comic.getInFavorite()) {
@@ -262,6 +257,10 @@ public class ComicButton extends JButton implements PropertyChangeListener  {
             updateIcon(); // Update the button text based on the new state
         }
         if ("inPurchase".equals(evt.getPropertyName())) {
+            updateIcon(); // Update the button text based on the new state
+        }
+
+        if ("inFavorite".equals(evt.getPropertyName())) {
             updateIcon(); // Update the button text based on the new state
         }
     }
