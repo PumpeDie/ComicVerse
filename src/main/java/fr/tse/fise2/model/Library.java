@@ -1,32 +1,54 @@
 package fr.tse.fise2.model;
 
-import java.sql.SQLException;
+import java.io.File;
+import java.io.IOException;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.logging.Logger;
+import java.util.logging.FileHandler;
+import java.util.logging.SimpleFormatter;
 
 import javax.swing.JOptionPane;
-import javax.swing.JScrollPane;
 
 import fr.tse.fise2.db.DatabaseManager;
 import fr.tse.fise2.ui.LoginFrame;
-import fr.tse.fise2.ui.panels.LibraryPanel;
 
-
-
+/**
+ * Classe représentant la bibliothèque de l'utilisateur
+ * 
+ * @version 1.0
+ */
 public class Library {
 	
 	// Liste statique représentant la bibliothèque
+    private static List<Comic> libraryList;
     private static final Logger LOGGER = Logger.getLogger(LoginFrame.class.getName());
     private static DatabaseManager dbManager=new DatabaseManager();
 
-    
-	
+    // Initialisation du logger
+    static {
+        try {
+            // Créez le dossier log s'il n'existe pas
+            File logDir = new File("./logs");
+            if (!logDir.exists()) {
+                logDir.mkdir();
+            }
+            
+            // Configurez le FileHandler pour enregistrer les logs dans un fichier
+            FileHandler fileHandler = new FileHandler("./logs/library.log", true);
+            fileHandler.setFormatter(new SimpleFormatter());
+            LOGGER.addHandler(fileHandler);
+            LOGGER.config("Logger initialisé avec succès.");
+        } catch (IOException e) {
+            LOGGER.severe("Erreur lors de la configuration du FileHandler : " + e.getMessage());
+        }
+    }
 
 	public static void  readingStatus(Comic comic) {
 		
 		String[] options = {"Planned to read", "Currently reading", "Completed"};
-       int choice = JOptionPane.showOptionDialog(
+        int choice = JOptionPane.showOptionDialog(
         null,
         "Select the reading status of the comic:",
         "Choose a reading status",
@@ -96,17 +118,19 @@ public class Library {
 		return getComicsID().contains(comic.getId());	
 	}
 
-
+    // Méthode pour récupérer la liste des comics dans la bibliothèque
     public static List<Integer> getComicsID(){
         List<Integer> listId=new ArrayList<>();
         for(Comic comic :ComicManager.getComicsList()){
             listId.add(comic.getId());
         }
         return listId;
-
     }
-   
-   
-	
-}	
-	
+
+    // Méthode pour reset la bibliothèque
+    public static void resetLibrary() {
+        if (libraryList != null) {
+            libraryList.clear();
+        }
+    }
+}

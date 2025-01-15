@@ -1,10 +1,8 @@
 package fr.tse.fise2.model;
 
-import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.logging.Logger;
-import javax.swing.JPanel;
 
 import fr.tse.fise2.db.DatabaseManager;
 import fr.tse.fise2.ui.LoginFrame;

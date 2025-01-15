@@ -3,12 +3,8 @@ package fr.tse.fise2.model;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.function.ToIntFunction;
 import java.util.logging.Logger;
 import java.util.stream.Collectors;
-import java.util.Comparator;
-
-import javax.swing.JPanel;
 
 import fr.tse.fise2.db.DatabaseManager;
 import fr.tse.fise2.ui.LoginFrame;
@@ -234,41 +230,32 @@ public class ComicManager {
 
     public static void addComicToFavorites(Comic comic) {
         if (!isComicInFavorite(comic)) {
-            //comicsLibrary.add(comic);
             comic.setInFavorite(true);
             System.out.println("reading statu du comic : " +comic.getReadingStatus());
             if (!ComicManager.getComicsID().contains(comic.getId())){
                 ComicManager.addComic(comic);
             }
             
-           
-            //FavoritePanel.getFavoritesGridPanel().addComicCard(comic);
-            
             FavoritePanel.addComicCard(comic);
             boolean isInAnyCategory = comic.getInLibrary() || comic.getInPurchase(); 
 
             try {
-			DatabaseManager.executeInTransaction(conn -> {
-                if(!isInAnyCategory){
-                    System.out.println("erreur 1");
-                    dbManager.addComicToDatabase(conn, comic,LoginFrame.getLoggedInUser());
-                    
-                    }
-                    else{
-                        System.out.println("erreur 2");
-                        dbManager.modifyComicInDatabase(conn, comic,LoginFrame.getLoggedInUser());
-                    }
-				
-				
-			});
-		} catch (SQLException ex) {
-			LOGGER.severe("Erreur d'ajout " + ex.getMessage());// pas necessaire
-		}
-
-            
+                DatabaseManager.executeInTransaction(conn -> {
+                    if(!isInAnyCategory){
+                        System.out.println("erreur 1");
+                        dbManager.addComicToDatabase(conn, comic,LoginFrame.getLoggedInUser());
+                        
+                        }
+                        else{
+                            System.out.println("erreur 2");
+                            dbManager.modifyComicInDatabase(conn, comic,LoginFrame.getLoggedInUser());
+                        }
+                    });
+                } catch (SQLException ex) {
+                    LOGGER.severe("Erreur d'ajout " + ex.getMessage());// pas necessaire
+            }
         }
     }
-
 
     public static void removeComicFromFavorites(Comic comic) {
         // Check if the comic is in the purchase state
@@ -308,5 +295,11 @@ public class ComicManager {
         }
     }
 
-
+    public static void resetAllLists() {
+        if (comicsList != null) {
+            comicsList.clear();
+        }
+        Library.resetLibrary();
+        Favorite.resetFavorites();
+    }
 }
