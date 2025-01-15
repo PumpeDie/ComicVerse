@@ -130,6 +130,8 @@ public class ContinueReadingPanel extends JPanel {
             }
         }
 
+        
+
         // Revalidate and repaint the panels to update the display
         comicPanel1.revalidate();
         comicPanel1.repaint();

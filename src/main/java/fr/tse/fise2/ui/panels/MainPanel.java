@@ -211,6 +211,7 @@ public class MainPanel extends JPanel implements MainView {
 				ShoppingPanel shoppingPanel=new ShoppingPanel();
 				contentPanel.add(shoppingPanel,"wishList");
 				cardLayout.show(contentPanel,"wishList");
+				currentPanel = "wishList";
 				
 				// Logique pour gérer l'achat
 			}

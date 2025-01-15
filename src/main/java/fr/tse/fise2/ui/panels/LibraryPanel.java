@@ -23,6 +23,9 @@ import fr.tse.fise2.model.Library;
 import fr.tse.fise2.ui.components.ComicCard;
 
 public class LibraryPanel extends JPanel {
+    
+    private static final int TILE_WIDTH = 200; // Largeur d'une vignette
+    private static final int TILE_HEIGHT = 500; // Hauteur d'une vignette
 	
     // Define the panel for each card
     private static JPanel lecturePrevuePanel;
@@ -148,10 +151,14 @@ public class LibraryPanel extends JPanel {
 
         for (Comic comic : ComicManager.getComicsList()) {
             if (comic.getReadingStatus() == choice) {
-            newPanel.add(new ComicCard(comic));
+                ComicCard comicCard=new ComicCard(comic);
+                comicCard.setPreferredSize(new Dimension(TILE_WIDTH, TILE_HEIGHT));
+                newPanel.add(comicCard);
             }
             else if (comic.getInLibrary()==true&& choice==3){
-                newPanel.add(new ComicCard(comic));
+                ComicCard comicCard=new ComicCard(comic);
+                comicCard.setPreferredSize(new Dimension(TILE_WIDTH, TILE_HEIGHT));
+                newPanel.add(comicCard);
             }            
         }   
 

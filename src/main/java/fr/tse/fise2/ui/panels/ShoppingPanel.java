@@ -19,6 +19,8 @@ public class ShoppingPanel extends JPanel {
 
     // This list will hold the references to the comic cards for dynamic updates.
     private static JPanel shoppingPanel;
+    private static final int TILE_WIDTH = 200; // Largeur d'une vignette
+    private static final int TILE_HEIGHT = 500; // Hauteur d'une vignette
 
     public ShoppingPanel() {
         setLayout(new BorderLayout()); // Set the layout for the parent panel
@@ -36,7 +38,9 @@ public class ShoppingPanel extends JPanel {
         for (Comic comic : comics) {
             // Only add comics that are available for purchase
             if (comic.getInPurchase() == true) {
-                panel.add(new ComicCard(comic));
+                ComicCard comicCard=new ComicCard(comic);
+                comicCard.setPreferredSize(new Dimension(TILE_WIDTH, TILE_HEIGHT));
+                panel.add(comicCard);
             }
         }
 
@@ -65,7 +69,9 @@ public class ShoppingPanel extends JPanel {
     public static void addComicCard(Comic comic) {
         // Only add if the comic is available for purchase
         if (comic.getInPurchase()) {
-            shoppingPanel.add(new ComicCard(comic));
+            ComicCard comicCard=new ComicCard(comic);
+            comicCard.setPreferredSize(new Dimension(TILE_WIDTH, TILE_HEIGHT));
+            shoppingPanel.add(comicCard);
             shoppingPanel.revalidate();  // Revalidate the layout
             shoppingPanel.repaint();  // Repaint the panel to show the new comic card
         }
@@ -111,7 +117,9 @@ public class ShoppingPanel extends JPanel {
         for (Comic comic :ComicManager.getComicsList()) {
             // Only add comics that are available for purchase
             if (comic.getInPurchase() == true) {
-                panel.add(new ComicCard(comic));
+                 ComicCard comicCard=new ComicCard(comic);
+                 comicCard.setPreferredSize(new Dimension(TILE_WIDTH, TILE_HEIGHT));
+                 newPanel.add(comicCard);
             }
         }
 
