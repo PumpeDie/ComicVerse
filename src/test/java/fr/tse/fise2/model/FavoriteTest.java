@@ -1,10 +1,7 @@
 package fr.tse.fise2.model;
 
-
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-
-import com.fasterxml.jackson.datatype.jsr310.ser.LocalDateTimeSerializer;
 
 import fr.tse.fise2.ui.LoginFrame;
 

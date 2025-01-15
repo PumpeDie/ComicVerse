@@ -1,15 +1,12 @@
 package fr.tse.fise2.db;
 
-import fr.tse.fise2.model.User;
 import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.*;
 
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
-import java.sql.Connection;
-import java.sql.SQLException;
-import java.sql.Statement;
+import java.nio.file.*;
+import java.sql.*;
+
+import fr.tse.fise2.model.User;
 
 @TestInstance(TestInstance.Lifecycle.PER_METHOD)
 public class DatabaseManagerTest {
@@ -19,6 +16,7 @@ public class DatabaseManagerTest {
     @BeforeAll 
     static void setUpClass() throws Exception {
         // S'assurer que la base est supprimée avant tous les tests
+        DatabaseManager.closeConnection();
         Files.deleteIfExists(DB_PATH);
     }
 

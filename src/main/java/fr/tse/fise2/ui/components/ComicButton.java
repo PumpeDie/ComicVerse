@@ -1,24 +1,17 @@
-
 package fr.tse.fise2.ui.components;
+
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.ActionListener;
+
+import java.beans.PropertyChangeEvent;
+import java.beans.PropertyChangeListener;
+
+import java.net.URL;
 
 import fr.tse.fise2.model.Comic;
 import fr.tse.fise2.model.ComicManager;
-import fr.tse.fise2.model.Favorite;
 import fr.tse.fise2.model.Library;
-import fr.tse.fise2.ui.panels.LibraryPanel;
-
-import javax.swing.*;
-
-import org.springframework.stereotype.Component;
-
-import java.awt.Container;
-import java.awt.Image;
-import java.awt.Insets;
-import java.awt.event.ActionListener;
-import java.beans.PropertyChangeEvent;
-import java.beans.PropertyChangeListener;
-import java.net.URL;
-
 
 /**
  * Classe ComicButton
@@ -33,8 +26,6 @@ public class ComicButton extends JButton implements PropertyChangeListener  {
     private final ButtonType type;
     private ImageIcon imageIconNormal;
     private ImageIcon imageIconClicked;
-
-
    
     // Enumération des types de boutons
     public enum ButtonType {
@@ -76,17 +67,9 @@ public class ComicButton extends JButton implements PropertyChangeListener  {
 
         // Add listener to comic for property changes
         comic.addPropertyChangeListener(this);
-        
-
-        
 
         this.setText(null);
         this.setMargin(new Insets(0, 0, 0, 0)); 
-
-        
-
-
-      
 
         // Charger les icônes dynamiques
         this.imageIconNormal = loadIcon(type.getNormalIcon());
@@ -101,7 +84,6 @@ public class ComicButton extends JButton implements PropertyChangeListener  {
                 setIcon(imageIconClicked); // Icône cliquée si favori
             }
         }
-       
 
         if (type==ButtonType.LIBRARY){
 
@@ -120,8 +102,6 @@ public class ComicButton extends JButton implements PropertyChangeListener  {
                 setIcon(imageIconClicked); // Icône cliquée si favori
             }
         }
-        
-        
         addActionListener(createActionListener());
     }
 
@@ -162,7 +142,6 @@ public class ComicButton extends JButton implements PropertyChangeListener  {
             setIcon(imageIconNormal);
         }
     }
-    
 
     private void handleFavorite() {
         // Vérifier si le comic est déjà dans les favoris
@@ -182,18 +161,11 @@ public class ComicButton extends JButton implements PropertyChangeListener  {
 
     private void handleLibrary() {
         // Simuler l'ajout du comic à la bibliothèque
-    	if (ComicManager.isComicInLibrary(comic)) {
-            
+    	if (ComicManager.isComicInLibrary(comic)) {            
     		toggleIcon();
     		System.out.println("Le comic " + comic.getName() + " a été retiré de la bibliothèque.");
     		ComicManager.removeComicFromLibrary(comic);
-            
-            
-
-            
-    		
     	} else {
-            
     		Library.readingStatus(comic);
     		if (comic.getReadingStatus()==0 ||comic.getReadingStatus()==1 ||comic.getReadingStatus()==2) {
     			toggleIcon();
@@ -201,17 +173,12 @@ public class ComicButton extends JButton implements PropertyChangeListener  {
     			System.out.println("Le comic " + comic.getName() + " a été ajouté à la bibliothèque.");
     			ComicManager.addComicToLibrary(comic);
     		}
-        
-    		
     	}
-    	
-    	
     }
 
     private void handleWishlist() {
         // Simuler l'ajout du comic à la liste d'achats
         if (ComicManager.isComicInWishList(comic)) {
-            
     		toggleIcon();
     		System.out.println("Le comic " + comic.getName() + " a été retiré de la wishList.");
     	    ComicManager.removeComicFromWishList(comic);  
@@ -220,8 +187,6 @@ public class ComicButton extends JButton implements PropertyChangeListener  {
             ComicManager.addComicToWishList(comic);
             System.out.println("Le comic " + comic.getName() + " a été ajouté à la wishLIst.");
     	}
-    	
-        
     }
 
     public void updateIcon() {
@@ -264,9 +229,4 @@ public class ComicButton extends JButton implements PropertyChangeListener  {
             updateIcon(); // Update the button text based on the new state
         }
     }
-
-      
-  
-
-   
 }

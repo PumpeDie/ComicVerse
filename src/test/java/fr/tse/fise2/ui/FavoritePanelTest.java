@@ -4,8 +4,8 @@ import fr.tse.fise2.model.User;
 import fr.tse.fise2.ui.panels.FavoritePanel;
 import fr.tse.fise2.model.Comic;
 import fr.tse.fise2.model.ComicManager;
-import fr.tse.fise2.model.Favorite;
 
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
@@ -22,11 +22,17 @@ public class FavoritePanelTest {
 	public void setUp() {
 		//Création d'un nouvel utilisateur pour les tests
  		LoginFrame.loggedInUser = new User(1, "test", "test", LocalDateTime.now());
-
-
+		
 		// Réinitialiser les favoris avant chaque test
-		Favorite.resetFavorites(); 
+		ComicManager.resetAllLists();
 		favoritePanel = new FavoritePanel();
+	}
+
+	@AfterEach
+	public void tearDown() {
+		// Réinitialiser les favoris après chaque test
+		ComicManager.resetAllLists();
+		LoginFrame.loggedInUser = null;
 	}
 
 	@Test
@@ -81,9 +87,6 @@ public class FavoritePanelTest {
 		
 		ComicManager.addComicToFavorites(comic1);
 		ComicManager.addComicToFavorites(comic2);
-
-		
-
 
 		// Assert: Vérifiez que le nombre de ComicTile dans le panneau est correct
 		assertEquals(2, FavoritePanel.getFavoritesGridPanel().getComponentCount());

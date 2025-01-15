@@ -1,28 +1,15 @@
 package fr.tse.fise2.db;
 
-
-import fr.tse.fise2.exception.ApiException;
-import fr.tse.fise2.model.Comic;
-import fr.tse.fise2.model.User;
-import fr.tse.fise2.service.ComicService;
-
 import java.io.File;
 import java.io.IOException;
-import java.util.logging.Logger;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.logging.FileHandler;
-import java.util.logging.SimpleFormatter;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
-import java.sql.Connection;
-import java.sql.DriverManager;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
-import java.sql.Statement;
+import java.util.logging.*;
+import java.util.*;
+import java.nio.file.*;
+import java.sql.*;
 import java.time.LocalDateTime;
+
+import fr.tse.fise2.model.Comic;
+import fr.tse.fise2.model.User;
 
 /**
  * Classe DatabaseManager
@@ -39,7 +26,6 @@ public class DatabaseManager {
     private static final Path DB_PATH = Paths.get("data", DB_NAME);
     private static Connection connection;
     private static final ThreadLocal<Connection> transactionConnection = new ThreadLocal<>();
-
 
     // Initialisation du logger
     static {
@@ -282,8 +268,6 @@ public class DatabaseManager {
         return user != null && user.getPassword().equals(password);
     }
 
-
-
      /**
      * Récupère un utilisateur par son nom d'utilisateur
      * 
@@ -335,7 +319,6 @@ public class DatabaseManager {
             throw e;
         }
     }
-    
 
     // Method to modify the record (e.g., updating values)
     public void modifyComicInDatabase(Connection conn,Comic comic ,User user) throws SQLException {
@@ -352,8 +335,8 @@ public class DatabaseManager {
         }
     }
 
+    // Method to get the list of comics from the database
     public List <Comic> getComicFromDatabase(Connection conn,User user) throws SQLException{
-
         List<Comic> comicsList = new ArrayList<>();
         String sql = "select comic_id,comic_read_status,comic_detail_url,comic_title,comic_image_url,in_library,in_favorite,in_wish_list from user_libraries WHERE user_id = ? ";
         
@@ -375,7 +358,6 @@ public class DatabaseManager {
                     comicsList.add(comic);
                     
                     // Create a new ComicStatus object and add it to the list
-                   
                 }
             }
             return comicsList;
@@ -387,22 +369,9 @@ public class DatabaseManager {
         }
     }
 
-
-
-
-    /**
-     * Interface fonctionnelle pour exécuter une opération SQL
-     */
+    // Interface fonctionnelle pour exécuter une opération SQL
     @FunctionalInterface
     public interface SqlOperation {
         void execute(Connection conn) throws SQLException;
     }
-
-    
-        
-
-        }
-           
-
-
-
+}
