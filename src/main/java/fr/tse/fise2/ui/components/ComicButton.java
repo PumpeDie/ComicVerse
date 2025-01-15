@@ -166,15 +166,16 @@ public class ComicButton extends JButton implements PropertyChangeListener  {
 
     private void handleFavorite() {
         // Vérifier si le comic est déjà dans les favoris
-        if (Favorite.isFavorite(comic)) {
+        if (ComicManager.isComicInFavorite(comic)) {
             // Si c'est déjà un favori, on le retire
-            Favorite.removeComicFromFavorites(comic); 
             toggleIcon();
+            ComicManager.removeComicFromFavorites(comic); 
+            
             System.out.println("Le comic " + comic.getName() + " a été retiré des favoris.");
         } else {
             // Sinon, on l'ajoute aux favoris
-            Favorite.addComicToFavorites(comic);
             toggleIcon();
+            ComicManager.addComicToFavorites(comic);
             System.out.println("Le comic " + comic.getName() + " a été ajouté aux favoris.");
         }
     }
@@ -213,20 +214,14 @@ public class ComicButton extends JButton implements PropertyChangeListener  {
             
     		toggleIcon();
     		System.out.println("Le comic " + comic.getName() + " a été retiré de la wishList.");
-    	    ComicManager.removeComicFromWishList(comic);
-            
-            
-            
-
-            
-    		
+    	    ComicManager.removeComicFromWishList(comic);  
     	} else {
             toggleIcon();
             ComicManager.addComicToWishList(comic);
-        
+            System.out.println("Le comic " + comic.getName() + " a été ajouté à la wishLIst.");
     	}
     	
-        System.out.println("Le comic " + comic.getName() + " a été ajouté à la wishLIst.");
+        
     }
 
     public void updateIcon() {

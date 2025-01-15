@@ -20,6 +20,7 @@ public class SearchService {
 
 	private ApiClient apiClient;
 
+	// TODO: Relier la partie recherche par titre aux autres catégories (Favoris,Library,Achat,HomePage) en la connectant au ComicManager
 	public SearchService() throws ApiException {
 		this.apiClient = new ApiClient();
 	}

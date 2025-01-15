@@ -4,6 +4,7 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.logging.Logger;
+import javax.swing.JPanel;
 
 import fr.tse.fise2.db.DatabaseManager;
 import fr.tse.fise2.ui.LoginFrame;
@@ -18,7 +19,7 @@ import fr.tse.fise2.ui.panels.FavoritePanel;
 public class Favorite {
 	private static final Logger LOGGER = Logger.getLogger(LoginFrame.class.getName());
     private static DatabaseManager dbManager=new DatabaseManager();
-	// TODO: Intégerer les favoris dans la base de données
+	
 
 	// Liste statique représentant les favoris
 	private static List<Comic> favorites = new ArrayList<>();
@@ -44,15 +45,11 @@ public class Favorite {
 			comic.setInFavorite(true);
 			updateFavoritePanel(); // Rafraîchir le panneau des favoris
 
-			try {
-            DatabaseManager.executeInTransaction(conn -> {
-                dbManager.addComicToFavorites(conn, comic,LoginFrame.getLoggedInUser());
-               
-               
-            });
-        } catch (SQLException ex) {
-            LOGGER.severe("Erreur d'ajout aux favoris" + ex.getMessage());// pas necessaire
-        }
+			try{
+				ComicManager.addComicToFavorites(comic);
+			} catch (Exception ex) {
+				LOGGER.severe("Erreur d'ajout aux favoris: " + ex.getMessage());
+			}
 
 		}
 	}
@@ -63,14 +60,12 @@ public class Favorite {
 			comic.setInFavorite(false);
 			updateFavoritePanel(); // Rafraîchir le panneau des favoris
 		
-			try {
-                DatabaseManager.executeInTransaction(conn -> {
-                    dbManager.deleteComicInFavorites(conn, comic,LoginFrame.getLoggedInUser());
-                   
-                });
-            } catch (SQLException ex) {
-                LOGGER.severe("Erreur pour supprimer des favoris" + ex.getMessage());// pas necessaire
-            }
+			
+			try{
+				ComicManager.removeComicFromFavorites(comic);
+			} catch (Exception ex) {
+				LOGGER.severe("Erreur de suppression des favoris: " + ex.getMessage());
+			}
 
 		}
 	}
@@ -95,7 +90,11 @@ public class Favorite {
 	// Méthode pour mettre à jour dynamiquement le panneau des favoris
 	private static void updateFavoritePanel() {
 		if (favoritePanel != null) {
-			favoritePanel.loadFavorites(); // Utiliser la méthode existante dans FavoritePanel
+			FavoritePanel.loadFavorites(); // Utiliser la méthode existante dans FavoritePanel
 		}
+	}
+
+	static FavoritePanel getFavoritePanel() {
+		return favoritePanel;
 	}
 }
