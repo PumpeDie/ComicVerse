@@ -11,6 +11,8 @@ import java.util.Collections;
 import java.util.List;
 
 public class ContinueReadingPanel extends JPanel {
+    private static final int TILE_WIDTH = 200; // Largeur d'une vignette
+    private static final int TILE_HEIGHT = 500; // Hauteur d'une vignette
 
     private JPanel cardPanel;  // Container for the panels
     private CardLayout cardLayout;  // CardLayout to switch between panels
@@ -20,7 +22,10 @@ public class ContinueReadingPanel extends JPanel {
 
     public ContinueReadingPanel() {
         setLayout(new BorderLayout());  // Main layout for the panel
-        
+        initializePanels();  // Initialize the panels by calling the helper method
+    }
+
+    private void initializePanels() {
         // Initialize CardLayout and the panel container
         cardLayout = new CardLayout();
         cardPanel = new JPanel(cardLayout);
@@ -28,34 +33,40 @@ public class ContinueReadingPanel extends JPanel {
         // Panel for the first label and comic cards (Comics You Haven't Finished)
         panel1 = new JPanel();
         panel1.setLayout(new BorderLayout());
-        
+
         JLabel label1 = new JLabel("Comics You Haven't Finished", SwingConstants.CENTER);
         panel1.add(label1, BorderLayout.NORTH);
-        
+
         comicPanel1 = new JPanel();
         comicPanel1.setLayout(new GridLayout(1, 5)); // Set GridLayout with 1 row and 5 columns
-        JScrollPane scrollPane1 = new JScrollPane(comicPanel1, JScrollPane.VERTICAL_SCROLLBAR_NEVER, JScrollPane.HORIZONTAL_SCROLLBAR_ALWAYS);
-        panel1.add(scrollPane1, BorderLayout.CENTER);
-        
+        panel1.add(comicPanel1, BorderLayout.CENTER);
+
         cardPanel.add(panel1, "Panel 1");
 
         // Panel for the second label and comic cards (Comics You Wanted to Start)
         panel2 = new JPanel();
         panel2.setLayout(new BorderLayout());
-        
+
         JLabel label2 = new JLabel("Comics You Wanted to Start", SwingConstants.CENTER);
         panel2.add(label2, BorderLayout.NORTH);
-        
+
         comicPanel2 = new JPanel();
         comicPanel2.setLayout(new GridLayout(1, 5)); // Set GridLayout with 1 row and 5 columns
-        JScrollPane scrollPane2 = new JScrollPane(comicPanel2, JScrollPane.VERTICAL_SCROLLBAR_NEVER, JScrollPane.HORIZONTAL_SCROLLBAR_ALWAYS);
-        panel2.add(scrollPane2, BorderLayout.CENTER);
-        
+        panel2.add(comicPanel2, BorderLayout.CENTER);
+
         cardPanel.add(panel2, "Panel 2");
 
         // Add the card panel (container for both panels) to the main layout
         add(cardPanel, BorderLayout.CENTER);
 
+        // Initialize buttons
+        initializeButtons();
+
+        // Initial loading of comics
+        refreshComics();
+    }
+
+    private void initializeButtons() {
         // Button to switch between panels
         switchButton = new JButton("Switch Panel");
         switchButton.addActionListener(new ActionListener() {
@@ -65,7 +76,7 @@ public class ContinueReadingPanel extends JPanel {
                 cardLayout.next(cardPanel);
             }
         });
-        
+
         // Button to refresh the current panel
         refreshButton = new JButton("Refresh");
         refreshButton.addActionListener(new ActionListener() {
@@ -80,18 +91,15 @@ public class ContinueReadingPanel extends JPanel {
         JPanel buttonPanel = new JPanel();
         buttonPanel.add(switchButton);
         buttonPanel.add(refreshButton);
-        
-        add(buttonPanel, BorderLayout.SOUTH);
 
-        // Initial loading of comics
-        refreshComics();
+        add(buttonPanel, BorderLayout.SOUTH);
     }
 
     public static void refreshComics() {
         // Clear the current comics in both panels
         comicPanel1.removeAll();
         comicPanel2.removeAll();
-        
+
         // Get a list of comics that are in the library
         List<Comic> comicsInLibrary = ComicManager.getComicsList();
 
@@ -102,8 +110,10 @@ public class ContinueReadingPanel extends JPanel {
         int count = 0;
         for (Comic comic : comicsInLibrary) {
             if (count >= 5) break;
-            if(comic.getReadingStatus() == 1){ // Reading status == 1 means comics not finished
-                comicPanel1.add(new ComicCard(comic));
+            if (comic.getReadingStatus() == 1) { // Reading status == 1 means comics not finished
+                ComicCard comicCard=new ComicCard(comic);
+                comicCard.setPreferredSize(new Dimension(TILE_WIDTH, TILE_HEIGHT));
+                comicPanel1.add(comicCard);
                 count++;
             }
         }
@@ -112,8 +122,10 @@ public class ContinueReadingPanel extends JPanel {
         count = 0;
         for (Comic comic : comicsInLibrary) {
             if (count >= 5) break;
-            if(comic.getReadingStatus() == 0){ // Reading status == 0 means comics not started
-                comicPanel2.add(new ComicCard(comic));
+            if (comic.getReadingStatus() == 0) { // Reading status == 0 means comics not started
+                ComicCard comicCard=new ComicCard(comic);
+                comicCard.setPreferredSize(new Dimension(TILE_WIDTH, TILE_HEIGHT));
+                comicPanel2.add(comicCard);
                 count++;
             }
         }
@@ -125,12 +137,5 @@ public class ContinueReadingPanel extends JPanel {
         comicPanel2.repaint();
     }
 
-    public static void main(String[] args) {
-        // Create a JFrame to display the ContinueReadingPanel
-        JFrame frame = new JFrame("Continue Reading Panel");
-        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        frame.setSize(500, 500);  // Set frame size
-        frame.add(new ContinueReadingPanel());  // Add the ContinueReadingPanel to the frame
-        frame.setVisible(true);
-    }
+    
 }
