@@ -211,6 +211,7 @@ public class MainPanel extends JPanel implements MainView {
 				ShoppingPanel shoppingPanel=new ShoppingPanel();
 				contentPanel.add(shoppingPanel,"wishList");
 				cardLayout.show(contentPanel,"wishList");
+				currentPanel = "wishList";
 				
 				// Logique pour gérer l'achat
 			}
@@ -556,7 +557,8 @@ public class MainPanel extends JPanel implements MainView {
 		GeneralRecommandationPanel recommandation = new GeneralRecommandationPanel();
 		contentPanel.add(recommandation, "Home"); // Anciennement "À la une"
 		contentPanel.add(new JLabel("Content for For You"), "For You"); // Anciennement "Pour vous"
-		contentPanel.add(new JLabel("Content for Continue Reading"), "Continue Reading"); // Anciennement "Reprendre votre lecture"
+		ContinueReadingPanel continueReadingPanel= new ContinueReadingPanel();
+		contentPanel.add(continueReadingPanel, "Continue Reading"); // Anciennement "Reprendre votre lecture"
 		LibraryPanel library= new LibraryPanel();
 		contentPanel.add(library, "My Library"); // Anciennement "Ma bibliothèque"
 		FavoritePanel favoritePanel = new FavoritePanel();
@@ -631,6 +633,7 @@ public class MainPanel extends JPanel implements MainView {
 		refreshNavigationPanel(); // Appel à la méthode qui recrée le panneau de navigation
 		LibraryPanel.refreshAllPanels();//Appel à la méthode qui recrée le panel de la bibliothèque
 		ShoppingPanel.refresh();
+		ContinueReadingPanel.refreshComics();
 
 		SwingUtilities.invokeLater(() -> {
 			// Rafraîchir directement le panel actuel

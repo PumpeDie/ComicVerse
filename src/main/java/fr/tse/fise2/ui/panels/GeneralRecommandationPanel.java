@@ -23,6 +23,9 @@ import java.util.List;
  */
 public class GeneralRecommandationPanel extends JPanel {
 
+    private static final int TILE_WIDTH = 200; // Largeur d'une vignette
+    private static final int TILE_HEIGHT = 500; // Hauteur d'une vignette
+
     private List<Comic> listGeneralRecommendation;  // Liste pour stocker les résultats de l'API
     private JPanel recommandationPanel;                 // Panel contenant les comics affichés
     private static final JLabel titleLabel = new JLabel("New", JLabel.CENTER); // Label pour le titre
@@ -79,23 +82,28 @@ public class GeneralRecommandationPanel extends JPanel {
             boolean trouvé=false;
             for(Comic allComic : ComicManager.getComicsList()){
                 if (allComic.getId()==comic.getId()){
-                    panel.add(new ComicCard(allComic));
+                    ComicCard comicCard=new ComicCard(allComic);
+                    comicCard.setPreferredSize(new Dimension(TILE_WIDTH, TILE_HEIGHT));
+                    panel.add(comicCard);
                     trouvé=true;
                     System.out.println("Le comic "+comic.getId()+" est déjà dans la bibliothèque.");
                 }
                 
             }
 
+                /* 
             for(Comic favoriteComic : Favorite.getFavorites()){
                 if (favoriteComic.getId()==comic.getId()){
                     panel.add(new ComicCard(favoriteComic));
                     trouvé=true;
                     System.out.println("Le comic "+comic.getId()+" est déjà dans les favoris.");
                 }
-            }
+            }*/
 
             if(!trouvé){
-                panel.add(new ComicCard(comic));
+                ComicCard comicCard=new ComicCard(comic);
+                comicCard.setPreferredSize(new Dimension(TILE_WIDTH, TILE_HEIGHT));
+                panel.add(comicCard);
             }
          
         }
