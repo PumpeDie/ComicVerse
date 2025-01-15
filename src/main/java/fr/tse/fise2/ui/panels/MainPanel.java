@@ -17,8 +17,8 @@ import fr.tse.fise2.model.Comic;
 import fr.tse.fise2.model.ComicManager;
 import fr.tse.fise2.model.ComicsCharacter;
 import fr.tse.fise2.ui.LoginFrame;
+import fr.tse.fise2.ui.LogoutDialog;
 import fr.tse.fise2.service.*;
-
 
 /**
  * Panel principal de l'application
@@ -441,28 +441,26 @@ public class MainPanel extends JPanel implements MainView {
 		badgeLogo.addMouseListener(new MouseAdapter() {
 			@Override
 			public void mouseClicked(MouseEvent e) {
-				int response = JOptionPane.showConfirmDialog(
-					MainPanel.this,
-					"Are you sure you want to logout?",
-					"Confirm Logout",
-					JOptionPane.YES_NO_OPTION,
-					JOptionPane.QUESTION_MESSAGE
-				);
-	
-				if (response == JOptionPane.YES_OPTION) {
-					// Réinitialiser l'utilisateur connecté
-					LoginFrame.loggedInUser = null;
-					
-					// Réinitialiser les listes
-					ComicManager.resetAllLists();
-					
-					// Rediriger vers la page d'accueil
-					CardLayout cardLayout = (CardLayout) contentPanel.getLayout();
-					cardLayout.show(contentPanel, "Home");
-					currentPanel = "Home";
-					
-					// Rafraîchir l'interface
-					refreshAfterLogin();
+				Window window = SwingUtilities.getWindowAncestor(MainPanel.this);
+				if (window instanceof JFrame) {
+					LogoutDialog dialog = new LogoutDialog((JFrame) window);
+					dialog.setVisible(true);
+		
+					if (dialog.isConfirmed()) {
+						// Réinitialiser l'utilisateur connecté
+						LoginFrame.loggedInUser = null;
+						
+						// Réinitialiser les listes
+						ComicManager.resetAllLists();
+						
+						// Rediriger vers la page d'accueil
+						CardLayout cardLayout = (CardLayout) contentPanel.getLayout();
+						cardLayout.show(contentPanel, "Home");
+						currentPanel = "Home";
+						
+						// Rafraîchir l'interface
+						refreshAfterLogin();
+					}
 				}
 			}
 			
