@@ -139,7 +139,7 @@ import fr.tse.fise2.model.ComicsCharacter;
             List<String> issueCredits = new ArrayList<>();
             if (characterNode.has("issue_credits")) {
                 for (JsonNode issue : characterNode.get("issue_credits")) {
-                    if (issue.has("name")) {
+                    if (issue.has("name") && !issue.get("name").asText().equals("null")) {
                         issueCredits.add(issue.get("name").asText());
                     }
                 }
@@ -192,5 +192,6 @@ import fr.tse.fise2.model.ComicsCharacter;
         } else {
             throw new ApiException("Aucun détail trouvé pour l'ID du personnage : " + characterId);
         }
+        
     }    
 }

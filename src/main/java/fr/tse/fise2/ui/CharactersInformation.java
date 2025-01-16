@@ -95,34 +95,34 @@ public class CharactersInformation extends JPanel {
         gbc.weightx = 1.0;
         
         // Add text components with black color
-        JLabel nameLabel = new JLabel("Name: " + character.getHeroName());
+        JLabel nameLabel = new JLabel("Name : " + character.getHeroName());
         nameLabel.setForeground(Color.BLACK);
         gbc.gridy = 0;
         gbc.weighty = 0.1;
         panel.add(nameLabel, gbc);
 
-        JLabel realNameLabel = new JLabel("Aliases: " + character.getRealName());
+        JLabel realNameLabel = new JLabel("Real Name : " + character.getRealName());
         realNameLabel.setForeground(Color.BLACK);
         gbc.gridy = 1;
         panel.add(realNameLabel, gbc);
 
-        JLabel birthLabel = new JLabel("Character Credits: " + character.getBirthDate());
+        JLabel birthLabel = new JLabel("Birthdate : " + character.getBirthDate());
         birthLabel.setForeground(Color.BLACK);
         gbc.gridy = 2;
         panel.add(birthLabel, gbc);
 
-        JLabel firstAppearanceLabel = new JLabel("Publication Date: " + character.getAliases());
+        JLabel firstAppearanceLabel = new JLabel("First Appearance : " + character.getAliases());
         firstAppearanceLabel.setForeground(Color.BLACK);
         gbc.gridy = 3;
         panel.add(firstAppearanceLabel, gbc);
 
-        JLabel issueCreditsLabel = new JLabel("Detail Url:" + character.getIssueCredits());
+        JLabel issueCreditsLabel = new JLabel("Issue Credits : " + buildDisplayList(character.getIssueCredits()));
         issueCreditsLabel.setForeground(Color.BLACK);
         gbc.gridy = 4;
         panel.add(issueCreditsLabel, gbc);
 
         // Ajout d'une description qui prend la moitié inférieure du panneau
-        JTextArea descriptionArea = new JTextArea("Description: " + character.getShortDescription());
+        JTextArea descriptionArea = new JTextArea("Description : " + character.getShortDescription());
         descriptionArea.setLineWrap(true);
         descriptionArea.setWrapStyleWord(true);
         descriptionArea.setEditable(false);
@@ -132,6 +132,7 @@ public class CharactersInformation extends JPanel {
         gbc.weighty = 0.5;
         gbc.fill = GridBagConstraints.BOTH;
         panel.add(new JScrollPane(descriptionArea), gbc);
+        
         return panel;
     }
 
@@ -206,5 +207,14 @@ public class CharactersInformation extends JPanel {
 
     public JButton getBackButton() {
         return backButton;
+    }
+
+    private String buildDisplayList(java.util.List<String> list) {
+        if (list == null || list.isEmpty()) {
+            return "Not specified by the ComicVine API";
+        } else if (list.size() > 5) {
+            return list.get(0) + ", " + list.get(1) + ", " + list.get(2) + ", " + list.get(3) + ", " + list.get(4) + ",... ";
+        }
+        return String.join(", ", list);
     }
 }
