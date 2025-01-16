@@ -21,9 +21,7 @@ import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
-import javax.swing.JScrollPane;
 import javax.swing.JSplitPane;
-import javax.swing.JTextArea;
 
 import fr.tse.fise2.exception.CharacterDisplayException;
 import fr.tse.fise2.model.Comic;
@@ -94,44 +92,13 @@ public class ComicsInformation extends JPanel {
         gbc.fill = GridBagConstraints.HORIZONTAL;
         gbc.weightx = 1.0;
         
-        // Add text components with black color
-        JLabel titleLabel = new JLabel("Title: " + comic.getName());
-        titleLabel.setForeground(Color.BLACK);
-        gbc.gridy = 0;
-        gbc.weighty = 0.1;
-        panel.add(titleLabel, gbc);
-
-        JLabel aliasesLabel = new JLabel("Aliases: " + comic.getAliases());
-        aliasesLabel.setForeground(Color.BLACK);
-        gbc.gridy = 1;
-        panel.add(aliasesLabel, gbc);
-
-        JLabel creditsLabel = new JLabel("Character Credits: " + comic.getCharacterCredits());
-        creditsLabel.setForeground(Color.BLACK);
-        gbc.gridy = 2;
-        panel.add(creditsLabel, gbc);
-
-        JLabel dateLabel = new JLabel("Publication Date: " + comic.getCoverDate());
-        dateLabel.setForeground(Color.BLACK);
-        gbc.gridy = 3;
-        panel.add(dateLabel, gbc);
-
-        JLabel urlLabel = new JLabel("Detail Url:" + comic.getApiDetailUrl());
-        urlLabel.setForeground(Color.BLACK);
-        gbc.gridy = 4;
-        panel.add(urlLabel, gbc);
-
-        // Description area with scroll pane
-        JTextArea descriptionArea = new JTextArea("Description: " + comic.getDeck());
-        descriptionArea.setLineWrap(true);
-        descriptionArea.setWrapStyleWord(true);
-        descriptionArea.setEditable(false);
-        descriptionArea.setBackground(Color.WHITE);
-        descriptionArea.setForeground(Color.BLACK);
-        gbc.gridy = 5;
-        gbc.weighty = 0.5;
-        gbc.fill = GridBagConstraints.BOTH;
-        panel.add(new JScrollPane(descriptionArea), gbc);
+        addInfoComponent(panel, "Title : " + comic.getName(), gbc, 0, 0.1);
+        addInfoComponent(panel, "Publication date : " + comic.getCoverDate(), gbc, 1, 0.1);
+        String authorsString = buildDisplayList(comic.getPersonCredits());
+        String charactersString = buildDisplayList(comic.getCharacterCredits());
+        addInfoComponent(panel, "Authors : " + authorsString, gbc, 2, 0.1);
+        addInfoComponent(panel, "Characters : " + charactersString, gbc, 3, 0.1);
+        addInfoComponent(panel, "Description : " + comic.getDeck(), gbc, 4, 0.1);
         
         return panel;
     }
@@ -205,5 +172,14 @@ public class ComicsInformation extends JPanel {
 
     public JButton getBackButton() {
         return backButton;
+    }
+
+    private String buildDisplayList(java.util.List<String> list) {
+        if (list == null || list.isEmpty()) {
+            return "Not specified by the ComicVine API";
+        } else if (list.size() > 5) {
+            return list.get(0) + ", " + list.get(1) + ", " + list.get(2) + ", ...";
+        }
+        return String.join(", ", list);
     }
 }

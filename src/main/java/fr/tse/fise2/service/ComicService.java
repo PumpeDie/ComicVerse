@@ -2,7 +2,6 @@ package fr.tse.fise2.service;
 
 import fr.tse.fise2.api.ApiClient;
 import fr.tse.fise2.api.ComicExtractor;
-import fr.tse.fise2.db.DatabaseManager;
 import fr.tse.fise2.exception.ApiException;
 import fr.tse.fise2.model.Comic;
 
@@ -16,10 +15,7 @@ import java.util.List;
  * @author *** ***
  */
 public class ComicService {
-
 	private ApiClient apiClient;
-	
-
 
 	public ComicService() throws ApiException {
 		this.apiClient = new ApiClient();
@@ -43,11 +39,7 @@ public class ComicService {
 			} catch (ApiException e) {
 				System.out.println("erreur dans ComicService");
 			}
-            
         }
-
         return newComicList;
-
-
 	}
 }

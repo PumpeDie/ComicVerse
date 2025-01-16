@@ -1,47 +1,25 @@
 package fr.tse.fise2.ui.panels;
 
-import java.awt.BorderLayout;
-import java.awt.CardLayout;
-import java.awt.Color;
-import java.awt.Component;
-import java.awt.Cursor;
-import java.awt.Dimension;
-import java.awt.Font;
-import java.awt.FontFormatException;
-import java.awt.Graphics;
-import java.awt.Image;
-import java.awt.event.FocusAdapter;
-import java.awt.event.FocusEvent;
-import java.awt.event.ItemEvent;
-import java.awt.event.MouseAdapter;
-import java.awt.event.MouseEvent;
+import java.awt.*;
+import java.awt.event.*;
 import java.io.File;
 import java.io.IOException;
 import java.util.List;
 
-import javax.swing.BorderFactory;
-import javax.swing.Box;
-import javax.swing.BoxLayout;
-import javax.swing.ImageIcon;
-import javax.swing.JButton;
-import javax.swing.JCheckBox;
-import javax.swing.JLabel;
-import javax.swing.JOptionPane;
-import javax.swing.JPanel;
-import javax.swing.JTextField;
-import javax.swing.SwingUtilities;
+import javax.swing.*;
 import javax.swing.border.EmptyBorder;
-
-import org.springframework.boot.autoconfigure.web.WebProperties.Resources.Chain.Strategy.Content;
 
 import com.formdev.flatlaf.FlatLightLaf;
 
 import fr.tse.fise2.controller.MainController;
 import fr.tse.fise2.exception.ApiException;
 import fr.tse.fise2.model.Comic;
+import fr.tse.fise2.model.ComicManager;
 import fr.tse.fise2.model.ComicsCharacter;
 import fr.tse.fise2.ui.LoginFrame;
+import fr.tse.fise2.ui.LogoutDialog;
 import fr.tse.fise2.service.*;
+
 /**
  * Panel principal de l'application
  * 
@@ -49,10 +27,8 @@ import fr.tse.fise2.service.*;
  */
 public class MainPanel extends JPanel implements MainView {
 	private static final String WELCOM_LABEL_FONT_PATH = "src/main/resources/fonts/Heroes Legend.ttf";
-	private static final String SEARCH_BAR_FONT_PATH = "src/main/resources/fonts/AfacadFlux-ExtraBold.ttf";
 	private static final String DEFAULT_FONT_PATH = "src/main/resources/fonts/AfacadFlux-ExtraBold.ttf";
 	private static final String LOGIN_ICON_PATH = "src/main/resources/images/login_icon.png";
-	private static final String SEARCH_ICON_PATH = "src/main/resources/images/loupe_normal.png";
 	private static final String BACKGROUND_IMAGE_PATH = "src/main/resources/images/background_cyberpunk.jpg";
 	private static final String BADGE_ICON_PATH = "src/main/resources/images/badge_comicverse.png";
 	private static final String SHOPPING_ICON_PATH = "src/main/resources/images/bouton_achat_normal.png";
@@ -61,7 +37,6 @@ public class MainPanel extends JPanel implements MainView {
 	private boolean userConnected; // Vérifier si un utilisateur est connecté
 
 	private static JPanel contentPanel;
-	private JTextField searchBar;
 	private MainController controller;
 	private JPanel upperPart;
 	private JPanel navigationPanel;
@@ -78,7 +53,7 @@ public class MainPanel extends JPanel implements MainView {
 		setLayout(new BorderLayout());
 
 		// Zone de contenu pour l'onglet actuel
-		this.contentPanel = createContentPanel();
+		contentPanel = createContentPanel();
 		add(contentPanel, BorderLayout.CENTER);
 
 		// Créer la partie supérieure du panneau principal
@@ -468,16 +443,57 @@ public class MainPanel extends JPanel implements MainView {
 
 	private JPanel createBadgeConnected() {
 		JPanel badgePanel = new JPanel();
-		badgePanel.setLayout(new BoxLayout(badgePanel, BoxLayout.X_AXIS)); // Changer de X_AXIS à Y_AXIS
-		badgePanel.setOpaque(false); // Rendre transparent pour correspondre au parent
-		badgePanel.setBorder(new EmptyBorder(5, 2, 5, 5)); // Ajouter des marges autour
-	
-		// Charger et redimensionner l'icône du badge
-		ImageIcon badgeIcon = resizeIcon(new ImageIcon(BADGE_ICON_PATH), 250, 250); // Chemin à adapter si nécessaire
+		badgePanel.setLayout(new BoxLayout(badgePanel, BoxLayout.X_AXIS));
+		badgePanel.setOpaque(false);
+		badgePanel.setBorder(new EmptyBorder(5, 2, 5, 5));
+
+		ImageIcon badgeIcon = resizeIcon(new ImageIcon(BADGE_ICON_PATH), 250, 250);
 		JLabel badgeLogo = new JLabel(badgeIcon);
-		badgeLogo.setAlignmentX(Component.CENTER_ALIGNMENT); // Centrer l'image
+		badgeLogo.setAlignmentX(Component.CENTER_ALIGNMENT);
+		
+		// Ajouter un curseur pointeur et une infobulle
+		badgeLogo.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+		badgeLogo.setToolTipText("Click to logout");
+
+		// Ajouter le listener pour la déconnexion
+		badgeLogo.addMouseListener(new MouseAdapter() {
+			@Override
+			public void mouseClicked(MouseEvent e) {
+				Window window = SwingUtilities.getWindowAncestor(MainPanel.this);
+				if (window instanceof JFrame) {
+					LogoutDialog dialog = new LogoutDialog((JFrame) window);
+					dialog.setVisible(true);
+		
+					if (dialog.isConfirmed()) {
+						// Réinitialiser l'utilisateur connecté
+						LoginFrame.loggedInUser = null;
+						
+						// Réinitialiser les listes
+						ComicManager.resetAllLists();
+						
+						// Rediriger vers la page d'accueil
+						CardLayout cardLayout = (CardLayout) contentPanel.getLayout();
+						cardLayout.show(contentPanel, "Home");
+						currentPanel = "Home";
+						
+						// Rafraîchir l'interface
+						refreshAfterLogin();
+					}
+				}
+			}
+			
+			@Override
+			public void mouseEntered(MouseEvent e) {
+				badgeLogo.setBorder(BorderFactory.createLineBorder(Color.WHITE, 2));
+			}
+			
+			@Override
+			public void mouseExited(MouseEvent e) {
+				badgeLogo.setBorder(null);
+			}
+		});
+
 		badgePanel.add(badgeLogo);
-	
 		return badgePanel;
 	}
 	
@@ -663,7 +679,7 @@ public class MainPanel extends JPanel implements MainView {
 					((GeneralRecommandationPanel) comp).refreshPanel();
 				}
 				if (comp instanceof FavoritePanel) {
-					((FavoritePanel) comp).loadFavorites();
+					FavoritePanel.loadFavorites();
 				}
 			}
 			// Réafficher le panel actuel

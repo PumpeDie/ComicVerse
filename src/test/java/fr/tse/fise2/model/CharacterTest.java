@@ -1,21 +1,18 @@
 package fr.tse.fise2.model;
 
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.*;
+
+import java.util.*;
+
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.*;
 import org.mockito.MockedStatic;
 
 import fr.tse.fise2.api.ApiClient;
 import fr.tse.fise2.api.CharacterExtractor;
 import fr.tse.fise2.exception.ApiException;
-
-import static org.junit.jupiter.api.Assertions.*;
-
-import java.util.Arrays;
-import java.util.List;
-
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.eq;
-import static org.mockito.Mockito.*;
 
 class CharacterTest {
     // Constants pour éviter la duplication

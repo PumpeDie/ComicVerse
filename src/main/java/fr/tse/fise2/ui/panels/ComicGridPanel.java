@@ -1,23 +1,13 @@
 package fr.tse.fise2.ui.panels;
 
-import java.awt.BorderLayout;
-import java.awt.CardLayout;
-import java.awt.Color;
-import java.awt.Dimension;
-import java.awt.FlowLayout;
-import java.awt.GridLayout;
+import java.awt.*;
+import javax.swing.*;
 import java.util.List;
 import java.util.logging.Logger;
-
-import javax.swing.JButton;
-import javax.swing.JLabel;
-import javax.swing.JPanel;
-import javax.swing.SwingUtilities;
 
 import fr.tse.fise2.model.Comic;
 import fr.tse.fise2.model.ComicManager;
 import fr.tse.fise2.ui.components.ComicCard;
-import fr.tse.fise2.ui.components.CustomScrollBarUI;
 
 /**
  * Classe CharacterGridPanel
@@ -43,10 +33,8 @@ public class ComicGridPanel extends JPanel {
 
     private CardLayout cardLayout; // Layout pour changer de carte (vue)
     private JPanel cardsPanel; // Panneau contenant les cartes (vignettes et loading)
-
-    private CustomScrollBarUI customScrollBarUI; // UI personnalisée pour la barre de défilement
     
-    
+    // Constructeur
     public ComicGridPanel(List<Comic> comics) {
         this.comics = comics;
 
@@ -56,7 +44,6 @@ public class ComicGridPanel extends JPanel {
         cardLayout = new CardLayout();
         cardsPanel = new JPanel(cardLayout);
 
-        
         // Créer le panneau de la grille
         gridPanel = new JPanel(new GridLayout(GRID_ROWS, GRID_COLS, 20, 20));
 
@@ -137,28 +124,22 @@ public class ComicGridPanel extends JPanel {
     
     // Met à jour la grille pour afficher les comics de la page actuelle
     private void updateGrid() {
-
-        
         logger.info("Mise à jour de la grille pour la page: " + (currentPage + 1));
         gridPanel.removeAll(); // Supprime tous les composants actuels
         int start = currentPage * COMICS_PER_PAGE;
         int end = Math.min(start + COMICS_PER_PAGE, comics.size());
 
-        for (int i =start;i<end;i++) {
+        for (int i = start ; i < end ; i++) {
             boolean trouvé=false;
-            for(Comic allComic : ComicManager.getComicsList()){
+            for (Comic allComic : ComicManager.getComicsList()) {
                 if (allComic.getId()==comics.get(i).getId()){
                     ComicCard tile = new ComicCard(allComic);
                     tile.setPreferredSize(new Dimension(TILE_WIDTH, TILE_HEIGHT));
                     gridPanel.add(tile);
                     trouvé=true;
                 }
-            
-
-           
-
             }
-            if(!trouvé){
+            if (!trouvé) {
                 ComicCard tile = new ComicCard(comics.get(i));
                 tile.setPreferredSize(new Dimension(TILE_WIDTH, TILE_HEIGHT));
                 gridPanel.add(tile);
@@ -173,7 +154,6 @@ public class ComicGridPanel extends JPanel {
             emptyPanel.setOpaque(false);
             gridPanel.add(emptyPanel);
         }
-
         gridPanel.revalidate();
         gridPanel.repaint();
 

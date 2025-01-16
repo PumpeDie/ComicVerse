@@ -1,27 +1,20 @@
 package fr.tse.fise2.ui;
 
-
-import fr.tse.fise2.db.DatabaseManager;
-import fr.tse.fise2.exception.ApiException;
-import fr.tse.fise2.model.ComicManager;
-import fr.tse.fise2.model.Library;
-import fr.tse.fise2.model.Favorite;
-import fr.tse.fise2.model.User;
-import fr.tse.fise2.service.ComicService;
-import fr.tse.fise2.ui.panels.MainPanel;
-
+import java.awt.*;
 import javax.swing.*;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import javax.swing.border.EmptyBorder;
 
-import java.awt.*;
 import java.io.File;
 import java.io.IOException;
 import java.sql.SQLException;
-import java.util.logging.Logger;
-import java.util.logging.SimpleFormatter;
-import java.util.logging.FileHandler;
+import java.util.logging.*;
+
+import fr.tse.fise2.db.DatabaseManager;
+import fr.tse.fise2.model.ComicManager;
+import fr.tse.fise2.model.User;
+import fr.tse.fise2.ui.panels.MainPanel;
 
 /**
  * Fenêtre de connexion/inscription

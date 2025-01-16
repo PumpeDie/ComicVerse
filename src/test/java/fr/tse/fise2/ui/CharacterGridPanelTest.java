@@ -1,13 +1,12 @@
 package fr.tse.fise2.ui;
 
-import fr.tse.fise2.model.ComicsCharacter;
-import fr.tse.fise2.ui.panels.CharacterGridPanel;
-
 import org.junit.jupiter.api.Test;
 import javax.swing.*;
-import java.util.Arrays;
-import java.util.List;
+import java.util.*;
 import static org.junit.jupiter.api.Assertions.*;
+
+import fr.tse.fise2.model.ComicsCharacter;
+import fr.tse.fise2.ui.panels.CharacterGridPanel;
 
 class CharacterGridPanelTest {
 
