@@ -18,6 +18,8 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.SwingConstants;
 
+import fr.tse.fise2.api.ApiClient;
+import fr.tse.fise2.api.ComicExtractor;
 import fr.tse.fise2.model.Comic;
 import fr.tse.fise2.ui.ComicsInformation;
 import fr.tse.fise2.ui.LoginFrame;
@@ -67,13 +69,22 @@ import fr.tse.fise2.ui.panels.MainPanel;
         imageButton.setFocusPainted(false); // Désactiver le focus visuel pour un rendu propre
         imageButton.addActionListener(e -> {
             System.out.println("Opening comic details for: " + comic.getName()+" id="+ comic.getId());
-            JPanel contentPanel = MainPanel.getContentPanel();
-            CardLayout cardLayout = (CardLayout) contentPanel.getLayout();
-            String constraint = ComicsInformation.class.getSimpleName();
-            ComicsInformation comicsInformation = new ComicsInformation(comic);
-            contentPanel.add(constraint, comicsInformation);
-            cardLayout.show(contentPanel, constraint);
-            comicsInformation.getBackButton().addActionListener(e1 -> cardLayout.show(contentPanel, MainPanel.getCurrentPanel()));
+            try {
+                ApiClient apiClient = new ApiClient();
+                Comic comicCompleted = ComicExtractor.getComicByID(apiClient, Integer.toString(comic.getId()));
+                JPanel contentPanel = MainPanel.getContentPanel();
+                CardLayout cardLayout = (CardLayout) contentPanel.getLayout();
+                String constraint = ComicsInformation.class.getSimpleName();
+                ComicsInformation comicsInformation = new ComicsInformation(comicCompleted);
+                contentPanel.add(constraint, comicsInformation);
+                cardLayout.show(contentPanel, constraint);
+                comicsInformation.getBackButton().addActionListener(e1 ->
+                    cardLayout.show(contentPanel, MainPanel.getCurrentPanel())
+                );
+            } catch (Exception ex) {
+                ex.printStackTrace();
+                // Optional: Show a dialog or log a message for the user
+            }
         });
         add(imageButton, BorderLayout.CENTER);
 
@@ -82,14 +93,13 @@ import fr.tse.fise2.ui.panels.MainPanel;
         bottomPanel.setLayout(new GridLayout(2, 1, 5, 5)); // Deux lignes : Nom (1ère ligne), Section (2e ligne)
 
         // Ligne 1 : Nom du comic
-        JButton nameButton = new JButton(comic.getName());
-        nameButton.setHorizontalAlignment(SwingConstants.CENTER); // Centrer le texte
-        nameButton.setFocusPainted(false);
-        nameButton.addActionListener(e -> {
+        this.nameButton.setHorizontalAlignment(SwingConstants.CENTER); // Centrer le texte
+        this.nameButton.setFocusPainted(false);
+        this.nameButton.addActionListener(e -> {
             System.out.println("Opening comic details for: " + comic.getName()+" id="+ comic.getId());
             System.out.println("Description: "+ comic.getDescription());
         });
-        nameButton.setToolTipText(comic.getName()); 
+        this.nameButton.setToolTipText(comic.getName()); 
         bottomPanel.add(this.nameButton); // Ajouter le nom à la première ligne
 
         // Ligne 2 : Divisée en deux colonnes (tag et boutons)

@@ -53,7 +53,6 @@ public class ComicExtractor {
 				// Date de publication imprimée sur la couverture
 				String coverDate=comicNode.has("cover_date") ? comicNode.get("cover_date").asText() : "Inconnu";
 				
-				
 
 				// TODO: Bien sûr qu'il n'y a pas ces informations pour l'instant, il faut les récupérer (car elles sont primordiales pour l'affichage des détails du comic et peut être pour la recommandation de Bob) en appelant getComicById (à créer) pour récupérer les informations détaillées du comic (voir la classe CharacterExtractor pour avoir une idée de comment faire sinon demander à Lauriane)
 				// pas les infos
@@ -134,43 +133,93 @@ public class ComicExtractor {
         return comicList;
     }
 
-    public static List<Comic> getComicsByID(ApiClient apiClient, String id) throws ApiException {
-        String endpoint = "issues";
-        String queryParams = "filter=id:" + id + "&field_list=name,image,deck,id"; // Champs nécessaires
+    public static Comic getComicByID(ApiClient apiClient, String id) throws ApiException {
+        String endpoint = "volume/4050-" + id;
+        String queryParams = "filter=id:" + id + "&field_list=name,image,date_added,deck,description,people,characters"; // Champs nécessaires
 
 		// Appel à l'API pour récupérer la liste des comics correspondant à l'ID
 		JsonNode response = apiClient.sendRequest(endpoint, queryParams);
 
-		List<Comic> comicList = new ArrayList<>();
-
 		if (response.has("results") && response.get("results").size() > 0) {
-			JsonNode comicsNode = response.get("results");
+			JsonNode comicNode = response.get("results");
 
-			for (JsonNode comicNode : comicsNode) {
-				// Extraction des informations de base
-				String comicName = comicNode.has("name") ? comicNode.get("name").asText() : "Unknown";
-				String photoUrl = comicNode.has("image") && comicNode.get("image").has("original_url")
-						? comicNode.get("image").get("original_url").asText()
-						: null;
-				String shortDescription = comicNode.has("deck") ? comicNode.get("deck").asText() : "No description";
-				int comicId = comicNode.has("id") ? comicNode.get("id").asInt() : -1;
+			// Nom du volume associé à l'issue
+			String issueName = comicNode.has("name") ? comicNode.get("name").asText() : "Nom inconnu";
+			if (issueName != null && issueName.equals("null")) {
+				issueName = "Not specified by the ComicVine API.";
+			}
 
-				// Création d'un Comic incomplet
-				Comic comic = new Comic(
-						comicName,
-						photoUrl,
-						aliases,
-						apiDetailUrl,
-						comicCredits,
-						personCredits,
-						shortDescription,
-						description,
-						coverDate,
-						comicId
-				);
+			// URL image
+			String imageUrl = null;
+			if (comicNode.has("image") && comicNode.get("image").has("small_url")) {
+				imageUrl = comicNode.get("image").get("small_url").asText();
+			}
+			if (imageUrl != null && imageUrl.equals("null")) {
+				imageUrl = "Not specified by the ComicVine API.";
+			}
+			
+			// Liste des personnages inclus dans le comic
+			List<String> characterCredits = new ArrayList<>();
+			if (comicNode.has("characters")) {
+				JsonNode charactersNode = comicNode.get("characters");
+				for (JsonNode characterNode : charactersNode) {
+					characterCredits.add(characterNode.get("name").asText());
+				}
+			}
 
-        
-        return comicList;
+			// Liste des personnes ayant participé à la création du comic
+			List<String> personCredits = new ArrayList<>();
+			if (comicNode.has("people")) {
+				JsonNode peopleNode = comicNode.get("people");
+				for (JsonNode personNode : peopleNode) {
+					personCredits.add(personNode.get("name").asText());
+				}
+			}
+
+			// Résumé succinct
+			String deck=comicNode.has("deck") ? comicNode.get("deck").asText() : "Inconnu";
+			if (deck != null && deck.equals("null")) {
+				deck = "Not specified by the ComicVine API.";
+			}
+			
+			// Description détaillée
+			String description =comicNode.has("description") ? comicNode.get("description").asText() : "Inconnu";
+			if (description != null && description.equals("null")) {
+				description = "Not specified by the ComicVine API.";
+			}
+			
+			// Date de publication imprimée sur la couverture
+			String coverDate=comicNode.has("date_added") ? comicNode.get("date_added").asText() : "Inconnu";
+			if (coverDate != null && coverDate.equals("null")) {
+				coverDate = "Not specified by the ComicVine API.";
+			}
+		
+			return new Comic(
+				issueName,
+				imageUrl,
+				null,
+				null,
+				characterCredits,
+				personCredits,
+				deck,
+				description,
+				coverDate,
+				Integer.parseInt(id)
+			);
+		}
+		
+		return new Comic(
+			"Nom inconnu",
+			null,
+			null,
+			null,
+			null,
+			null,
+			"Inconnu",
+			"Inconnu",
+			"Inconnu",
+			Integer.parseInt(id)
+		);
     }
 	
 	public static Comic getComicFromURL(ApiClient apiClient, String queryParams,String URL,int readStatus) throws ApiException {
@@ -204,10 +253,7 @@ public class ComicExtractor {
 				// Date de publication imprimée sur la couverture
 				String coverDate=comicNode.has("cover_date") ? comicNode.get("cover_date").asText() : "Inconnu";
 				
-				
 
-				// TODO: Bien sûr qu'il n'y a pas ces informations pour l'instant, il faut les récupérer (car elles sont primordiales pour l'affichage des détails du comic et peut être pour la recommandation de Bob) en appelant getComicById (à créer) pour récupérer les informations détaillées du comic (voir la classe CharacterExtractor pour avoir une idée de comment faire sinon demander à Lauriane)
-				// pas les infos
 				List<String> aliases = new ArrayList<>();
 				List<String> comicCredits = new ArrayList<>();
 
