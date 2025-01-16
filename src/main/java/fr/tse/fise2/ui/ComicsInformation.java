@@ -16,7 +16,6 @@ import java.util.logging.Logger;
 import java.util.logging.SimpleFormatter;
 
 import javax.imageio.ImageIO;
-import javax.swing.BoxLayout;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JLabel;
@@ -79,11 +78,11 @@ public class ComicsInformation extends JPanel {
 
     private JPanel createRightPanel() {
         JPanel panel = new JPanel(new GridBagLayout());
-        panel.setBackground(Color.BLACK);
+        panel.setBackground(Color.WHITE);
         
         // Add backButton to the top right
         JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
-        buttonPanel.setBackground(Color.BLACK);
+        buttonPanel.setBackground(Color.WHITE);
         buttonPanel.add(backButton);
         add(buttonPanel, BorderLayout.NORTH);
         
@@ -104,18 +103,17 @@ public class ComicsInformation extends JPanel {
     }
 
     private void addInfoComponent(JPanel panel, String text, GridBagConstraints gbc, int gridy, double weighty) {
+        JLabel label = new JLabel(text);
         gbc.gridy = gridy;
         gbc.weighty = weighty;
-        JLabel label = new JLabel(text);
-        label.setForeground(Color.WHITE);
         panel.add(label, gbc);
     }
 
+
     private JPanel createLeftPanel() {
-        JPanel panel = new JPanel();
-        panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
-        panel.setBackground(Color.BLACK);
-        
+        JPanel panel = new JPanel(new BorderLayout());  // Changed to BorderLayout
+        panel.setBackground(Color.WHITE);
+
         try {
             JLabel imageLabel = loadImage(comic.getImageUrl());
             imageLabel.setHorizontalAlignment(JLabel.CENTER);  // Center horizontally
