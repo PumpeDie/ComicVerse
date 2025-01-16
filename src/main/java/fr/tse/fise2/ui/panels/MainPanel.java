@@ -1,35 +1,12 @@
 package fr.tse.fise2.ui.panels;
 
-import java.awt.BorderLayout;
-import java.awt.CardLayout;
-import java.awt.Color;
-import java.awt.Component;
-import java.awt.Cursor;
-import java.awt.Dimension;
-import java.awt.Font;
-import java.awt.FontFormatException;
-import java.awt.Graphics;
-import java.awt.Image;
-import java.awt.event.FocusAdapter;
-import java.awt.event.FocusEvent;
-import java.awt.event.ItemEvent;
-import java.awt.event.MouseAdapter;
-import java.awt.event.MouseEvent;
+import java.awt.*;
+import java.awt.event.*;
 import java.io.File;
 import java.io.IOException;
 import java.util.List;
 
-import javax.swing.BorderFactory;
-import javax.swing.Box;
-import javax.swing.BoxLayout;
-import javax.swing.ImageIcon;
-import javax.swing.JButton;
-import javax.swing.JCheckBox;
-import javax.swing.JLabel;
-import javax.swing.JOptionPane;
-import javax.swing.JPanel;
-import javax.swing.JTextField;
-import javax.swing.SwingUtilities;
+import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 
 import com.formdev.flatlaf.FlatLightLaf;
@@ -37,8 +14,11 @@ import com.formdev.flatlaf.FlatLightLaf;
 import fr.tse.fise2.controller.MainController;
 import fr.tse.fise2.exception.ApiException;
 import fr.tse.fise2.model.Comic;
+import fr.tse.fise2.model.ComicManager;
 import fr.tse.fise2.model.ComicsCharacter;
 import fr.tse.fise2.ui.LoginFrame;
+import fr.tse.fise2.ui.LogoutDialog;
+import fr.tse.fise2.service.*;
 
 /**
  * Panel principal de l'application
@@ -47,10 +27,8 @@ import fr.tse.fise2.ui.LoginFrame;
  */
 public class MainPanel extends JPanel implements MainView {
 	private static final String WELCOM_LABEL_FONT_PATH = "src/main/resources/fonts/Heroes Legend.ttf";
-	private static final String SEARCH_BAR_FONT_PATH = "src/main/resources/fonts/AfacadFlux-ExtraBold.ttf";
 	private static final String DEFAULT_FONT_PATH = "src/main/resources/fonts/AfacadFlux-ExtraBold.ttf";
 	private static final String LOGIN_ICON_PATH = "src/main/resources/images/login_icon.png";
-	private static final String SEARCH_ICON_PATH = "src/main/resources/images/loupe_normal.png";
 	private static final String BACKGROUND_IMAGE_PATH = "src/main/resources/images/background_cyberpunk.jpg";
 	private static final String BADGE_ICON_PATH = "src/main/resources/images/badge_comicverse.png";
 	private static final String SHOPPING_ICON_PATH = "src/main/resources/images/bouton_achat_normal.png";
@@ -59,7 +37,6 @@ public class MainPanel extends JPanel implements MainView {
 	private boolean userConnected; // Vérifier si un utilisateur est connecté
 
 	private static JPanel contentPanel;
-	private JTextField searchBar;
 	private MainController controller;
 	private JPanel upperPart;
 	private JPanel navigationPanel;
@@ -76,7 +53,7 @@ public class MainPanel extends JPanel implements MainView {
 		setLayout(new BorderLayout());
 
 		// Zone de contenu pour l'onglet actuel
-		this.contentPanel = createContentPanel();
+		contentPanel = createContentPanel();
 		add(contentPanel, BorderLayout.CENTER);
 
 		// Créer la partie supérieure du panneau principal
@@ -187,6 +164,8 @@ public class MainPanel extends JPanel implements MainView {
 		JLabel achatLogo = new JLabel(achatIconNormal);
 		achatLogo.setAlignmentX(Component.CENTER_ALIGNMENT); // Centrer l'image
 		achatPanel.add(achatLogo);
+
+		
 	
 		// Gestion des événements pour changer d'icône au survol
 		achatLogo.addMouseListener(new MouseAdapter() {
@@ -203,6 +182,12 @@ public class MainPanel extends JPanel implements MainView {
 			@Override
 			public void mouseClicked(MouseEvent e) {
 				System.out.println("Bouton d'achat cliqué !");
+				CardLayout cardLayout=(CardLayout)contentPanel.getLayout();
+				ShoppingPanel shoppingPanel=new ShoppingPanel();
+				contentPanel.add(shoppingPanel,"wishList");
+				cardLayout.show(contentPanel,"wishList");
+				currentPanel = "wishList";
+				
 				// Logique pour gérer l'achat
 			}
 		});
@@ -286,7 +271,16 @@ public class MainPanel extends JPanel implements MainView {
 				if (charactersCheckbox.isSelected()) {
 					controller.performSearchCharacters(query);
 				} else {
-					controller.performSearchComics(query);
+					try {
+						SearchService searchService = new SearchService();
+						List<Comic> comics = searchService.searchComics(query);
+						contentPanel.add(createComicsSearchResultsPanel(comics), "Search Results");
+						CardLayout cardLayout = (CardLayout) contentPanel.getLayout();
+						cardLayout.show(contentPanel, "Search Results");
+						currentPanel = "Search Results";
+					} catch (ApiException ex) {
+						showError("Failed to search comics: " + ex.getMessage());
+					}
 				}
 			}
 		});
@@ -330,8 +324,18 @@ public class MainPanel extends JPanel implements MainView {
 				if (charactersCheckbox.isSelected()) {
 					controller.performSearchCharacters(query);
 				} else {
-					controller.performSearchComics(query);
+					try {
+						SearchService searchService = new SearchService();
+						List<Comic> comics = searchService.searchComics(query);
+						contentPanel.add(createComicsSearchResultsPanel(comics), "Search Results");
+						CardLayout cardLayout = (CardLayout) contentPanel.getLayout();
+						cardLayout.show(contentPanel, "Search Results");
+						currentPanel = "Search Results";
+					} catch (ApiException ex) {
+						showError("Failed to search comics: " + ex.getMessage());
+					}
 				}
+				
 			}
 		});
 	
@@ -421,16 +425,57 @@ public class MainPanel extends JPanel implements MainView {
 
 	private JPanel createBadgeConnected() {
 		JPanel badgePanel = new JPanel();
-		badgePanel.setLayout(new BoxLayout(badgePanel, BoxLayout.X_AXIS)); // Changer de X_AXIS à Y_AXIS
-		badgePanel.setOpaque(false); // Rendre transparent pour correspondre au parent
-		badgePanel.setBorder(new EmptyBorder(5, 2, 5, 5)); // Ajouter des marges autour
-	
-		// Charger et redimensionner l'icône du badge
-		ImageIcon badgeIcon = resizeIcon(new ImageIcon(BADGE_ICON_PATH), 250, 250); // Chemin à adapter si nécessaire
+		badgePanel.setLayout(new BoxLayout(badgePanel, BoxLayout.X_AXIS));
+		badgePanel.setOpaque(false);
+		badgePanel.setBorder(new EmptyBorder(5, 2, 5, 5));
+
+		ImageIcon badgeIcon = resizeIcon(new ImageIcon(BADGE_ICON_PATH), 250, 250);
 		JLabel badgeLogo = new JLabel(badgeIcon);
-		badgeLogo.setAlignmentX(Component.CENTER_ALIGNMENT); // Centrer l'image
+		badgeLogo.setAlignmentX(Component.CENTER_ALIGNMENT);
+		
+		// Ajouter un curseur pointeur et une infobulle
+		badgeLogo.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+		badgeLogo.setToolTipText("Click to logout");
+
+		// Ajouter le listener pour la déconnexion
+		badgeLogo.addMouseListener(new MouseAdapter() {
+			@Override
+			public void mouseClicked(MouseEvent e) {
+				Window window = SwingUtilities.getWindowAncestor(MainPanel.this);
+				if (window instanceof JFrame) {
+					LogoutDialog dialog = new LogoutDialog((JFrame) window);
+					dialog.setVisible(true);
+		
+					if (dialog.isConfirmed()) {
+						// Réinitialiser l'utilisateur connecté
+						LoginFrame.loggedInUser = null;
+						
+						// Réinitialiser les listes
+						ComicManager.resetAllLists();
+						
+						// Rediriger vers la page d'accueil
+						CardLayout cardLayout = (CardLayout) contentPanel.getLayout();
+						cardLayout.show(contentPanel, "Home");
+						currentPanel = "Home";
+						
+						// Rafraîchir l'interface
+						refreshAfterLogin();
+					}
+				}
+			}
+			
+			@Override
+			public void mouseEntered(MouseEvent e) {
+				badgeLogo.setBorder(BorderFactory.createLineBorder(Color.WHITE, 2));
+			}
+			
+			@Override
+			public void mouseExited(MouseEvent e) {
+				badgeLogo.setBorder(null);
+			}
+		});
+
 		badgePanel.add(badgeLogo);
-	
 		return badgePanel;
 	}
 	
@@ -441,11 +486,12 @@ public class MainPanel extends JPanel implements MainView {
 		navigationPanel.setPreferredSize(new Dimension(200, 600));
 
 		// Create tab buttons
-		JButton tab1Button = createTabButton("Home", new Color(93, 153, 43));
+		JButton tab1Button = createTabButton("Home", new Color(93, 153, 43));		
 		JButton tab2Button = createTabButton("For You", new Color(173, 137, 99));
 		JButton tab3Button = createTabButton("My Library",new Color(244, 146, 34));
 		JButton tab4Button = createTabButton("Favorites", new Color(183, 69, 168));
 		JButton tab5Button = createTabButton("Continue Reading", new Color(35, 89, 86)); 
+
 
 		navigationPanel.add(tab1Button);
 		if (userConnected) {
@@ -475,7 +521,6 @@ public class MainPanel extends JPanel implements MainView {
 		tab4Button.addActionListener(e -> {
 			cardLayout.show(contentPanel, "Favorites");
 			currentPanel = "Favorites";
-			((FavoritePanel) contentPanel.getComponent(4)).loadFavorites();
 		});
 
 		tab5Button.addActionListener(e -> {
@@ -528,12 +573,14 @@ public class MainPanel extends JPanel implements MainView {
 		GeneralRecommandationPanel recommandation = new GeneralRecommandationPanel();
 		contentPanel.add(recommandation, "Home"); // Anciennement "À la une"
 		contentPanel.add(new JLabel("Content for For You"), "For You"); // Anciennement "Pour vous"
-		contentPanel.add(new JLabel("Content for Continue Reading"), "Continue Reading"); // Anciennement "Reprendre votre lecture"
+		ContinueReadingPanel continueReadingPanel= new ContinueReadingPanel();
+		contentPanel.add(continueReadingPanel, "Continue Reading"); // Anciennement "Reprendre votre lecture"
 		LibraryPanel library= new LibraryPanel();
 		contentPanel.add(library, "My Library"); // Anciennement "Ma bibliothèque"
 		FavoritePanel favoritePanel = new FavoritePanel();
 		contentPanel.add(favoritePanel, "Favorites"); // Anciennement "Favoris"
-		contentPanel.add(new JLabel("Content for Shopping List"), "Shopping List"); // Anciennement "Liste d'achat"
+		ShoppingPanel shoppingPanel=new ShoppingPanel();
+		contentPanel.add(shoppingPanel,"wishList");// Anciennement "Liste d'achat"
 		contentPanel.add(new JLabel("Content for Search Results"), "Search Results"); // Anciennement "Résultat de la recherche"
 		
 		return contentPanel;
@@ -565,8 +612,10 @@ public class MainPanel extends JPanel implements MainView {
 	// Method to update the content panel in the center with a new panel (like CharacterGridPanel)
 	@Override
 	public void updateContentPanel(JPanel newPanel) {
-		contentPanel.removeAll(); 	// Remove all existing components
-		contentPanel.add(newPanel); // Add the new panel
+		//contentPanel.removeAll(); 	// Remove all existing components
+		CardLayout cardLayout=(CardLayout)contentPanel.getLayout();
+		contentPanel.add(newPanel,newPanel.getClass().getSimpleName()); // Add the new panel
+		cardLayout.show(contentPanel,newPanel.getClass().getSimpleName());
 		contentPanel.revalidate();  // Revalidate the layout
 		contentPanel.repaint();     // Redraw the panel
 		
@@ -599,6 +648,8 @@ public class MainPanel extends JPanel implements MainView {
 		refreshUpperPart(); // Appel à la méthode qui recrée la upperPart
 		refreshNavigationPanel(); // Appel à la méthode qui recrée le panneau de navigation
 		LibraryPanel.refreshAllPanels();//Appel à la méthode qui recrée le panel de la bibliothèque
+		ShoppingPanel.refresh();
+		ContinueReadingPanel.refreshComics();
 
 		SwingUtilities.invokeLater(() -> {
 			// Rafraîchir directement le panel actuel
@@ -610,7 +661,7 @@ public class MainPanel extends JPanel implements MainView {
 					((GeneralRecommandationPanel) comp).refreshPanel();
 				}
 				if (comp instanceof FavoritePanel) {
-					((FavoritePanel) comp).loadFavorites();
+					FavoritePanel.loadFavorites();
 				}
 			}
 			// Réafficher le panel actuel

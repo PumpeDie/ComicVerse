@@ -1,18 +1,17 @@
 package fr.tse.fise2.ui;
 
-
 import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import javax.swing.*;
 import java.awt.*;
-import fr.tse.fise2.model.ComicsCharacter;
-import fr.tse.fise2.ui.components.CharacterCard;
 
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
+import java.awt.event.*;
+
 import java.util.Arrays;
 
+import fr.tse.fise2.model.ComicsCharacter;
+import fr.tse.fise2.ui.components.CharacterCard;
 
 class CharacterTileTest {
     private ComicsCharacter character;

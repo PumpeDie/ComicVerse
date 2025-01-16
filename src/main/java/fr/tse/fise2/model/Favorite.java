@@ -2,7 +2,9 @@ package fr.tse.fise2.model;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.logging.Logger;
 
+import fr.tse.fise2.ui.LoginFrame;
 import fr.tse.fise2.ui.panels.FavoritePanel;
 
 /**
@@ -12,7 +14,7 @@ import fr.tse.fise2.ui.panels.FavoritePanel;
  * @author Lauriane TUTALAMO
  */
 public class Favorite {
-	// TODO: Intégerer les favoris dans la base de données
+	private static final Logger LOGGER = Logger.getLogger(LoginFrame.class.getName());	
 
 	// Liste statique représentant les favoris
 	private static List<Comic> favorites = new ArrayList<>();
@@ -25,12 +27,23 @@ public class Favorite {
 		favoritePanel = panel;
 	}
 
+	public static void setFavorites(List<Comic> newFavorites) {
+		favorites = newFavorites;
+		System.out.println("Les favoris ont été mis à jour.");
+	}
+
 	// Méthode pour ajouter un comic aux favoris
 	public static void addComicToFavorites(Comic comic) {
 		if (!isFavorite(comic)) {
 			favorites.add(comic);
 			comic.setInFavorite(true);
 			updateFavoritePanel(); // Rafraîchir le panneau des favoris
+
+			try{
+				ComicManager.addComicToFavorites(comic);
+			} catch (Exception ex) {
+				LOGGER.severe("Erreur d'ajout aux favoris: " + ex.getMessage());
+			}
 		}
 	}
 
@@ -39,6 +52,13 @@ public class Favorite {
 		if (favorites.remove(comic)) {
 			comic.setInFavorite(false);
 			updateFavoritePanel(); // Rafraîchir le panneau des favoris
+
+			try {
+				ComicManager.removeComicFromFavorites(comic);
+			} catch (Exception ex) {
+				LOGGER.severe("Erreur de suppression des favoris: " + ex.getMessage());
+			}
+
 		}
 	}
 
@@ -62,7 +82,12 @@ public class Favorite {
 	// Méthode pour mettre à jour dynamiquement le panneau des favoris
 	private static void updateFavoritePanel() {
 		if (favoritePanel != null) {
-			favoritePanel.loadFavorites(); // Utiliser la méthode existante dans FavoritePanel
+			FavoritePanel.loadFavorites(); // Utiliser la méthode existante dans FavoritePanel
 		}
+	}
+
+	// Méthode pour récupérer l'instance de FavoritePanel
+	static FavoritePanel getFavoritePanel() {
+		return favoritePanel;
 	}
 }

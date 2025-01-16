@@ -1,15 +1,13 @@
 package fr.tse.fise2.ui.panels;
 
-import fr.tse.fise2.model.ComicsCharacter;
-import fr.tse.fise2.ui.components.CharacterCard;
-import fr.tse.fise2.ui.components.CustomScrollBarUI;
-
 import java.awt.*;
 import javax.swing.*;
 import java.util.List;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.util.logging.Logger;
+
+import fr.tse.fise2.model.ComicsCharacter;
+import fr.tse.fise2.ui.components.CharacterCard;
+import fr.tse.fise2.ui.components.CustomScrollBarUI;
 
 /**
  * Classe CharacterGridPanel
@@ -22,9 +20,7 @@ public class CharacterGridPanel extends JPanel {
     private static final Logger logger = Logger.getLogger(CharacterGridPanel.class.getName()); // Logger pour la classe
 
     private static final int GRID_COLS = 5; // Nombre de colonnes fixes
-    private static final int GRID_ROWS = 2; // Nombre de lignes fixes
-    private static final int TILE_WIDTH = 200; // Largeur d'une vignette
-    private static final int TILE_HEIGHT = 350; // Hauteur d'une vignette
+    private static final int GRID_ROWS = 3; // Nombre de lignes fixes
     private static final int CHARACTERS_PER_PAGE = GRID_COLS * GRID_ROWS; // 25 personnages par page
 
     private List<ComicsCharacter> characters; // Liste des personnages
@@ -35,9 +31,6 @@ public class CharacterGridPanel extends JPanel {
 
     private CardLayout cardLayout; // Layout pour changer de carte (vue)
     private JPanel cardsPanel; // Panneau contenant les cartes (vignettes et loading)
-
-    private CustomScrollBarUI customScrollBarUI; // UI personnalisée pour la barre de défilement
-    
     
     public CharacterGridPanel(List<ComicsCharacter> characters) {
         this.characters = characters;
@@ -47,17 +40,23 @@ public class CharacterGridPanel extends JPanel {
         // Créer le CardLayout et le panneau contenant les cartes
         cardLayout = new CardLayout();
         cardsPanel = new JPanel(cardLayout);
-
         
         // Créer le panneau de la grille
-        gridPanel = new JPanel(new GridLayout(GRID_ROWS, GRID_COLS, 20, 20));
+        gridPanel = new JPanel(new GridLayout(0, GRID_COLS, 10, 10));
+
+        // Ajouter le panneau de la grille dans un JScrollPane personnalisé
+        JScrollPane scrollPane = CustomScrollBarUI.createScrollPane(gridPanel);
+
+        // Ajouter le panneau de favoris (grille avec barre de défilement) au CardLayout
+        cardsPanel.add(scrollPane, "Grid");
+
 
         // Créer et ajouter le LoadingPanel
         LoadingPanel loadingPanel = new LoadingPanel();
         cardsPanel.add(loadingPanel, "Loading");
 
         // Ajouter le panneau de la grille au CardLayout
-        cardsPanel.add(gridPanel, "Grid");
+        //cardsPanel.add(gridPanel, "Grid");
 
         // Ajouter le panneau contenant les cartes (CardLayout) au CharacterGridPanel
         add(cardsPanel, BorderLayout.CENTER);
@@ -128,7 +127,7 @@ public class CharacterGridPanel extends JPanel {
     }
     
     // Met à jour la grille pour afficher les personnages de la page actuelle
-    private void updateGrid() {
+    public void updateGrid() {
         logger.info("Mise à jour de la grille pour la page: " + (currentPage + 1));
         gridPanel.removeAll(); // Supprime tous les composants actuels
         int start = currentPage * CHARACTERS_PER_PAGE;
@@ -137,19 +136,8 @@ public class CharacterGridPanel extends JPanel {
         // Ajouter les personnages de la page actuelle
         for (int i = start; i < end; i++) {
             CharacterCard tile = new CharacterCard(characters.get(i));
-            tile.setPreferredSize(new Dimension(TILE_WIDTH, TILE_HEIGHT));
             gridPanel.add(tile);
         }
-
-        // Ajouter des panneaux vides pour compléter la grille si nécessaire
-        int emptySlots = CHARACTERS_PER_PAGE - (end - start);
-        for (int i = 0; i < emptySlots; i++) {
-            JPanel emptyPanel = new JPanel();
-            emptyPanel.setPreferredSize(new Dimension(TILE_WIDTH, TILE_HEIGHT));
-            emptyPanel.setOpaque(false);
-            gridPanel.add(emptyPanel);
-        }
-
         gridPanel.revalidate();
         gridPanel.repaint();
 
@@ -157,9 +145,59 @@ public class CharacterGridPanel extends JPanel {
     }
 
     // Met à jour le label de la page
-    private void updatePageLabel() {
+    public void updatePageLabel() {
         int totalPages = (int) Math.ceil((double) characters.size() / CHARACTERS_PER_PAGE);
         pageLabel.setText("Page " + (currentPage + 1) + " / " + totalPages);
         logger.info("Mise à jour du label de page: Page " + (currentPage + 1) + " / " + totalPages);
+    }
+
+    //Getter et setter
+    public int getCurrentPage() {
+        return currentPage;
+    }
+
+    public void setCurrentPage(int currentPage) {
+        this.currentPage = currentPage;
+        showLoadingAndUpdateGrid();
+    }
+
+    public List<ComicsCharacter> getCharacters() {
+        return characters;
+    }
+
+    public void setCharacters(List<ComicsCharacter> characters) {
+        this.characters = characters;
+        showLoadingAndUpdateGrid();
+    }
+    public JPanel getGridPanel() {
+        return gridPanel;
+    }
+
+    public void setGridPanel(JPanel gridPanel) {
+        this.gridPanel = gridPanel;
+    }
+
+    public JLabel getPageLabel() {
+        return pageLabel;
+    }
+
+    public void setPageLabel(JLabel pageLabel) {
+        this.pageLabel = pageLabel;
+    }
+
+    public CardLayout getCardLayout() {
+        return cardLayout;
+    }
+
+    public void setCardLayout(CardLayout cardLayout) {
+        this.cardLayout = cardLayout;
+    }
+
+    public JPanel getCardsPanel() {
+        return cardsPanel;
+    }
+
+    public void setCardsPanel(JPanel cardsPanel) {
+        this.cardsPanel = cardsPanel;
     }
 }

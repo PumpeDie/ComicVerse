@@ -20,6 +20,7 @@ public class SearchService {
 
 	private ApiClient apiClient;
 
+	
 	public SearchService() throws ApiException {
 		this.apiClient = new ApiClient();
 	}

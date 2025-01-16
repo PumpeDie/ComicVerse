@@ -1,6 +1,7 @@
 package fr.tse.fise2.service;
 
 import fr.tse.fise2.model.Comic;
+import fr.tse.fise2.model.ComicManager;
 import fr.tse.fise2.model.Favorite;
 
 import java.util.List;
@@ -43,7 +44,7 @@ public class FavoriteService {
 	 * @return la liste des favoris filtrée
 	 */
 	public List<Comic> filterFavorites(String query) {
-		return Favorite.getFavorites().stream()
+		return ComicManager.getFavoriteComics().stream()
 				.filter(comic -> comic.getName().toLowerCase().contains(query.toLowerCase()))
 				.toList();
 	}

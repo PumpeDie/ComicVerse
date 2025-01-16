@@ -2,14 +2,12 @@ package fr.tse.fise2.api;
 
 import org.junit.jupiter.api.Test;
 
+import static org.junit.jupiter.api.Assertions.*;
+
+import java.util.*;
 
 import fr.tse.fise2.exception.ApiException;
 import fr.tse.fise2.model.ComicsCharacter;
-
-import static org.junit.jupiter.api.Assertions.*;
-
-import java.util.Arrays;
-import java.util.List;
 
 public class CharacterExtractorTest {
     private final ApiClient apiClient;

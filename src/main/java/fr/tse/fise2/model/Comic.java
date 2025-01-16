@@ -4,8 +4,6 @@ import java.beans.PropertyChangeListener;
 import java.beans.PropertyChangeSupport;
 import java.util.List;
 
-import org.jsoup.Jsoup;
-
 /**
  * Classe Comic
  * Cette classe permet de stocker les informations des comics.
@@ -30,10 +28,9 @@ public class Comic {
     private final int id; 
     private int readingStatus; // 0-lecture prévue ,1-lecture en cours ,2-lecture finie 
 
-
     private final PropertyChangeSupport pcs = new PropertyChangeSupport(this);
 
-
+    // Constructeur 
     public Comic(String name, String imageUrl,List<String> aliases, String apiDetailUrl,
         List<String> characterCredits, List<String> personCredits, String deck, String description, String coverDate, int id) {
         this.name = name;
@@ -49,8 +46,9 @@ public class Comic {
         ComicInfoListSetter();
     }
 
+    // Constructeur pour les comics sans description
     public Comic(String apiDetailUrl,
-                   int id,int readStatus,String name,String image_url) {
+                   int id,boolean inLibrary,boolean inPurchase,boolean inFavorite,int readStatus,String name,String image_url) {
         this.name = name;
         this.imageUrl = image_url;
         this.aliases = null;
@@ -60,25 +58,18 @@ public class Comic {
         this.description = null;
         this.coverDate = null;
         this.id=id;
-        this.inFavorite=false;
-        this.inLibrary=true;
-        this.inPurchase=false;
+        this.inFavorite=inFavorite;
+        this.inLibrary=inLibrary;
+        this.inPurchase=inPurchase;
         this.readingStatus=readStatus;
     }
 
-
-    
+    // Méthode pour initialiser les listes de comics
     public void ComicInfoListSetter() {
         this.inFavorite=false;
         this.inLibrary=false;
         this.inPurchase=false;
         this.readingStatus=-1;
-
-    }
-
-    // Méthode pour supprimer les balises HTML pour le cas où on arrive à extraire la description html du volume 
-    private String removeHtmlTags(String html) {
-        return Jsoup.parse(html).text();
     }
 
     // Getters
@@ -117,7 +108,6 @@ public class Comic {
     public String getCoverDate() {
         return coverDate;
     }
-
 
     public Boolean getInFavorite() {
         return inFavorite;
@@ -182,7 +172,9 @@ public class Comic {
     }
 
     public void setInFavorite(Boolean inFavorite) {
+        Boolean oldInFavorite = this.inFavorite;
         this.inFavorite = inFavorite;
+        pcs.firePropertyChange("inFavorite", oldInFavorite, inFavorite);
     }
 
     public void setInLibrary(Boolean inLibrary) {
@@ -192,7 +184,9 @@ public class Comic {
     }
 
     public void setInPurchase(Boolean inPurchase) {
+        Boolean oldInPurchase = this.inPurchase;
         this.inPurchase = inPurchase;
+        pcs.firePropertyChange("inPurchase", oldInPurchase, inPurchase);
     }
 
     public void setComic(Comic comic){
@@ -231,7 +225,7 @@ public class Comic {
                 '}';
     }
 
-     // Add property change listeners
+    // Add property change listeners
     public void addPropertyChangeListener(PropertyChangeListener listener) {
         pcs.addPropertyChangeListener(listener);
     }
@@ -239,6 +233,4 @@ public class Comic {
     public void removePropertyChangeListener(PropertyChangeListener listener) {
         pcs.removePropertyChangeListener(listener);
     }
-
-    
 }

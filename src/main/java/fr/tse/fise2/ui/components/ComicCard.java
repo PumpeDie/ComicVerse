@@ -1,14 +1,7 @@
 package fr.tse.fise2.ui.components;
 
-import java.awt.BorderLayout;
-import java.awt.CardLayout;
-import java.awt.Color;
-import java.awt.Component;
-import java.awt.Dimension;
-import java.awt.FlowLayout;
-import java.awt.Font;
-import java.awt.GridLayout;
-import java.awt.Image;
+import java.awt.*;
+import javax.swing.*;
 import java.net.URL;
 
 import javax.swing.BorderFactory;
@@ -38,6 +31,9 @@ import fr.tse.fise2.ui.panels.MainPanel;
     private final JButton nameButton;
     private final JPanel buttonsPanel;
     private final JButton imageButton;
+    private ComicButton boutonFavoris;
+    private ComicButton boutonBibliotheque;
+    private ComicButton boutonAchat;
 
     public ComicCard(Comic comic) {
         this.comic = comic;
@@ -141,20 +137,20 @@ import fr.tse.fise2.ui.panels.MainPanel;
         // Si l'utilisateur est connecté, afficher les boutons
         if (userConnected) {
             // Bouton "Favoris" (F)
-            ComicButton boutonFavoris = new ComicButton(comic, ButtonType.FAVORITE);
+            boutonFavoris = new ComicButton(comic, ButtonType.FAVORITE);
             boutonFavoris.setPreferredSize(new Dimension(btnWidth, btnHeight)); // Taille ajustée
             boutonFavoris.setToolTipText("Ajouter aux Favoris");
             buttonsPanel.add(boutonFavoris);
             
 
             // Bouton "Bibliothèque" (B)
-            ComicButton boutonBibliotheque = new ComicButton(comic, ButtonType.LIBRARY);
+            boutonBibliotheque = new ComicButton(comic, ButtonType.LIBRARY);
             boutonBibliotheque.setPreferredSize(new Dimension(btnWidth, btnHeight)); // Taille ajustée
             boutonBibliotheque.setToolTipText("Ajouter à la Bibliothèque");
             buttonsPanel.add(boutonBibliotheque);
 
             // Bouton "Achat" (A)
-            ComicButton boutonAchat = new ComicButton(comic, ButtonType.WISHLIST);
+            boutonAchat = new ComicButton(comic, ButtonType.WISHLIST);
             boutonAchat.setPreferredSize(new Dimension(btnWidth, btnHeight)); // Taille ajustée
             boutonAchat.setToolTipText("Ajouter à la Liste d'Achats");
             buttonsPanel.add(boutonAchat);
@@ -170,16 +166,29 @@ import fr.tse.fise2.ui.panels.MainPanel;
     }
 
     // Getters pour les tests unitaires
-    public String getComicName() {
-        return comic.getName();
-    }
-
-    public Comic getComic(){
+    public Comic getComic() {
         return comic;
     }
 
+
     public JButton getNameButton() {
         return nameButton;
+    }
+
+    public JButton getImageButton() {
+        return imageButton;
+    }
+
+    public ComicButton getBoutonFavoris() {
+        return boutonFavoris;
+    }
+
+    public ComicButton getBoutonBibliotheque() {
+        return boutonBibliotheque;
+    }
+
+    public ComicButton getBoutonAchat() {
+        return boutonAchat;
     }
 
     // Vérifier si la vignette contient un panneau de boutons

@@ -1,14 +1,17 @@
 package fr.tse.fise2.ui.panels;
 
 import fr.tse.fise2.model.Comic;
+import fr.tse.fise2.model.ComicManager;
 import fr.tse.fise2.ui.components.ComicCard;
 import fr.tse.fise2.ui.components.CustomScrollBarUI;
 import fr.tse.fise2.controller.FavoriteController;
 
 import java.awt.*;
 import javax.swing.*;
-import java.util.List;
 
+import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 /**
  * Classe FavoritePanel
@@ -20,61 +23,63 @@ import java.util.List;
  */
 public class FavoritePanel extends JPanel {
 
-	private final JPanel favoritesGridPanel;        // Panneau pour afficher les comics favoris
+	private static JPanel favoritesGridPanel;        // Panneau pour afficher les comics favoris
 	private final JTextField searchField;           // Barre de recherche pour filtrer les comics favoris
-	private List<Comic> favorites;              	// Liste des comics favoris
-	private final FavoriteController controller;    // Contrôleur pour gérer les favoris
-
+	private static List<Comic> favorites;              	// Liste des comics favoris
+	private static FavoriteController controller = new FavoriteController();    // Contrôleur pour gérer les favoris
+												
 	public FavoritePanel() {
-		this.controller = new FavoriteController(); // Initialiser le contrôleur
+		FavoritePanel.controller = new FavoriteController(); // Initialiser le contrôleur
 		setLayout(new BorderLayout());
-
+	
 		// Panneau principal contenant les vignettes de comics
 		favoritesGridPanel = new JPanel();
-		favoritesGridPanel.setLayout(new GridLayout(0, 3, 10, 10)); // Grid avec 3 colonnes
+		favoritesGridPanel.setLayout(new GridLayout(0, 5, 10, 10)); // Grid avec 3 colonnes
 		favoritesGridPanel.setBackground(Color.BLACK);
-
+		
 		// Ajouter le panneau de favoris dans un JScrollPane pour permettre le défilement
 		JScrollPane scrollPane = CustomScrollBarUI.createScrollPane(favoritesGridPanel);
 		add(scrollPane, BorderLayout.CENTER);
 
 		// Barre de recherche
 		// TODO: Modifier la barre de recherche pour qu'elle soit plus intuitive et plus efficace et si possible plus attrayante
-		// TODO: Utiliser le LoaadingPanel pour le temps de chargement
+		// TODO: Utiliser le LoadingPanel pour le temps de chargement
 		JPanel searchPanel = new JPanel(new BorderLayout());
 		searchField = new JTextField();
 		searchField.setToolTipText("Search for comics by name"); // Info-bulle pour la barre de recherche
 		searchField.addCaretListener(e -> filterFavorites()); // Filtrer les favoris lorsque l'utilisateur tape
 		searchPanel.add(searchField, BorderLayout.CENTER);
 
-		// Bouton reset/refresh (permet de mettre à jour le panel de favoris et de réinitialiser la recherche)
-		JButton resetButton = new JButton("Reset");
-		resetButton.addActionListener(e -> resetSearch()); // Réinitialiser la recherche
-		searchPanel.add(resetButton, BorderLayout.EAST);
+		
+			// Bouton reset/refresh (permet de mettre à jour le panel de favoris et de réinitialiser la recherche)
+			JButton resetButton = new JButton("Reset");
+			resetButton.addActionListener(e -> resetSearch()); // Réinitialiser la recherche
+			searchPanel.add(resetButton, BorderLayout.EAST);
+		
 
 		add(searchPanel, BorderLayout.NORTH);
 
 		// Charger les favoris à l'initialisation du panneau
 		loadFavorites();
 	}
-	
+			
 	/**
 	 * Charger les comics favoris et les afficher dans le panneau.
 	 * Cette méthode est appelée à l'initialisation du panneau et après chaque ajout/suppression de favoris.
 	 */
-	public void loadFavorites() {
+	public static void loadFavorites() {
 		// Vider le panneau avant de recharger les favoris
 		favoritesGridPanel.removeAll();
 
 		// Obtenir la liste des comics favoris
-		favorites = controller.getFavorites();
+		favorites = ComicManager.getFavoriteComics();
 
 		// Créer une vignette pour chaque comic dans la liste des favoris
 		for (Comic comic : favorites) {
 			ComicCard comicTile = new ComicCard(comic);
 			favoritesGridPanel.add(comicTile);  // Ajouter la vignette au panneau
 		}
-
+		
 		// Réactualiser l'affichage
 		favoritesGridPanel.revalidate();
 		favoritesGridPanel.repaint();
@@ -95,28 +100,29 @@ public class FavoritePanel extends JPanel {
 	 * Cette méthode appelle le contrôleur pour supprimer le comic des favoris.
 	 * @param comic Le comic à supprimer des favoris.
 	 */
-	public void removeComicFromFavorites(Comic comic) {
-		controller.removeFavorite(comic);
-		loadFavorites();    // Recharge les favoris après la suppression
-	}
-
-	/**
-	 * Filtrer les comics favoris en fonction du texte de recherche.
-	 * Cette méthode est appelée à chaque fois que l'utilisateur tape dans la barre de recherche.
-	 */
 	public void filterFavorites() {
-		// TODO: Améliorer la méthode de filtrage pour qu'elle soit plus efficace
-		// TODO: Faire un drop down plutôt que refresh tout le panel
-		String searchText = searchField.getText().toLowerCase();    // Obtenir le texte de recherche
-		List<Comic> filteredFavorites = controller.filterFavorites(searchText); // Filtrer les favoris
+		// Obtenir le texte de recherche
+		String searchText = searchField.getText().toLowerCase();
 
-		favoritesGridPanel.removeAll();
+		// Filtrer les favoris
+		List<Comic> filteredFavorites = controller.filterFavorites(searchText);
 
-		for (Comic comic : filteredFavorites) {
-			ComicCard comicTile = new ComicCard(comic);
-			favoritesGridPanel.add(comicTile);
+		// Créer une liste des IDs des favoris filtrés
+		Set<Integer> filteredIds = filteredFavorites.stream()
+												.map(Comic::getId)
+												.collect(Collectors.toSet());
+
+		// Parcourir les cartes existantes pour identifier les non-filtrées
+		for (Component component : favoritesGridPanel.getComponents()) {
+			if (component instanceof ComicCard) {
+				ComicCard card = (ComicCard) component;
+				if (!filteredIds.contains(card.getComic().getId())) {
+					FavoritePanel.removeComicCard(card.getComic()); // Suppression via méthode dédiée
+				}
+			}
 		}
 
+		// Rafraîchir le panneau
 		favoritesGridPanel.revalidate();
 		favoritesGridPanel.repaint();
 	}
@@ -126,10 +132,33 @@ public class FavoritePanel extends JPanel {
 	 * Cette méthode est appelée lorsque l'utilisateur clique sur le bouton "Reset".
 	 */
 	public void resetSearch() {
-		searchField.setText("");		// Effacer le texte de recherche
-		loadFavorites();    			// Recharger tous les comics favoris
-	}
+		// Réinitialiser le champ de recherche
+		searchField.setText("");
+	
+		// Obtenir la liste complète des favoris
+		List<Comic> allFavorites =ComicManager.getFavoriteComics();
+		System.out.println("Order of favorites après reset: " + allFavorites.stream()
+														.map(Comic::getName) // Utilise le nom au lieu de l'ID
+														.collect(Collectors.toList()));
 
+	
+		// Vider le panneau des cartes existantes
+		favoritesGridPanel.removeAll();
+	
+		// Ajouter toutes les cartes correspondant aux favoris
+		for (Comic comic : allFavorites) {
+			
+			FavoritePanel.addComicCard(comic);
+			System.out.println("Comic card ajouté après reset pour: " + comic.getName());
+
+	
+		}
+	
+		// Rafraîchir le panneau pour afficher les cartes
+		favoritesGridPanel.revalidate();
+		favoritesGridPanel.repaint();
+	}
+	
 	public List<Comic> getFavorites(){
 		return favorites;
 	}
@@ -138,7 +167,28 @@ public class FavoritePanel extends JPanel {
 		return searchField;
 	}
 
-	public JPanel getFavoritesGridPanel() {
+	public static JPanel getFavoritesGridPanel() {
 		return favoritesGridPanel;
+	}
+
+	public static void addComicCard(Comic comic) {
+		ComicCard comicTile = new ComicCard(comic);
+		favoritesGridPanel.add(comicTile);
+		favoritesGridPanel.revalidate();
+		favoritesGridPanel.repaint();
+	}
+
+	public static void removeComicCard(Comic comic) {
+		for (Component component : favoritesGridPanel.getComponents()) {
+			if (component instanceof ComicCard) {
+				ComicCard comicCard = (ComicCard) component;
+				if (comicCard.getComic().equals(comic)) {
+					favoritesGridPanel.remove(comicCard);
+					favoritesGridPanel.revalidate();
+					favoritesGridPanel.repaint();
+					break;
+				}
+			}
+		}
 	}
 }
