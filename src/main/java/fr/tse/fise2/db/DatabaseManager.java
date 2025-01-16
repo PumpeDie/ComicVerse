@@ -7,6 +7,8 @@ import java.util.*;
 import java.nio.file.*;
 import java.sql.*;
 import java.time.LocalDateTime;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 
 import fr.tse.fise2.model.Comic;
 import fr.tse.fise2.model.User;
@@ -24,6 +26,7 @@ public class DatabaseManager {
     private static final String DB_DRIVER = "org.sqlite.JDBC";
     private static final String DB_NAME = "comicvine.db";
     private static final Path DB_PATH = Paths.get("data", DB_NAME);
+    private static final String SCHEMA_PATH = "/sql/schema.sql";
     private static Connection connection;
     private static final ThreadLocal<Connection> transactionConnection = new ThreadLocal<>();
 
@@ -53,11 +56,16 @@ public class DatabaseManager {
      */
     private static void initializeDatabase() throws SQLException {
         try {
-            String schema = new String(Files.readAllBytes(
-                Paths.get("src", "main", "resources", "sql", "schema.sql")));
+            // Utiliser getResourceAsStream pour lire le fichier schema.sql
+            try (InputStream is = DatabaseManager.class.getResourceAsStream(SCHEMA_PATH)) {
+                if (is == null) {
+                    throw new IOException("Schema SQL non trouvé dans les ressources");
+                }
+                String schema = new String(is.readAllBytes(), StandardCharsets.UTF_8);
                 
-            try (Statement stmt = connection.createStatement()) {
-                stmt.executeUpdate(schema);
+                try (Statement stmt = connection.createStatement()) {
+                    stmt.executeUpdate(schema);
+                }
             }
             LOGGER.info("Structure de la base de données initialisée");
         } catch (IOException e) {
@@ -149,7 +157,6 @@ public class DatabaseManager {
         }
         return connection;
     }
-
 
     /**
      * Exécute une opération dans une transaction

@@ -11,6 +11,7 @@ public class LoadingPanel extends JPanel {
     private static final int SPACING = 10; // Espacement entre les points
     private static final int ANIMATION_DELAY = 200; // Délai entre les étapes de l'animation
     private int currentPoint = 0; // Point actif dans l'animation
+    private static final String BADGE_IMAGE_PATH = "/images/badge_comicverse.png";
 
     private JLabel loadingLabel; // Label pour afficher le texte "Loading..."
     private Image badgeImage; // Image pour le badge Comicverse
@@ -26,7 +27,7 @@ public class LoadingPanel extends JPanel {
 
         // Charger l'image badge_comicverse si elle existe
         try {
-            badgeImage = ImageIO.read(getClass().getClassLoader().getResource("images/badge_comicverse.png"));
+            badgeImage = ImageIO.read(getClass().getResource(BADGE_IMAGE_PATH));
         } catch (IOException e) {
             badgeImage = null; // Si l'image n'est pas trouvée, badgeImage restera null
         }
