@@ -16,7 +16,6 @@ import java.util.logging.Logger;
 import java.util.logging.SimpleFormatter;
 
 import javax.imageio.ImageIO;
-import javax.swing.BoxLayout;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JLabel;
@@ -101,6 +100,13 @@ public class ComicsInformation extends JPanel {
         addInfoComponent(panel, "Description : " + comic.getDeck(), gbc, 4, 0.1);
         
         return panel;
+    }
+
+    private void addInfoComponent(JPanel panel, String text, GridBagConstraints gbc, int gridy, double weighty) {
+        JLabel label = new JLabel(text);
+        gbc.gridy = gridy;
+        gbc.weighty = weighty;
+        panel.add(label, gbc);
     }
 
 
