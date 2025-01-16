@@ -81,11 +81,11 @@ public class CharactersInformation extends JPanel {
     
     private JPanel createRightPanel() {
         JPanel panel = new JPanel(new GridBagLayout());
-        panel.setBackground(Color.WHITE);
+        panel.setBackground(new Color(11, 19, 47));
         
         // Add backButton to the top right
         JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
-        buttonPanel.setBackground(Color.WHITE);
+        buttonPanel.setBackground(new Color(11, 19, 47));
         buttonPanel.add(backButton);
         add(buttonPanel, BorderLayout.NORTH);
 
@@ -96,33 +96,33 @@ public class CharactersInformation extends JPanel {
         
         // Add text components with black color
         JLabel nameLabel = new JLabel("Name : " + character.getHeroName());
-        nameLabel.setForeground(Color.BLACK);
-        nameLabel.setFont(new java.awt.Font("Arial", java.awt.Font.PLAIN, 2));
+        nameLabel.setForeground(Color.WHITE);
+        nameLabel.setFont(new java.awt.Font("Arial", java.awt.Font.PLAIN, 25));
         gbc.gridy = 0;
         gbc.weighty = 0.1;
         panel.add(nameLabel, gbc);
 
         JLabel realNameLabel = new JLabel("Real Name : " + character.getRealName());
-        realNameLabel.setForeground(Color.BLACK);
+        realNameLabel.setForeground(Color.WHITE);
         realNameLabel.setFont(new java.awt.Font("Arial", java.awt.Font.PLAIN, 25));
         gbc.gridy = 1;
         panel.add(realNameLabel, gbc);
 
         JLabel birthLabel = new JLabel("Birthdate : " + character.getBirthDate());
         birthLabel.setFont(new java.awt.Font("Arial", java.awt.Font.PLAIN, 25));
-        birthLabel.setForeground(Color.BLACK);
+        birthLabel.setForeground(Color.WHITE);
         gbc.gridy = 2;
         panel.add(birthLabel, gbc);
 
         JLabel firstAppearanceLabel = new JLabel("First Appearance : " + character.getAliases());
         firstAppearanceLabel.setFont(new java.awt.Font("Arial", java.awt.Font.PLAIN, 25));
-        firstAppearanceLabel.setForeground(Color.BLACK);
+        firstAppearanceLabel.setForeground(Color.WHITE);
         gbc.gridy = 3;
         panel.add(firstAppearanceLabel, gbc);
 
         JLabel issueCreditsLabel = new JLabel("Issue Credits : " + buildDisplayList(character.getIssueCredits()));
         issueCreditsLabel.setFont(new java.awt.Font("Arial", java.awt.Font.PLAIN, 25));
-        issueCreditsLabel.setForeground(Color.BLACK);
+        issueCreditsLabel.setForeground(Color.WHITE);
         gbc.gridy = 4;
         panel.add(issueCreditsLabel, gbc);
 
@@ -132,8 +132,8 @@ public class CharactersInformation extends JPanel {
         descriptionArea.setLineWrap(true);
         descriptionArea.setWrapStyleWord(true);
         descriptionArea.setEditable(false);
-        descriptionArea.setBackground(Color.WHITE);
-        descriptionArea.setForeground(Color.BLACK);
+        descriptionArea.setBackground(new Color(11, 19, 47));
+        descriptionArea.setForeground(Color.WHITE);
         gbc.gridy = 5;
         gbc.weighty = 0.5;
         gbc.fill = GridBagConstraints.BOTH;
@@ -147,7 +147,7 @@ public class CharactersInformation extends JPanel {
     
     private JPanel createLeftPanel() {
         JPanel panel = new JPanel(new BorderLayout());  // Changed to BorderLayout
-        panel.setBackground(Color.WHITE);
+        panel.setBackground(new Color(11, 19, 47));
 
         
         try {

@@ -80,22 +80,11 @@ public class ComicsInformation extends JPanel {
 
     private JPanel createRightPanel() {
         JPanel panel = new JPanel(new GridBagLayout());
-        panel.setBackground(Color.WHITE);        // Blanc
-        //panel.setBackground(Color.PINK);         // Rose
-        //panel.setBackground(Color.ORANGE);       // Orange
-        //panel.setBackground(Color.MAGENTA);      // Magenta
-        //panel.setBackground(Color.CYAN);         // Cyan
-        //panel.setBackground(Color.LIGHT_GRAY);   // Gris clair
-        //panel.setBackground(Color.DARK_GRAY);    // Gris foncé
-
-        // Vous pouvez aussi créer des couleurs personnalisées avec :
-        //panel.setBackground(new Color(255, 255, 255));  // RGB
-        //panel.setBackground(new Color(100, 149, 237));  // Bleu cornflower
-        //panel.setBackground(new Color(255, 228, 196));  // Bisque 
+        panel.setBackground(new Color(11, 19, 47));  
         
         // Add backButton to the top right
         JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
-        buttonPanel.setBackground(Color.WHITE);
+        buttonPanel.setBackground(new Color(11, 19, 47));
         buttonPanel.add(backButton);
         add(buttonPanel, BorderLayout.NORTH);
         
@@ -116,8 +105,8 @@ public class ComicsInformation extends JPanel {
         descriptionArea.setLineWrap(true);
         descriptionArea.setWrapStyleWord(true);
         descriptionArea.setEditable(false);
-        descriptionArea.setBackground(Color.WHITE);
-        descriptionArea.setForeground(Color.BLACK);
+        descriptionArea.setBackground(new Color(11, 19, 47));
+        descriptionArea.setForeground(Color.WHITE);
         gbc.gridy = 4;
         gbc.weighty = 0.1;
         gbc.fill = GridBagConstraints.BOTH;
@@ -133,6 +122,7 @@ public class ComicsInformation extends JPanel {
         JLabel label = new JLabel(text);
         // Définir la police
         label.setFont(new java.awt.Font("Arial", java.awt.Font.PLAIN, 25));
+        label.setForeground(Color.WHITE); // Set text color to white
         gbc.gridy = gridy;
         gbc.weighty = weighty;
         panel.add(label, gbc);
@@ -140,7 +130,7 @@ public class ComicsInformation extends JPanel {
 
         private JPanel createLeftPanel() {
         JPanel panel = new JPanel(new BorderLayout());  // Changed to BorderLayout
-        panel.setBackground(Color.WHITE);
+        panel.setBackground(new Color(11, 19, 47));  
 
         try {
             JLabel imageLabel = loadImage(comic.getImageUrl());
