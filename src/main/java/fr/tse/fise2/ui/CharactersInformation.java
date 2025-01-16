@@ -81,11 +81,11 @@ public class CharactersInformation extends JPanel {
     
     private JPanel createRightPanel() {
         JPanel panel = new JPanel(new GridBagLayout());
-        panel.setBackground(Color.BLACK);
+        panel.setBackground(Color.WHITE);
         
         // Add backButton to the top right
         JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
-        buttonPanel.setBackground(Color.BLACK);
+        buttonPanel.setBackground(Color.WHITE);
         buttonPanel.add(backButton);
         add(buttonPanel, BorderLayout.NORTH);
 
@@ -94,34 +94,47 @@ public class CharactersInformation extends JPanel {
         gbc.fill = GridBagConstraints.HORIZONTAL;
         gbc.weightx = 1.0;
         
-        addInfoComponent(panel, "Name: " + character.getHeroName(), gbc, 0, 0.1);
-        addInfoComponent(panel, "Real Name: " + character.getRealName(), gbc, 1, 0.1);
-        addInfoComponent(panel, "Birth: " + character.getBirthDate(), gbc, 2, 0.1);
-        addInfoComponent(panel, "First appearance: " + character.getAliases(), gbc, 3, 0.1);
-        addInfoComponent(panel, "Appears in the comics: " + character.getIssueCredits(), gbc, 4, 0.1); // TODO: voir si on affiche issueCredits, VolumeCredits ou les deux
+        // Add text components with black color
+        JLabel nameLabel = new JLabel("Name: " + character.getHeroName());
+        nameLabel.setForeground(Color.BLACK);
+        gbc.gridy = 0;
+        gbc.weighty = 0.1;
+        panel.add(nameLabel, gbc);
+
+        JLabel realNameLabel = new JLabel("Aliases: " + character.getRealName());
+        realNameLabel.setForeground(Color.BLACK);
+        gbc.gridy = 1;
+        panel.add(realNameLabel, gbc);
+
+        JLabel birthLabel = new JLabel("Character Credits: " + character.getBirthDate());
+        birthLabel.setForeground(Color.BLACK);
+        gbc.gridy = 2;
+        panel.add(birthLabel, gbc);
+
+        JLabel firstAppearanceLabel = new JLabel("Publication Date: " + character.getAliases());
+        firstAppearanceLabel.setForeground(Color.BLACK);
+        gbc.gridy = 3;
+        panel.add(firstAppearanceLabel, gbc);
+
+        JLabel issueCreditsLabel = new JLabel("Detail Url:" + character.getIssueCredits());
+        issueCreditsLabel.setForeground(Color.BLACK);
+        gbc.gridy = 4;
+        panel.add(issueCreditsLabel, gbc);
 
         // Ajout d'une description qui prend la moitié inférieure du panneau
         JTextArea descriptionArea = new JTextArea("Description: " + character.getShortDescription());
         descriptionArea.setLineWrap(true);
         descriptionArea.setWrapStyleWord(true);
         descriptionArea.setEditable(false);
-        descriptionArea.setBackground(Color.BLACK); 
-        descriptionArea.setForeground(Color.WHITE); 
+        descriptionArea.setBackground(Color.WHITE);
+        descriptionArea.setForeground(Color.BLACK);
         gbc.gridy = 5;
-        gbc.weighty = 0.5; // Permet au synopsis de prendre 50% de l'espace vertical
+        gbc.weighty = 0.5;
         gbc.fill = GridBagConstraints.BOTH;
         panel.add(new JScrollPane(descriptionArea), gbc);
-        
         return panel;
     }
-    
-    private void addInfoComponent(JPanel panel, String text, GridBagConstraints gbc, int gridy, double weighty) {
-        gbc.gridy = gridy;
-        gbc.weighty = weighty;
-        JLabel label = new JLabel(text);
-        label.setForeground(Color.WHITE);
-        panel.add(label, gbc);
-    }
+
     
     private JPanel createLeftPanel() {
         JPanel panel = new JPanel(new BorderLayout());  // Changed to BorderLayout
