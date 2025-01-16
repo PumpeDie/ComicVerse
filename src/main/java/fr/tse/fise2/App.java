@@ -1,18 +1,19 @@
 package fr.tse.fise2;
 
+import fr.tse.fise2.exception.ApiException;
+import fr.tse.fise2.ui.panels.MainPanel;
+
 import java.awt.*;
 import javax.swing.*;
 
 import java.io.IOException;
 import java.util.logging.LogManager;
 
-import fr.tse.fise2.exception.ApiException;
-import fr.tse.fise2.ui.panels.MainPanel;
-
 /**
  * Point d'entrée de l'application
  */
 public class App {
+
 	private static final String LOGGING_PROPERTIES = "logging.properties";
 	private static final String APP_LOGO_PATH = "/images/app_logo.png";
 	

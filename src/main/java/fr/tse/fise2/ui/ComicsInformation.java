@@ -85,46 +85,45 @@ public class ComicsInformation extends JPanel {
         // Add backButton to the top right
         JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
         buttonPanel.setBackground(new Color(11, 19, 47));
+        backButton.setPreferredSize(new java.awt.Dimension(150, 60));
+        backButton.setFont(new java.awt.Font("Impact", java.awt.Font.BOLD, 25)); // More visible bold font
         buttonPanel.add(backButton);
         add(buttonPanel, BorderLayout.NORTH);
         
         GridBagConstraints gbc = new GridBagConstraints();
         gbc.insets = new Insets(5, 5, 5, 5);    // Marges entre les composants
-        gbc.fill = GridBagConstraints.HORIZONTAL;
+        gbc.fill = GridBagConstraints.BOTH;
         gbc.weightx = 1.0;
         
-        addInfoComponent(panel, "Title : " + comic.getName(), gbc, 0, 0.1);
-        addInfoComponent(panel, "Publication date : " + comic.getCoverDate(), gbc, 1, 0.1);
+        addInfoComponent(panel, "<html><b><u>Title</u></b> : " + comic.getName() + "</html>", gbc, 0, 0.1);
+        addInfoComponent(panel, "<html><b><u>Publication date</u></b> : " + comic.getCoverDate() + "</html>", gbc, 1, 0.1);
         String authorsString = buildDisplayList(comic.getPersonCredits());
         String charactersString = buildDisplayList(comic.getCharacterCredits());
-        addInfoComponent(panel, "Authors : " + authorsString, gbc, 2, 0.1);
-        addInfoComponent(panel, "Characters : " + charactersString, gbc, 3, 0.1);
-        
-        JTextArea descriptionArea = new JTextArea("Description : " + comic.getDeck());
-        descriptionArea.setFont(new java.awt.Font("Arial", java.awt.Font.PLAIN, 25));
-        descriptionArea.setLineWrap(true);
-        descriptionArea.setWrapStyleWord(true);
-        descriptionArea.setEditable(false);
-        descriptionArea.setBackground(new Color(11, 19, 47));
-        descriptionArea.setForeground(Color.WHITE);
+        addInfoComponent(panel, "<html><b><u>Authors</u></b> : " + authorsString + "</html>", gbc, 2, 0.1);
+        addInfoComponent(panel, "<html><b><u>Characters</u></b> : " + charactersString + "</html>", gbc, 3, 0.1);
+
+        // Wrap description text using HTML with a specific width
+        JLabel descLabel = new JLabel("<html><div style='width:400px;'><b><u>Description</u></b> : " + comic.getDeck() + "</div></html>");
+        descLabel.setFont(new java.awt.Font("Arial BLACK", java.awt.Font.BOLD, 25));
+        descLabel.setForeground(Color.WHITE);
         gbc.gridy = 4;
         gbc.weighty = 0.1;
-        gbc.fill = GridBagConstraints.BOTH;
-        JScrollPane scrollPane = new JScrollPane(descriptionArea);
-        scrollPane.setBorder(null);
-        panel.add(scrollPane, gbc);
-        
-        
+        gbc.fill = GridBagConstraints.HORIZONTAL;
+        gbc.anchor = GridBagConstraints.WEST;
+        panel.add(descLabel, gbc);
+
         return panel;
         }
 
         private void addInfoComponent(JPanel panel, String text, GridBagConstraints gbc, int gridy, double weighty) {
         JLabel label = new JLabel(text);
         // Définir la police
-        label.setFont(new java.awt.Font("Arial", java.awt.Font.PLAIN, 25));
+        label.setFont(new java.awt.Font("Arial BLACK", java.awt.Font.BOLD, 25)); // Changed PLAIN to BOLD
         label.setForeground(Color.WHITE); // Set text color to white
         gbc.gridy = gridy;
         gbc.weighty = weighty;
+        gbc.fill = GridBagConstraints.HORIZONTAL; // Ajouter cette ligne
+        gbc.anchor = GridBagConstraints.WEST;     // Ajouter cette ligne
         panel.add(label, gbc);
         }
 

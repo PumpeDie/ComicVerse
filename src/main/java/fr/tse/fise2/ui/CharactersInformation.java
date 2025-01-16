@@ -86,6 +86,8 @@ public class CharactersInformation extends JPanel {
         // Add backButton to the top right
         JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
         buttonPanel.setBackground(new Color(11, 19, 47));
+        backButton.setPreferredSize(new java.awt.Dimension(150, 60));
+        backButton.setFont(new java.awt.Font("Impact", java.awt.Font.BOLD, 25)); // More visible bold font
         buttonPanel.add(backButton);
         add(buttonPanel, BorderLayout.NORTH);
 
@@ -95,52 +97,48 @@ public class CharactersInformation extends JPanel {
         gbc.weightx = 1.0;
         
         // Add text components with black color
-        JLabel nameLabel = new JLabel("Name : " + character.getHeroName());
+        JLabel nameLabel = new JLabel("<html><b><u> Name</u></b> : " + character.getHeroName() + "</html>" );
         nameLabel.setForeground(Color.WHITE);
-        nameLabel.setFont(new java.awt.Font("Arial", java.awt.Font.PLAIN, 25));
+        nameLabel.setFont(new java.awt.Font("Arial BLACK", java.awt.Font.BOLD, 25));
         gbc.gridy = 0;
         gbc.weighty = 0.1;
         panel.add(nameLabel, gbc);
 
-        JLabel realNameLabel = new JLabel("Real Name : " + character.getRealName());
+        JLabel realNameLabel = new JLabel("<html><b><u> Real Name</u></b> : " + character.getRealName() + "</html>");
         realNameLabel.setForeground(Color.WHITE);
-        realNameLabel.setFont(new java.awt.Font("Arial", java.awt.Font.PLAIN, 25));
+        realNameLabel.setFont(new java.awt.Font("Arial BLACK", java.awt.Font.BOLD, 25));
         gbc.gridy = 1;
         panel.add(realNameLabel, gbc);
 
-        JLabel birthLabel = new JLabel("Birthdate : " + character.getBirthDate());
-        birthLabel.setFont(new java.awt.Font("Arial", java.awt.Font.PLAIN, 25));
+        JLabel birthLabel = new JLabel("<html><b><u> Birthdate</u></b> : " + character.getBirthDate() + "</html>");
+        birthLabel.setFont(new java.awt.Font("Arial BLACK", java.awt.Font.BOLD, 25));
         birthLabel.setForeground(Color.WHITE);
         gbc.gridy = 2;
         panel.add(birthLabel, gbc);
 
-        JLabel firstAppearanceLabel = new JLabel("First Appearance : " + character.getAliases());
-        firstAppearanceLabel.setFont(new java.awt.Font("Arial", java.awt.Font.PLAIN, 25));
+        JLabel firstAppearanceLabel = new JLabel("<html><div style='white-space: nowrap;'><b><u> First Appearance</u></b> : " + character.getAliases() + "</div></html>");
+        firstAppearanceLabel.setFont(new java.awt.Font("Arial BLACK", java.awt.Font.BOLD, 25));
         firstAppearanceLabel.setForeground(Color.WHITE);
         gbc.gridy = 3;
         panel.add(firstAppearanceLabel, gbc);
 
-        JLabel issueCreditsLabel = new JLabel("Issue Credits : " + buildDisplayList(character.getIssueCredits()));
-        issueCreditsLabel.setFont(new java.awt.Font("Arial", java.awt.Font.PLAIN, 25));
+        JLabel issueCreditsLabel = new JLabel("<html><div style='white-space: nowrap;'><b><u> Issue Credits</u></b> :" + buildDisplayList(character.getIssueCredits()) + "</div></html>");
+        issueCreditsLabel.setFont(new java.awt.Font("Arial BLACK", java.awt.Font.BOLD, 25));
         issueCreditsLabel.setForeground(Color.WHITE);
         gbc.gridy = 4;
-        panel.add(issueCreditsLabel, gbc);
+        panel.add(issueCreditsLabel, gbc); 
 
-        // Ajout d'une description qui prend la moitié inférieure du panneau
-        JTextArea descriptionArea = new JTextArea("Description : " + character.getShortDescription());
-        descriptionArea.setFont(new java.awt.Font("Arial", java.awt.Font.PLAIN, 25));
-        descriptionArea.setLineWrap(true);
-        descriptionArea.setWrapStyleWord(true);
-        descriptionArea.setEditable(false);
-        descriptionArea.setBackground(new Color(11, 19, 47));
-        descriptionArea.setForeground(Color.WHITE);
+        JLabel descLabel = new JLabel("<html><div style='width:100%;'><b><u> Description</u></b> : " + character.getShortDescription() + "</div></html>");
+        descLabel.setFont(new java.awt.Font("Arial BLACK", java.awt.Font.BOLD, 25));
+        descLabel.setForeground(Color.WHITE);
         gbc.gridy = 5;
-        gbc.weighty = 0.5;
         gbc.fill = GridBagConstraints.BOTH;
-        JScrollPane scrollPane = new JScrollPane(descriptionArea);
-        scrollPane.setBorder(null);
-        panel.add(scrollPane, gbc);
-        
+        gbc.weightx = 1.0;
+        gbc.weighty = 1.0;
+        panel.add(descLabel, gbc);
+
+
+
         return panel;
     }
 
