@@ -97,32 +97,38 @@ public class CharactersInformation extends JPanel {
         // Add text components with black color
         JLabel nameLabel = new JLabel("Name : " + character.getHeroName());
         nameLabel.setForeground(Color.BLACK);
+        nameLabel.setFont(new java.awt.Font("Arial", java.awt.Font.PLAIN, 2));
         gbc.gridy = 0;
         gbc.weighty = 0.1;
         panel.add(nameLabel, gbc);
 
         JLabel realNameLabel = new JLabel("Real Name : " + character.getRealName());
         realNameLabel.setForeground(Color.BLACK);
+        realNameLabel.setFont(new java.awt.Font("Arial", java.awt.Font.PLAIN, 25));
         gbc.gridy = 1;
         panel.add(realNameLabel, gbc);
 
         JLabel birthLabel = new JLabel("Birthdate : " + character.getBirthDate());
+        birthLabel.setFont(new java.awt.Font("Arial", java.awt.Font.PLAIN, 25));
         birthLabel.setForeground(Color.BLACK);
         gbc.gridy = 2;
         panel.add(birthLabel, gbc);
 
         JLabel firstAppearanceLabel = new JLabel("First Appearance : " + character.getAliases());
+        firstAppearanceLabel.setFont(new java.awt.Font("Arial", java.awt.Font.PLAIN, 25));
         firstAppearanceLabel.setForeground(Color.BLACK);
         gbc.gridy = 3;
         panel.add(firstAppearanceLabel, gbc);
 
         JLabel issueCreditsLabel = new JLabel("Issue Credits : " + buildDisplayList(character.getIssueCredits()));
+        issueCreditsLabel.setFont(new java.awt.Font("Arial", java.awt.Font.PLAIN, 25));
         issueCreditsLabel.setForeground(Color.BLACK);
         gbc.gridy = 4;
         panel.add(issueCreditsLabel, gbc);
 
         // Ajout d'une description qui prend la moitié inférieure du panneau
         JTextArea descriptionArea = new JTextArea("Description : " + character.getShortDescription());
+        descriptionArea.setFont(new java.awt.Font("Arial", java.awt.Font.PLAIN, 25));
         descriptionArea.setLineWrap(true);
         descriptionArea.setWrapStyleWord(true);
         descriptionArea.setEditable(false);
@@ -131,7 +137,9 @@ public class CharactersInformation extends JPanel {
         gbc.gridy = 5;
         gbc.weighty = 0.5;
         gbc.fill = GridBagConstraints.BOTH;
-        panel.add(new JScrollPane(descriptionArea), gbc);
+        JScrollPane scrollPane = new JScrollPane(descriptionArea);
+        scrollPane.setBorder(null);
+        panel.add(scrollPane, gbc);
         
         return panel;
     }
@@ -139,7 +147,7 @@ public class CharactersInformation extends JPanel {
     
     private JPanel createLeftPanel() {
         JPanel panel = new JPanel(new BorderLayout());  // Changed to BorderLayout
-        panel.setBackground(Color.BLACK);
+        panel.setBackground(Color.WHITE);
 
         
         try {

@@ -20,7 +20,9 @@ import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.JScrollPane;
 import javax.swing.JSplitPane;
+import javax.swing.JTextArea;
 
 import fr.tse.fise2.exception.CharacterDisplayException;
 import fr.tse.fise2.model.Comic;
@@ -78,7 +80,18 @@ public class ComicsInformation extends JPanel {
 
     private JPanel createRightPanel() {
         JPanel panel = new JPanel(new GridBagLayout());
-        panel.setBackground(Color.WHITE);
+        panel.setBackground(Color.WHITE);        // Blanc
+        //panel.setBackground(Color.PINK);         // Rose
+        //panel.setBackground(Color.ORANGE);       // Orange
+        //panel.setBackground(Color.MAGENTA);      // Magenta
+        //panel.setBackground(Color.CYAN);         // Cyan
+        //panel.setBackground(Color.LIGHT_GRAY);   // Gris clair
+        //panel.setBackground(Color.DARK_GRAY);    // Gris foncé
+
+        // Vous pouvez aussi créer des couleurs personnalisées avec :
+        //panel.setBackground(new Color(255, 255, 255));  // RGB
+        //panel.setBackground(new Color(100, 149, 237));  // Bleu cornflower
+        //panel.setBackground(new Color(255, 228, 196));  // Bisque 
         
         // Add backButton to the top right
         JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
@@ -97,20 +110,35 @@ public class ComicsInformation extends JPanel {
         String charactersString = buildDisplayList(comic.getCharacterCredits());
         addInfoComponent(panel, "Authors : " + authorsString, gbc, 2, 0.1);
         addInfoComponent(panel, "Characters : " + charactersString, gbc, 3, 0.1);
-        addInfoComponent(panel, "Description : " + comic.getDeck(), gbc, 4, 0.1);
+        
+        JTextArea descriptionArea = new JTextArea("Description : " + comic.getDeck());
+        descriptionArea.setFont(new java.awt.Font("Arial", java.awt.Font.PLAIN, 25));
+        descriptionArea.setLineWrap(true);
+        descriptionArea.setWrapStyleWord(true);
+        descriptionArea.setEditable(false);
+        descriptionArea.setBackground(Color.WHITE);
+        descriptionArea.setForeground(Color.BLACK);
+        gbc.gridy = 4;
+        gbc.weighty = 0.1;
+        gbc.fill = GridBagConstraints.BOTH;
+        JScrollPane scrollPane = new JScrollPane(descriptionArea);
+        scrollPane.setBorder(null);
+        panel.add(scrollPane, gbc);
+        
         
         return panel;
-    }
+        }
 
-    private void addInfoComponent(JPanel panel, String text, GridBagConstraints gbc, int gridy, double weighty) {
+        private void addInfoComponent(JPanel panel, String text, GridBagConstraints gbc, int gridy, double weighty) {
         JLabel label = new JLabel(text);
+        // Définir la police
+        label.setFont(new java.awt.Font("Arial", java.awt.Font.PLAIN, 25));
         gbc.gridy = gridy;
         gbc.weighty = weighty;
         panel.add(label, gbc);
-    }
+        }
 
-
-    private JPanel createLeftPanel() {
+        private JPanel createLeftPanel() {
         JPanel panel = new JPanel(new BorderLayout());  // Changed to BorderLayout
         panel.setBackground(Color.WHITE);
 
