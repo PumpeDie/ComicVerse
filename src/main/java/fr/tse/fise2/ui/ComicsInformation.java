@@ -21,9 +21,7 @@ import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
-import javax.swing.JScrollPane;
 import javax.swing.JSplitPane;
-import javax.swing.JTextArea;
 
 import fr.tse.fise2.exception.CharacterDisplayException;
 import fr.tse.fise2.model.Comic;
@@ -94,23 +92,13 @@ public class ComicsInformation extends JPanel {
         gbc.fill = GridBagConstraints.HORIZONTAL;
         gbc.weightx = 1.0;
         
-        addInfoComponent(panel, "Title: " + comic.getName(), gbc, 0, 0.1);
-        addInfoComponent(panel, "Aliases: " + comic.getAliases(), gbc, 1, 0.1);
-        addInfoComponent(panel, "Character Credits: " + comic.getCharacterCredits(), gbc, 2, 0.1);
-        addInfoComponent(panel, "Publication Date: " + comic.getCoverDate(), gbc, 3, 0.1);
-        addInfoComponent(panel, "Detail Url:" + comic.getApiDetailUrl(), gbc, 4, 0.1);
-
-        // Ajout d'une description qui prend la moitié inférieure du panneau
-        JTextArea descriptionArea = new JTextArea("Description: " + comic.getDeck());
-        descriptionArea.setLineWrap(true);
-        descriptionArea.setWrapStyleWord(true);
-        descriptionArea.setEditable(false);
-        descriptionArea.setBackground(Color.BLACK); 
-        descriptionArea.setForeground(Color.WHITE); 
-        gbc.gridy = 5;
-        gbc.weighty = 0.5; // Permet au synopsis de prendre 50% de l'espace vertical
-        gbc.fill = GridBagConstraints.BOTH;
-        panel.add(new JScrollPane(descriptionArea), gbc);
+        addInfoComponent(panel, "Title : " + comic.getName(), gbc, 0, 0.1);
+        addInfoComponent(panel, "Publication date : " + comic.getCoverDate(), gbc, 1, 0.1);
+        String authorsString = buildDisplayList(comic.getPersonCredits());
+        String charactersString = buildDisplayList(comic.getCharacterCredits());
+        addInfoComponent(panel, "Authors : " + authorsString, gbc, 2, 0.1);
+        addInfoComponent(panel, "Characters : " + charactersString, gbc, 3, 0.1);
+        addInfoComponent(panel, "Description : " + comic.getDeck(), gbc, 4, 0.1);
         
         return panel;
     }
@@ -192,5 +180,14 @@ public class ComicsInformation extends JPanel {
 
     public JButton getBackButton() {
         return backButton;
+    }
+
+    private String buildDisplayList(java.util.List<String> list) {
+        if (list == null || list.isEmpty()) {
+            return "Not specified by the ComicVine API";
+        } else if (list.size() > 5) {
+            return list.get(0) + ", " + list.get(1) + ", " + list.get(2) + ", ...";
+        }
+        return String.join(", ", list);
     }
 }
