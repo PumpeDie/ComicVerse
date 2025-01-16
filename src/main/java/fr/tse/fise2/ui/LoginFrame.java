@@ -1,21 +1,20 @@
 package fr.tse.fise2.ui;
 
-import fr.tse.fise2.db.DatabaseManager;
-import fr.tse.fise2.model.User;
-import fr.tse.fise2.ui.panels.MainPanel;
-
+import java.awt.*;
 import javax.swing.*;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import javax.swing.border.EmptyBorder;
 
-import java.awt.*;
 import java.io.File;
 import java.io.IOException;
 import java.sql.SQLException;
-import java.util.logging.Logger;
-import java.util.logging.SimpleFormatter;
-import java.util.logging.FileHandler;
+import java.util.logging.*;
+
+import fr.tse.fise2.db.DatabaseManager;
+import fr.tse.fise2.model.ComicManager;
+import fr.tse.fise2.model.User;
+import fr.tse.fise2.ui.panels.MainPanel;
 
 /**
  * Fenêtre de connexion/inscription
@@ -204,6 +203,14 @@ public class LoginFrame extends JFrame {
 	
 		JButton loginButton = new JButton("Login");
 		JButton showRegisterButton = new JButton("Create an account");
+
+		// Définir le fond des boutons en noir
+		loginButton.setBackground(Color.BLACK);
+		showRegisterButton.setBackground(Color.BLACK);
+
+		// Définir la couleur du texte des boutons en blanc
+		loginButton.setForeground(Color.WHITE);
+		showRegisterButton.setForeground(Color.WHITE);
 	
 		// Ajout des composants
 		addComponent(panel, userLabel, 0, 1, 1);
@@ -263,7 +270,15 @@ public class LoginFrame extends JFrame {
 	
 		registerButton = new JButton("Sign Up");
 		JButton backToLoginButton = new JButton("Back to Login");
-	
+
+		// Définir le fond des boutons en noir
+		registerButton.setBackground(Color.BLACK);
+		backToLoginButton.setBackground(Color.BLACK);
+
+		// Définir la couleur du texte des boutons en blanc
+		registerButton.setForeground(Color.WHITE);
+		backToLoginButton.setForeground(Color.WHITE);
+			
 		// Ajout des composants (décalés d'une ligne pour l'icône)
 		addComponent(panel, usernameRegisterLabel, 0, 1, 1);
 		addComponent(panel, registerUsernameField, 1, 1, 1);
@@ -302,6 +317,11 @@ public class LoginFrame extends JFrame {
 					// Gérer la connexion réussie : Stocker l'utilisateur connecté
 					User user = dbManager.getUserByUsername(conn, username);
 					loggedInUser = user; 
+					
+					ComicManager.setComicsList(dbManager.getComicFromDatabase(conn, user));
+					
+							
+
                     // Mettre à jour la page d'accueil
                     if (mainPanel != null) {
                         mainPanel.refreshAfterLogin();

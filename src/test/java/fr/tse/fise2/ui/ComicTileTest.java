@@ -1,14 +1,14 @@
 package fr.tse.fise2.ui;
 
+import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
 import fr.tse.fise2.model.Comic;
 import fr.tse.fise2.model.User;
 import fr.tse.fise2.ui.components.ComicCard;
-
-import java.util.List;
-
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.*;
 
 class ComicTileTest {
 
@@ -19,7 +19,7 @@ class ComicTileTest {
     
     @Test
     void shouldCreateComicTileWithoutUser() {
-        Comic comic = new Comic("Test Comic", "", List.of(), "", List.of(), "", "", "");
+        Comic comic = new Comic("Test Comic", "", List.of(), "", List.of(), null, "", "", "",5);
         ComicCard tile = new ComicCard(comic);
         
         assertNotNull(tile);
@@ -30,7 +30,7 @@ class ComicTileTest {
     void shouldCreateComicTileWithUser() {
         User testUser = new User("testUser", "password");
         LoginFrame.loggedInUser = testUser;
-        Comic comic = new Comic("Test Comic", "", List.of(), "", List.of(), "", "", "");
+        Comic comic = new Comic("Test Comic", "", List.of(), "", List.of(),null, "", "", "",4);
         
         ComicCard tile = new ComicCard(comic);
         
@@ -40,11 +40,11 @@ class ComicTileTest {
     @Test
     void shouldDisplayComicName() {
         String expectedName = "Test Comic";
-        Comic comic = new Comic(expectedName, "", List.of(), "", List.of(), "", "", "");
+        Comic comic = new Comic(expectedName, "", List.of(), "", List.of(),null, "", "", "",9);
         
         ComicCard tile = new ComicCard(comic);
         
-        assertEquals(expectedName, tile.getComicName());
+        assertEquals(expectedName, tile.getComic().getName());
         assertEquals(expectedName, tile.getNameButton().getText());
     }
 }

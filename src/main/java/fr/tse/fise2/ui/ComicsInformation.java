@@ -1,19 +1,29 @@
 package fr.tse.fise2.ui;
 
-import fr.tse.fise2.exception.CharacterDisplayException;
-import fr.tse.fise2.model.Comic;
-
-import javax.swing.*;
-import java.awt.*;
-import java.net.URL;
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.FlowLayout;
+import java.awt.GridBagConstraints;
+import java.awt.GridBagLayout;
+import java.awt.Image;
+import java.awt.Insets;
 import java.io.File;
 import java.io.IOException;
-import javax.imageio.ImageIO;
-
+import java.net.URL;
 import java.util.Objects;
 import java.util.logging.FileHandler;
 import java.util.logging.Logger;
 import java.util.logging.SimpleFormatter;
+
+import javax.imageio.ImageIO;
+import javax.swing.ImageIcon;
+import javax.swing.JButton;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.JSplitPane;
+
+import fr.tse.fise2.exception.CharacterDisplayException;
+import fr.tse.fise2.model.Comic;
 
 
 /** This class is used to display the information of a comic book chosen by the user.
@@ -32,6 +42,7 @@ public class ComicsInformation extends JPanel {
     private final Comic comic;
     private final JPanel rightPanel;
     private final JPanel leftPanel;
+    private final JButton backButton = new JButton("Back");
 
     // Initialisation du logger
     static {
@@ -67,50 +78,47 @@ public class ComicsInformation extends JPanel {
 
     private JPanel createRightPanel() {
         JPanel panel = new JPanel(new GridBagLayout());
-        panel.setBackground(Color.BLACK);
+        panel.setBackground(Color.WHITE);
+        
+        // Add backButton to the top right
+        JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
+        buttonPanel.setBackground(Color.WHITE);
+        buttonPanel.add(backButton);
+        add(buttonPanel, BorderLayout.NORTH);
         
         GridBagConstraints gbc = new GridBagConstraints();
         gbc.insets = new Insets(5, 5, 5, 5);    // Marges entre les composants
         gbc.fill = GridBagConstraints.HORIZONTAL;
         gbc.weightx = 1.0;
         
-        addInfoComponent(panel, "Title: " + comic.getName(), gbc, 0, 0.1);
-        addInfoComponent(panel, "Aliases: " + comic.getAliases(), gbc, 1, 0.1);
-        addInfoComponent(panel, "Character Credits: " + comic.getCharacterCredits(), gbc, 2, 0.1);
-        addInfoComponent(panel, "Publication Date: " + comic.getCoverDate(), gbc, 3, 0.1);
-        addInfoComponent(panel, "Detail Url:" + comic.getApiDetailUrl(), gbc, 4, 0.1);
-
-        // Ajout d'une description qui prend la moitié inférieure du panneau
-        JTextArea descriptionArea = new JTextArea("Description: " + comic.getDeck());
-        descriptionArea.setLineWrap(true);
-        descriptionArea.setWrapStyleWord(true);
-        descriptionArea.setEditable(false);
-        descriptionArea.setBackground(Color.BLACK); 
-        descriptionArea.setForeground(Color.WHITE); 
-        gbc.gridy = 5;
-        gbc.weighty = 0.5; // Permet au synopsis de prendre 50% de l'espace vertical
-        gbc.fill = GridBagConstraints.BOTH;
-        panel.add(new JScrollPane(descriptionArea), gbc);
+        addInfoComponent(panel, "Title : " + comic.getName(), gbc, 0, 0.1);
+        addInfoComponent(panel, "Publication date : " + comic.getCoverDate(), gbc, 1, 0.1);
+        String authorsString = buildDisplayList(comic.getPersonCredits());
+        String charactersString = buildDisplayList(comic.getCharacterCredits());
+        addInfoComponent(panel, "Authors : " + authorsString, gbc, 2, 0.1);
+        addInfoComponent(panel, "Characters : " + charactersString, gbc, 3, 0.1);
+        addInfoComponent(panel, "Description : " + comic.getDeck(), gbc, 4, 0.1);
         
         return panel;
     }
 
     private void addInfoComponent(JPanel panel, String text, GridBagConstraints gbc, int gridy, double weighty) {
+        JLabel label = new JLabel(text);
         gbc.gridy = gridy;
         gbc.weighty = weighty;
-        JLabel label = new JLabel(text);
-        label.setForeground(Color.WHITE);
         panel.add(label, gbc);
     }
 
+
     private JPanel createLeftPanel() {
-        JPanel panel = new JPanel();
-        panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
-        panel.setBackground(Color.BLACK);
-        
+        JPanel panel = new JPanel(new BorderLayout());  // Changed to BorderLayout
+        panel.setBackground(Color.WHITE);
+
         try {
             JLabel imageLabel = loadImage(comic.getImageUrl());
-            panel.add(imageLabel);
+            imageLabel.setHorizontalAlignment(JLabel.CENTER);  // Center horizontally
+            imageLabel.setVerticalAlignment(JLabel.CENTER);    // Center vertically
+            panel.add(imageLabel, BorderLayout.CENTER);        // Add to CENTER of BorderLayout
         } catch (CharacterDisplayException e) {
             LOGGER.warning(e.getMessage());
             panel.add(createErrorLabel());
@@ -166,5 +174,18 @@ public class ComicsInformation extends JPanel {
         
         // Ajout du JSplitPane au panel principal
         add(splitPane, BorderLayout.CENTER);
+    }
+
+    public JButton getBackButton() {
+        return backButton;
+    }
+
+    private String buildDisplayList(java.util.List<String> list) {
+        if (list == null || list.isEmpty()) {
+            return "Not specified by the ComicVine API";
+        } else if (list.size() > 5) {
+            return list.get(0) + ", " + list.get(1) + ", " + list.get(2) + ", ...";
+        }
+        return String.join(", ", list);
     }
 }

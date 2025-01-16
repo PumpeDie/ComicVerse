@@ -1,14 +1,15 @@
 package fr.tse.fise2.ui.panels;
-
-import fr.tse.fise2.exception.ApiException;
-import fr.tse.fise2.model.Comic;
-import fr.tse.fise2.ui.components.ComicCard;
-import fr.tse.fise2.ui.components.CustomScrollBarUI;
-import fr.tse.fise2.controller.GeneralRecommandationController;
 	
 import java.awt.*;
 import javax.swing.*;
 import java.util.List;
+
+import fr.tse.fise2.exception.ApiException;
+import fr.tse.fise2.model.Comic;
+import fr.tse.fise2.model.ComicManager;
+import fr.tse.fise2.ui.components.ComicCard;
+import fr.tse.fise2.ui.components.CustomScrollBarUI;
+import fr.tse.fise2.controller.GeneralRecommandationController;
 
 /**
  * Classe pour afficher les recommandations générales
@@ -17,6 +18,9 @@ import java.util.List;
  * @author Vivien KIM, Lauriane TUTALAMO et *** ***
  */
 public class GeneralRecommandationPanel extends JPanel {
+
+    private static final int TILE_WIDTH = 200; // Largeur d'une vignette
+    private static final int TILE_HEIGHT = 500; // Hauteur d'une vignette
 
     private List<Comic> listGeneralRecommendation;  // Liste pour stocker les résultats de l'API
     private JPanel recommandationPanel;                 // Panel contenant les comics affichés
@@ -70,8 +74,23 @@ public class GeneralRecommandationPanel extends JPanel {
         panel.setBackground(Color.white);
 
         for (Comic comic : comicList) {
-            panel.add(new ComicCard(comic));
+            boolean trouvé=false;
+            for (Comic allComic : ComicManager.getComicsList()) {
+                if (allComic.getId()==comic.getId()) {
+                    ComicCard comicCard=new ComicCard(allComic);
+                    comicCard.setPreferredSize(new Dimension(TILE_WIDTH, TILE_HEIGHT));
+                    panel.add(comicCard);
+                    trouvé=true;
+                    System.out.println("Le comic "+comic.getId()+" est déjà dans la bibliothèque.");
+                }
+            }
+            if(!trouvé){
+                ComicCard comicCard=new ComicCard(comic);
+                comicCard.setPreferredSize(new Dimension(TILE_WIDTH, TILE_HEIGHT));
+                panel.add(comicCard);
+            }
         }
+        System.out.println("Les boutons ont été mis à jour.");
         return panel;
     }
 

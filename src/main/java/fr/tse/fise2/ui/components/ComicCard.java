@@ -1,13 +1,23 @@
 package fr.tse.fise2.ui.components;
 
+import java.awt.*;
 import javax.swing.*;
+import java.net.URL;
 
+import javax.swing.BorderFactory;
+import javax.swing.ImageIcon;
+import javax.swing.JButton;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.SwingConstants;
+
+import fr.tse.fise2.api.ApiClient;
+import fr.tse.fise2.api.ComicExtractor;
 import fr.tse.fise2.model.Comic;
+import fr.tse.fise2.ui.ComicsInformation;
 import fr.tse.fise2.ui.LoginFrame;
 import fr.tse.fise2.ui.components.ComicButton.ButtonType;
-
-import java.awt.*;
-import java.net.URL;
+import fr.tse.fise2.ui.panels.MainPanel;
 
 /**
  * Classe ComicTile
@@ -16,11 +26,14 @@ import java.net.URL;
  * 
  * @autor Lauriane TUTALAMO
  */
- public class ComicCard extends JPanel {
+ public class ComicCard extends JPanel  {
     private final Comic comic;
     private final JButton nameButton;
     private final JPanel buttonsPanel;
     private final JButton imageButton;
+    private ComicButton boutonFavoris;
+    private ComicButton boutonBibliotheque;
+    private ComicButton boutonAchat;
 
     public ComicCard(Comic comic) {
         this.comic = comic;
@@ -51,7 +64,23 @@ import java.net.URL;
         }
         imageButton.setFocusPainted(false); // Désactiver le focus visuel pour un rendu propre
         imageButton.addActionListener(e -> {
-            System.out.println("Opening comic details for: " + comic.getName());
+            System.out.println("Opening comic details for: " + comic.getName()+" id="+ comic.getId());
+            try {
+                ApiClient apiClient = new ApiClient();
+                Comic comicCompleted = ComicExtractor.getComicByID(apiClient, Integer.toString(comic.getId()));
+                JPanel contentPanel = MainPanel.getContentPanel();
+                CardLayout cardLayout = (CardLayout) contentPanel.getLayout();
+                String constraint = ComicsInformation.class.getSimpleName();
+                ComicsInformation comicsInformation = new ComicsInformation(comicCompleted);
+                contentPanel.add(constraint, comicsInformation);
+                cardLayout.show(contentPanel, constraint);
+                comicsInformation.getBackButton().addActionListener(e1 ->
+                    cardLayout.show(contentPanel, MainPanel.getCurrentPanel())
+                );
+            } catch (Exception ex) {
+                ex.printStackTrace();
+                // Optional: Show a dialog or log a message for the user
+            }
         });
         add(imageButton, BorderLayout.CENTER);
 
@@ -60,13 +89,13 @@ import java.net.URL;
         bottomPanel.setLayout(new GridLayout(2, 1, 5, 5)); // Deux lignes : Nom (1ère ligne), Section (2e ligne)
 
         // Ligne 1 : Nom du comic
-        JButton nameButton = new JButton(comic.getName());
-        nameButton.setHorizontalAlignment(SwingConstants.CENTER); // Centrer le texte
-        nameButton.setFocusPainted(false);
-        nameButton.addActionListener(e -> {
-            System.out.println("Opening comic details for: " + comic.getName());
+        this.nameButton.setHorizontalAlignment(SwingConstants.CENTER); // Centrer le texte
+        this.nameButton.setFocusPainted(false);
+        this.nameButton.addActionListener(e -> {
+            System.out.println("Opening comic details for: " + comic.getName()+" id="+ comic.getId());
+            System.out.println("Description: "+ comic.getDescription());
         });
-        nameButton.setToolTipText(comic.getName()); 
+        this.nameButton.setToolTipText(comic.getName()); 
         bottomPanel.add(this.nameButton); // Ajouter le nom à la première ligne
 
         // Ligne 2 : Divisée en deux colonnes (tag et boutons)
@@ -108,20 +137,20 @@ import java.net.URL;
         // Si l'utilisateur est connecté, afficher les boutons
         if (userConnected) {
             // Bouton "Favoris" (F)
-            ComicButton boutonFavoris = new ComicButton(comic, ButtonType.FAVORITE);
+            boutonFavoris = new ComicButton(comic, ButtonType.FAVORITE);
             boutonFavoris.setPreferredSize(new Dimension(btnWidth, btnHeight)); // Taille ajustée
             boutonFavoris.setToolTipText("Ajouter aux Favoris");
             buttonsPanel.add(boutonFavoris);
             
 
             // Bouton "Bibliothèque" (B)
-            ComicButton boutonBibliotheque = new ComicButton(comic, ButtonType.LIBRARY);
+            boutonBibliotheque = new ComicButton(comic, ButtonType.LIBRARY);
             boutonBibliotheque.setPreferredSize(new Dimension(btnWidth, btnHeight)); // Taille ajustée
             boutonBibliotheque.setToolTipText("Ajouter à la Bibliothèque");
             buttonsPanel.add(boutonBibliotheque);
 
             // Bouton "Achat" (A)
-            ComicButton boutonAchat = new ComicButton(comic, ButtonType.WISHLIST);
+            boutonAchat = new ComicButton(comic, ButtonType.WISHLIST);
             boutonAchat.setPreferredSize(new Dimension(btnWidth, btnHeight)); // Taille ajustée
             boutonAchat.setToolTipText("Ajouter à la Liste d'Achats");
             buttonsPanel.add(boutonAchat);
@@ -137,12 +166,29 @@ import java.net.URL;
     }
 
     // Getters pour les tests unitaires
-    public String getComicName() {
-        return comic.getName();
+    public Comic getComic() {
+        return comic;
     }
+
 
     public JButton getNameButton() {
         return nameButton;
+    }
+
+    public JButton getImageButton() {
+        return imageButton;
+    }
+
+    public ComicButton getBoutonFavoris() {
+        return boutonFavoris;
+    }
+
+    public ComicButton getBoutonBibliotheque() {
+        return boutonBibliotheque;
+    }
+
+    public ComicButton getBoutonAchat() {
+        return boutonAchat;
     }
 
     // Vérifier si la vignette contient un panneau de boutons

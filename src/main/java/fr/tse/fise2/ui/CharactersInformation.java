@@ -1,5 +1,6 @@
 package fr.tse.fise2.ui;
 
+import fr.tse.fise2.api.ApiClient;
 import fr.tse.fise2.exception.CharacterDisplayException;
 import fr.tse.fise2.model.ComicsCharacter;
 
@@ -9,11 +10,13 @@ import java.net.URL;
 import java.io.File;
 import java.io.IOException;
 import javax.imageio.ImageIO;
-
+import fr.tse.fise2.exception.ApiException;
 import java.util.Objects;
 import java.util.logging.FileHandler;
 import java.util.logging.Logger;
 import java.util.logging.SimpleFormatter;
+
+// TODO: Revoir ce qui doit être affiché et comment l'afficher (regardez la classe ComicsCharacter pour les informations disponibles et CharacterExtractor pour savoir comment les récupérer sinon demander à Lauriane)
 
 /** 
  * This class is used to display the information of a character chosen by the user.
@@ -30,7 +33,8 @@ public class CharactersInformation extends JPanel {
     private final ComicsCharacter character;
     private final JPanel rightPanel;
     private final JPanel leftPanel;
-    
+    private final JButton backButton = new JButton("Back");
+
     // Initialisation du logger
     static {
         try {
@@ -56,9 +60,15 @@ public class CharactersInformation extends JPanel {
      * 
      * @param character les informations du personnage à afficher
      */    
-    public CharactersInformation(ComicsCharacter character) {
+    public CharactersInformation(ComicsCharacter character) throws ApiException {
         this.character = Objects.requireNonNull(character, "Character cannot be null");
-        LOGGER.info("Création panneau pour: " + character.getHeroName());
+        ApiClient apiClient = new ApiClient();
+        try {
+            this.character.completeCharacter(apiClient); // Complète les informations du personnage
+            LOGGER.info("Création panneau pour: " + character.getHeroName());
+        } catch (ApiException e) {
+            LOGGER.severe("Error completing character information: " + e.getMessage());
+        }
 
         // Mise en place du panel principal avec BorderLayout
         setLayout(new BorderLayout());
@@ -71,50 +81,72 @@ public class CharactersInformation extends JPanel {
     
     private JPanel createRightPanel() {
         JPanel panel = new JPanel(new GridBagLayout());
-        panel.setBackground(Color.BLACK);
+        panel.setBackground(Color.WHITE);
         
+        // Add backButton to the top right
+        JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
+        buttonPanel.setBackground(Color.WHITE);
+        buttonPanel.add(backButton);
+        add(buttonPanel, BorderLayout.NORTH);
+
         GridBagConstraints gbc = new GridBagConstraints();
         gbc.insets = new Insets(5, 5, 5, 5);    // Marges entre les composants
         gbc.fill = GridBagConstraints.HORIZONTAL;
         gbc.weightx = 1.0;
         
-        addInfoComponent(panel, "Name: " + character.getHeroName(), gbc, 0, 0.1);
-        addInfoComponent(panel, "Real Name: " + character.getRealName(), gbc, 1, 0.1);
-        addInfoComponent(panel, "Birth: " + character.getBirthDate(), gbc, 2, 0.1);
-        addInfoComponent(panel, "First appearance: " + character.getAliases(), gbc, 3, 0.1);
-        addInfoComponent(panel, "Count of issue appeareance: " + character.getIssueCount(), gbc, 4, 0.1);
+        // Add text components with black color
+        JLabel nameLabel = new JLabel("Name : " + character.getHeroName());
+        nameLabel.setForeground(Color.BLACK);
+        gbc.gridy = 0;
+        gbc.weighty = 0.1;
+        panel.add(nameLabel, gbc);
+
+        JLabel realNameLabel = new JLabel("Real Name : " + character.getRealName());
+        realNameLabel.setForeground(Color.BLACK);
+        gbc.gridy = 1;
+        panel.add(realNameLabel, gbc);
+
+        JLabel birthLabel = new JLabel("Birthdate : " + character.getBirthDate());
+        birthLabel.setForeground(Color.BLACK);
+        gbc.gridy = 2;
+        panel.add(birthLabel, gbc);
+
+        JLabel firstAppearanceLabel = new JLabel("First Appearance : " + character.getAliases());
+        firstAppearanceLabel.setForeground(Color.BLACK);
+        gbc.gridy = 3;
+        panel.add(firstAppearanceLabel, gbc);
+
+        JLabel issueCreditsLabel = new JLabel("Issue Credits : " + buildDisplayList(character.getIssueCredits()));
+        issueCreditsLabel.setForeground(Color.BLACK);
+        gbc.gridy = 4;
+        panel.add(issueCreditsLabel, gbc);
 
         // Ajout d'une description qui prend la moitié inférieure du panneau
-        JTextArea descriptionArea = new JTextArea("Description: " + character.getShortDescription());
+        JTextArea descriptionArea = new JTextArea("Description : " + character.getShortDescription());
         descriptionArea.setLineWrap(true);
         descriptionArea.setWrapStyleWord(true);
         descriptionArea.setEditable(false);
-        descriptionArea.setBackground(Color.BLACK); 
-        descriptionArea.setForeground(Color.WHITE); 
+        descriptionArea.setBackground(Color.WHITE);
+        descriptionArea.setForeground(Color.BLACK);
         gbc.gridy = 5;
-        gbc.weighty = 0.5; // Permet au synopsis de prendre 50% de l'espace vertical
+        gbc.weighty = 0.5;
         gbc.fill = GridBagConstraints.BOTH;
         panel.add(new JScrollPane(descriptionArea), gbc);
         
         return panel;
     }
-    
-    private void addInfoComponent(JPanel panel, String text, GridBagConstraints gbc, int gridy, double weighty) {
-        gbc.gridy = gridy;
-        gbc.weighty = weighty;
-        JLabel label = new JLabel(text);
-        label.setForeground(Color.WHITE);
-        panel.add(label, gbc);
-    }
+
     
     private JPanel createLeftPanel() {
-        JPanel panel = new JPanel();
-        panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
+        JPanel panel = new JPanel(new BorderLayout());  // Changed to BorderLayout
         panel.setBackground(Color.BLACK);
+
         
         try {
             JLabel imageLabel = loadImage(character.getPhotoUrl());
-            panel.add(imageLabel);
+            imageLabel.setHorizontalAlignment(JLabel.CENTER);  // Center horizontally
+            imageLabel.setVerticalAlignment(JLabel.CENTER);    // Center vertically
+            panel.add(imageLabel, BorderLayout.CENTER);        // Add to CENTER of BorderLayout
         } catch (CharacterDisplayException e) {
             LOGGER.warning(e.getMessage());
             panel.add(createErrorLabel());
@@ -171,5 +203,18 @@ public class CharactersInformation extends JPanel {
         
         // Ajout du JSplitPane au panel principal
         add(splitPane, BorderLayout.CENTER);
+    }
+
+    public JButton getBackButton() {
+        return backButton;
+    }
+
+    private String buildDisplayList(java.util.List<String> list) {
+        if (list == null || list.isEmpty()) {
+            return "Not specified by the ComicVine API";
+        } else if (list.size() > 5) {
+            return list.get(0) + ", " + list.get(1) + ", " + list.get(2) + ", " + list.get(3) + ", " + list.get(4) + ",... ";
+        }
+        return String.join(", ", list);
     }
 }

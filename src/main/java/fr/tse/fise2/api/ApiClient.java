@@ -112,6 +112,31 @@ public class ApiClient {
         LOGGER.info("Status code vérifié avec succès : " + statusCode);
     }
 
+    //méthode pour envoyer une requête à partir d'url stocké dans la base de données
+    public JsonNode sendRequestFromURL(String queryParams,String URL) throws ApiException {
+
+        try {
+            
+            
+            String url = String.format("%s?api_key=%s&format=json&%s",URL, apiKey, queryParams);
+            LOGGER.info("URL complète : " + url);
+            HttpRequest request = HttpRequest.newBuilder()
+                    .uri(URI.create(url))
+                    .header("User-Agent", "Java HttpClient")
+                    .GET()
+                    .build();
+            HttpResponse<String> response = httpClient.send(request, HttpResponse.BodyHandlers.ofString());
+            String responseBody = response.body();
+            JsonNode jsonResponse = objectMapper.readTree(responseBody);
+            checkStatusCode(jsonResponse);
+            LOGGER.info("Réponse reçue avec succès pour l'url"+ URL);
+            return jsonResponse;
+        } catch (IOException | InterruptedException e) {
+            LOGGER.severe("Erreur lors de l'envoi de la requête : " + e.getMessage());
+            throw new ApiException("Erreur lors de l'envoi de la requête : " + e.getMessage(), e);
+        }
+    }
+
     // Getters
     public String getApiUrl() {
         return API_URL;

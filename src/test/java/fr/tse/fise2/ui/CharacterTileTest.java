@@ -5,27 +5,34 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import javax.swing.*;
 import java.awt.*;
+
+import java.awt.event.*;
+
+import java.util.Arrays;
+
 import fr.tse.fise2.model.ComicsCharacter;
 import fr.tse.fise2.ui.components.CharacterCard;
-
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 
 class CharacterTileTest {
     private ComicsCharacter character;
 
     @BeforeEach
     void setUp() {
-        character = new ComicsCharacter(
-                "Spider-Man",
-                "Peter Parker",
-                "Spidey",
-                "http://photo-url.com", // URL de l'image (une image valide pour le test)
-                "12/08/1962",
-                "A friendly neighborhood Spider-Man.",
-                200,
-                "Marvel Comics",
-                "http://publisher-image.com"
+        character =  new ComicsCharacter(
+            "Spider-Man", 
+            "Peter Parker", 
+            "Spidey", 
+            "http://photo-url.com", 
+            "12/08/1962", 
+            "A friendly neighborhood Spider-Man.", 
+            "Bitten by a radioactive spider, Peter Parker now has spider-like abilities, including wall-crawling, enhanced strength, and the famous 'spider-sense'.", 
+            Arrays.asList("Amazing Spider-Man #1", "Spider-Man #200"),  // Utilisation de Arrays.asList pour créer une liste
+            Arrays.asList("Amazing Spider-Man #1", "Spider-Man #200"),
+        "Marvel Comics",
+            "http://publisher-image.com", 
+            "New York", 
+            "http://spiderman-api.com", 
+            1
         );
     }
 
@@ -46,15 +53,20 @@ class CharacterTileTest {
     void testMissingImage() {
         // Crée un personnage sans photo URL pour tester le cas où l'image est manquante
         ComicsCharacter characterWithoutImage = new ComicsCharacter(
-                "Iron Man",
-                "Tony Stark",
-                "Shellhead",
-                null,  // Pas d'URL d'image
-                "29/05/1963",
-                "Genius, billionaire, playboy, philanthropist.",
-                400,
-                "Marvel Comics",
-                "http://publisher-image.com"
+            "Iron Man", 
+            "Tony Stark", 
+            "Shellhead", 
+            null, 
+            "29/05/1963", 
+            "Genius billionaire philanthropist.", 
+            "Tony Stark built a high-tech suit of armor to escape captivity, and now uses it to fight injustice as Iron Man.", 
+            Arrays.asList("Tales of Suspense #39", "Iron Man #1"), 
+            Arrays.asList("Tales of Suspense #39", "Iron Man #1"), 
+            "Marvel Comics", 
+            "http://ironman-publisher.com",  
+            "Long Island, New York", 
+            "http://ironman-api.com", 
+            2
         );
         CharacterCard tile = new CharacterCard(characterWithoutImage);
 
