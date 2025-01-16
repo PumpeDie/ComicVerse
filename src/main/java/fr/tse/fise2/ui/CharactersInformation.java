@@ -1,5 +1,6 @@
 package fr.tse.fise2.ui;
 
+import fr.tse.fise2.api.ApiClient;
 import fr.tse.fise2.exception.CharacterDisplayException;
 import fr.tse.fise2.model.ComicsCharacter;
 
@@ -9,7 +10,7 @@ import java.net.URL;
 import java.io.File;
 import java.io.IOException;
 import javax.imageio.ImageIO;
-
+import fr.tse.fise2.exception.ApiException;
 import java.util.Objects;
 import java.util.logging.FileHandler;
 import java.util.logging.Logger;
@@ -59,9 +60,15 @@ public class CharactersInformation extends JPanel {
      * 
      * @param character les informations du personnage à afficher
      */    
-    public CharactersInformation(ComicsCharacter character) {
+    public CharactersInformation(ComicsCharacter character) throws ApiException {
         this.character = Objects.requireNonNull(character, "Character cannot be null");
-        LOGGER.info("Création panneau pour: " + character.getHeroName());
+        ApiClient apiClient = new ApiClient();
+        try {
+            this.character.completeCharacter(apiClient); // Complète les informations du personnage
+            LOGGER.info("Création panneau pour: " + character.getHeroName());
+        } catch (ApiException e) {
+            LOGGER.severe("Error completing character information: " + e.getMessage());
+        }
 
         // Mise en place du panel principal avec BorderLayout
         setLayout(new BorderLayout());

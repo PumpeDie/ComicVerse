@@ -14,7 +14,7 @@ import java.awt.event.ActionListener;
 import java.net.URL;
 import java.util.ArrayList;
 import java.util.List;
-
+import fr.tse.fise2.exception.ApiException;
 /**
  * Classe CharacterCard
  * Cette classe permet de créer des vignettes pour les personnages.
@@ -48,10 +48,14 @@ public class CharacterCard extends JPanel {
             JPanel contentPanel = MainPanel.getContentPanel();
             CardLayout cardLayout = (CardLayout) contentPanel.getLayout();
             String constraint = CharactersInformation.class.getSimpleName();
-            CharactersInformation charactersInformation = new CharactersInformation(character);
-            contentPanel.add(constraint, charactersInformation);
-            cardLayout.show(contentPanel, constraint);
-            charactersInformation.getBackButton().addActionListener(e1 -> cardLayout.show(contentPanel, MainPanel.getCurrentPanel()));
+            try {
+                CharactersInformation charactersInformation = new CharactersInformation(character);
+                contentPanel.add(constraint, charactersInformation);
+                cardLayout.show(contentPanel, constraint);
+                charactersInformation.getBackButton().addActionListener(e1 -> cardLayout.show(contentPanel, MainPanel.getCurrentPanel()));
+            } catch (ApiException ex) {
+                JOptionPane.showMessageDialog(this, "Error loading character information: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+            }
         });
         imageButton.setToolTipText(character.getShortDescription()); 
         add(imageButton, BorderLayout.CENTER);

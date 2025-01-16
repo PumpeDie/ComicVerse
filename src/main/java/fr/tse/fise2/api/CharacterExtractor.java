@@ -41,7 +41,7 @@ import fr.tse.fise2.model.ComicsCharacter;
     
             for (JsonNode characterNode : charactersNode) {
                 // Extraction des informations de base
-                String heroName = characterNode.has("name") ? characterNode.get("name").asText() : "Unknown";
+                String heroName = characterNode.has("name") ? characterNode.get("name").asText() : "Not specified by the comicVine API";
                 String photoUrl = characterNode.has("image") && characterNode.get("image").has("original_url")
                         ? characterNode.get("image").get("original_url").asText()
                         : null;
@@ -100,13 +100,19 @@ import fr.tse.fise2.model.ComicsCharacter;
             JsonNode characterNode = response.get("results");
     
             // Hero name
-            String heroName = characterNode.has("name") ? characterNode.get("name").asText() : "Unknown";
+            String heroName = characterNode.has("name") ? 
+                (characterNode.get("name").asText().equals("null") ? "Not specified by the comicVine API" : characterNode.get("name").asText()) 
+                : "Not specified by the comicVine API";
     
             // Real name
-            String realName = characterNode.has("real_name") ? characterNode.get("real_name").asText() : "Unknown";
+            String realName = characterNode.has("real_name") ? 
+                (characterNode.get("real_name").asText().equals("null") ? "Not specified by the comicVine API" : characterNode.get("real_name").asText()) 
+                : "Not specified by the comicVine API";
     
             // Aliases
-            String aliases = characterNode.has("aliases") ? characterNode.get("aliases").asText().split("\n")[0] : "No aliases";
+            String aliases = characterNode.has("aliases") ? 
+                (characterNode.get("aliases").asText().equals("null") ? "Not specified by the comicVine API" : characterNode.get("aliases").asText()) 
+                : "Not specified by the comicVine API";
     
             // Photo URL
             String photoUrl = characterNode.has("image") && characterNode.get("image").has("original_url")
@@ -114,14 +120,21 @@ import fr.tse.fise2.model.ComicsCharacter;
                     : null;
     
             // Birth date
-            String birthDate = characterNode.has("birth") ? characterNode.get("birth").asText() : "Unknown";
+            String birthDate = characterNode.has("birth") ? 
+                (characterNode.get("birth").asText().equals("null") ? "Not specified by the comicVine API" : characterNode.get("birth").asText()) 
+                : "Not specified by the comicVine API";
+            
     
             // Short description
-            String shortDescription = characterNode.has("deck") ? characterNode.get("deck").asText() : "No description available";
-    
+            String shortDescription = characterNode.has("deck") ? 
+                (characterNode.get("deck").asText().equals("null") ? "Not specified by the comicVine API" : characterNode.get("deck").asText()) 
+                : "Not specified by the comicVine API";
+
             // Long description
-            String longDescription = characterNode.has("description") ? characterNode.get("description").asText() : "No description available";
-    
+            String longDescription = characterNode.has("description") ? 
+                (characterNode.get("description").asText().equals("null") ? "Not specified by the comicVine API" : characterNode.get("description").asText()) 
+                : "Not specified by the comicVine API";
+
             // Issue credits
             List<String> issueCredits = new ArrayList<>();
             if (characterNode.has("issue_credits")) {
@@ -143,18 +156,18 @@ import fr.tse.fise2.model.ComicsCharacter;
             }
     
             // Publisher
-            String publisherName = "Unknown";
+            String publisherName = "Not specified by the comicVine API";
             String publisherImage = null;
             if (characterNode.has("publisher")) {
                 JsonNode publisherNode = characterNode.get("publisher");
-                publisherName = publisherNode.has("name") ? publisherNode.get("name").asText() : "Unknown";
+                publisherName = publisherNode.has("name") ? publisherNode.get("name").asText() : "Not specified by the comicVine API";
                 publisherImage = publisherNode.has("image") ? publisherNode.get("image").get("original_url").asText() : null;
             }
     
             // Origin
             String origin = characterNode.has("origin") && characterNode.get("origin").has("name")
                     ? characterNode.get("origin").get("name").asText()
-                    : "Unknown origin";
+                    : "Not specified by the comicVine API";
     
             // API URL
             String apiDetailUrl = characterNode.has("api_detail_url") ? characterNode.get("api_detail_url").asText() : "Not available";
@@ -168,7 +181,7 @@ import fr.tse.fise2.model.ComicsCharacter;
                     birthDate,
                     shortDescription,
                     longDescription,
-                    issueCredits,
+                    issueCredits,  
                     volumeCredits,
                     publisherName,
                     publisherImage,
