@@ -3,7 +3,6 @@ package fr.tse.fise2.ui;
 import java.awt.*;
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
-import java.io.File;
 
 /**
  * Fenêtre de déconnexion 
@@ -15,7 +14,7 @@ import java.io.File;
 public class LogoutDialog extends JDialog {
 
     private static final String LOGOUT_ICON_PATH = "/images/logout_icon.png";
-    private static final String FONT_PATH = "src/main/resources/fonts/Heroes Legend.ttf";
+    private static final String FONT_PATH = "/fonts/Heroes Legend.ttf";
     private static final String BACKGROUND_IMAGE_PATH = "/images/login_background.png";
     private static final Dimension WINDOW_SIZE = new Dimension(600, 400);
     private boolean confirmed = false;
@@ -57,7 +56,8 @@ public class LogoutDialog extends JDialog {
         messageLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
         messageLabel.setBorder(new EmptyBorder(5, 0, 5, 0));
         try {
-            Font customFont = Font.createFont(Font.TRUETYPE_FONT, new File(FONT_PATH)).deriveFont(12f);
+            Font customFont = Font.createFont(Font.TRUETYPE_FONT, 
+                getClass().getResourceAsStream(FONT_PATH)).deriveFont(12f);
             messageLabel.setFont(customFont);
         } catch (Exception e) {
             messageLabel.setFont(new Font("Arial", Font.BOLD, 12));
