@@ -502,8 +502,19 @@ public class MainPanel extends JPanel implements MainView {
 		JButton tab2Button = createTabButton("For You", new Color(173, 137, 99));
 		JButton tab3Button = createTabButton("My Library",new Color(244, 146, 34));
 		JButton tab4Button = createTabButton("Favorites", new Color(183, 69, 168));
-		JButton tab5Button = createTabButton("Continue Reading", new Color(35, 89, 86)); 
 
+		JButton tab5Button = new JButton("Continue Reading");
+		tab5Button.setAlignmentX(CENTER_ALIGNMENT);
+		tab5Button.setMaximumSize(new Dimension(Integer.MAX_VALUE, Integer.MAX_VALUE)); // Make the button fit the column width
+		tab5Button.setBackground(new Color(35, 89, 86));
+		tab5Button.setFocusPainted(false); // Remove the focus border
+		try {
+			Font font = Font.createFont(Font.TRUETYPE_FONT, getClass().getResourceAsStream(DEFAULT_FONT_PATH)).deriveFont(23f);
+			tab5Button.setFont(font);
+		} catch (FontFormatException | IOException e) {
+			e.printStackTrace();
+			tab5Button.setFont(new Font("Arial", Font.BOLD, 18)); // Fallback font
+		}
 
 		navigationPanel.add(tab1Button);
 		if (userConnected) {
@@ -611,7 +622,7 @@ public class MainPanel extends JPanel implements MainView {
 		button.setBackground(color);
 		button.setFocusPainted(false); // Remove the focus border
 		try {
-			Font font = Font.createFont(Font.TRUETYPE_FONT, getClass().getResourceAsStream(DEFAULT_FONT_PATH)).deriveFont(18f);
+			Font font = Font.createFont(Font.TRUETYPE_FONT, getClass().getResourceAsStream(DEFAULT_FONT_PATH)).deriveFont(25f);
 			button.setFont(font);
 		} catch (FontFormatException | IOException e) {
 			e.printStackTrace();
