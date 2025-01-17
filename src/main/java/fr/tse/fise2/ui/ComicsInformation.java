@@ -14,6 +14,7 @@ import java.util.logging.SimpleFormatter;
 import javax.imageio.ImageIO;
 import fr.tse.fise2.exception.CharacterDisplayException;
 import fr.tse.fise2.model.Comic;
+import fr.tse.fise2.ui.components.EvaluationBar;
 
 
 /** This class is used to display the information of a comic book chosen by the user.
@@ -58,7 +59,7 @@ public class ComicsInformation extends JPanel {
         // Mise en place du panel principal avec BorderLayout
         setLayout(new BorderLayout());
         this.rightPanel = createRightPanel();
-        this.leftPanel = createLeftPanel();
+        this.leftPanel = createLeftPanel(comic);
 
         // JsplitPnae pour séparer les 2 panels
         configureSplitPane();
@@ -111,9 +112,10 @@ public class ComicsInformation extends JPanel {
         gbc.fill = GridBagConstraints.HORIZONTAL; // Ajouter cette ligne
         gbc.anchor = GridBagConstraints.WEST;     // Ajouter cette ligne
         panel.add(label, gbc);
-        }
+    }
 
-        private JPanel createLeftPanel() {
+
+    private JPanel createLeftPanel(Comic comic) {
         JPanel panel = new JPanel(new BorderLayout());  // Changed to BorderLayout
         panel.setBackground(new Color(11, 19, 47));  
 
@@ -126,6 +128,13 @@ public class ComicsInformation extends JPanel {
             LOGGER.warning(e.getMessage());
             panel.add(createErrorLabel());
         }
+
+        if(LoginFrame.isUserLoggedIn()==true && comic.getInLibrary()==true){
+
+            EvaluationBar starRatingPanel=new EvaluationBar(comic);
+            panel.add(starRatingPanel,BorderLayout.SOUTH);
+        }
+
         
         return panel;
     }

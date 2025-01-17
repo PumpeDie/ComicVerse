@@ -68,10 +68,14 @@ import fr.tse.fise2.ui.panels.MainPanel;
             try {
                 ApiClient apiClient = new ApiClient();
                 Comic comicCompleted = ComicExtractor.getComicByID(apiClient, Integer.toString(comic.getId()));
+
+                //rajout de ligne pour prendre en compte le statut du comic:library,wishlist,...
+                comic.setComic(comicCompleted);
+                
                 JPanel contentPanel = MainPanel.getContentPanel();
                 CardLayout cardLayout = (CardLayout) contentPanel.getLayout();
                 String constraint = ComicsInformation.class.getSimpleName();
-                ComicsInformation comicsInformation = new ComicsInformation(comicCompleted);
+                ComicsInformation comicsInformation = new ComicsInformation(comic);
                 contentPanel.add(constraint, comicsInformation);
                 cardLayout.show(contentPanel, constraint);
                 comicsInformation.getBackButton().addActionListener(e1 ->

@@ -27,6 +27,7 @@ public class Comic {
     private List<String> personCredits; // Liste des crédits des personnes
     private final int id; 
     private int readingStatus; // 0-lecture prévue ,1-lecture en cours ,2-lecture finie 
+    private int starsRating=0;
 
     private final PropertyChangeSupport pcs = new PropertyChangeSupport(this);
 
@@ -71,6 +72,7 @@ public class Comic {
         this.inPurchase=false;
         this.readingStatus=-1;
     }
+
 
     // Getters
     public String getName() {
@@ -127,6 +129,10 @@ public class Comic {
 
     public int getId(){
         return id;
+    }
+
+    public int getStarsRating(){
+        return starsRating;
     }
     
     public void setReadingStatus(int readingStatus) {
@@ -189,6 +195,10 @@ public class Comic {
         pcs.firePropertyChange("inPurchase", oldInPurchase, inPurchase);
     }
 
+    public void setStarsRating(int rating){
+        this.starsRating=rating;
+    }
+
     public void setComic(Comic comic){
         this.name = comic.getName();
         this.imageUrl = comic.getImageUrl();
@@ -198,11 +208,6 @@ public class Comic {
         this.deck = comic.getDeck();
         this.description = comic.getDescription();
         this.coverDate = comic.getCoverDate();
-        //this.id=comic.getId();
-        this.inFavorite=comic.getInFavorite();
-        this.inLibrary=comic.getInLibrary();
-        this.inPurchase=comic.getInPurchase();
-        this.readingStatus=comic.getReadingStatus();
     }
 
     // Méthode pour afficher les informations du comic

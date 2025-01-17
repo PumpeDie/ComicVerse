@@ -13,15 +13,19 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
 
+import fr.tse.fise2.model.Comic;
+
 public class EvaluationBar extends JPanel{
     
     private static final int STAR_COUNT = 5;
     private final JLabel[] stars;
     private final ImageIcon yellowStarIcon;
     private final ImageIcon whiteStarIcon;
+    private Comic comic;
     
     // Constructeur avec le nombre d'étoiles jaunes initiales en paramètre
-    public EvaluationBar(int yellowStarsCount) {
+    public EvaluationBar(Comic comic) {
+        this.comic=comic;
         stars = new JLabel[STAR_COUNT];
         yellowStarIcon = loadIcon("yellow_star.png");
         whiteStarIcon =  loadIcon("white_star.png");
@@ -29,7 +33,7 @@ public class EvaluationBar extends JPanel{
         setLayout(new FlowLayout());
         //étoiles
         for (int i = 0; i < STAR_COUNT; i++) {
-            stars[i] = new JLabel(i < yellowStarsCount ? yellowStarIcon : whiteStarIcon);
+            stars[i] = new JLabel(i <comic.getStarsRating() ? yellowStarIcon : whiteStarIcon);
             stars[i].setPreferredSize(new Dimension(40, 40));
             stars[i].addMouseListener(new MouseAdapter() {
                 @Override
@@ -64,11 +68,14 @@ public class EvaluationBar extends JPanel{
             for (int i = 0; i < STAR_COUNT; i++) {
                 stars[i].setIcon(whiteStarIcon);
             }
+            comic.setStarsRating(0);
+            
         }  else {
             // Sinon, mettre à jour les étoiles jusqu'à l'étoile cliquée en jaune, le reste en blanc
             for (int i = 0; i < STAR_COUNT; i++) {
                 stars[i].setIcon(i <= clickedIndex ? yellowStarIcon : whiteStarIcon);
             }
+            comic.setStarsRating(clickedIndex+1);
         }
     }
 
@@ -86,16 +93,7 @@ public class EvaluationBar extends JPanel{
         return null;
     }
 
-    // Méthode de test du visuel
-    public static void main(String[] args) {
-        SwingUtilities.invokeLater(() -> {
-            int initialYellowStars = 1;
-            JFrame frame = new JFrame("Évaluation par étoiles");
-            EvaluationBar starRatingPanel = new EvaluationBar(initialYellowStars);
-            frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-            frame.add(starRatingPanel);
-            frame.pack();
-            frame.setVisible(true);
-        });
-    }
+    
+
+   
 }
