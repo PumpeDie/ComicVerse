@@ -1,12 +1,8 @@
 package fr.tse.fise2.ui;
 
-import java.awt.BorderLayout;
-import java.awt.Color;
-import java.awt.FlowLayout;
-import java.awt.GridBagConstraints;
-import java.awt.GridBagLayout;
-import java.awt.Image;
-import java.awt.Insets;
+import java.awt.*;
+import javax.swing.*;
+
 import java.io.File;
 import java.io.IOException;
 import java.net.URL;
@@ -16,14 +12,6 @@ import java.util.logging.Logger;
 import java.util.logging.SimpleFormatter;
 
 import javax.imageio.ImageIO;
-import javax.swing.ImageIcon;
-import javax.swing.JButton;
-import javax.swing.JLabel;
-import javax.swing.JPanel;
-import javax.swing.JScrollPane;
-import javax.swing.JSplitPane;
-import javax.swing.JTextArea;
-
 import fr.tse.fise2.exception.CharacterDisplayException;
 import fr.tse.fise2.model.Comic;
 
@@ -34,8 +22,6 @@ import fr.tse.fise2.model.Comic;
  *
  *@author Luc SHANG
  */
-
-
 public class ComicsInformation extends JPanel {
     private static final Logger LOGGER = Logger.getLogger(ComicsInformation.class.getName());
     private static final int MAX_IMAGE_WIDTH = 500;

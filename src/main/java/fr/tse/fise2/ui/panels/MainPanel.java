@@ -509,14 +509,12 @@ public class MainPanel extends JPanel implements MainView {
 		tab5Button.setBackground(new Color(35, 89, 86));
 		tab5Button.setFocusPainted(false); // Remove the focus border
 		try {
-			Font font = Font.createFont(Font.TRUETYPE_FONT, new File(DEFAULT_FONT_PATH)).deriveFont(23f);
+			Font font = Font.createFont(Font.TRUETYPE_FONT, getClass().getResourceAsStream(DEFAULT_FONT_PATH)).deriveFont(23f);
 			tab5Button.setFont(font);
 		} catch (FontFormatException | IOException e) {
 			e.printStackTrace();
 			tab5Button.setFont(new Font("Arial", Font.BOLD, 18)); // Fallback font
 		}
-
-
 
 		navigationPanel.add(tab1Button);
 		if (userConnected) {

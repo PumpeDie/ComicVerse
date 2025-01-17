@@ -1,13 +1,13 @@
 package fr.tse.fise2;
 
-import fr.tse.fise2.exception.ApiException;
-import fr.tse.fise2.ui.panels.MainPanel;
-
 import java.awt.*;
 import javax.swing.*;
 
 import java.io.IOException;
 import java.util.logging.LogManager;
+
+import fr.tse.fise2.exception.ApiException;
+import fr.tse.fise2.ui.panels.MainPanel;
 
 /**
  * Point d'entrée de l'application
