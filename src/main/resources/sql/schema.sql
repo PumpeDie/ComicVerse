@@ -18,6 +18,7 @@ CREATE TABLE IF NOT EXISTS user_libraries (
     in_library INTEGER NOT NULL,
     in_favorite INTEGER NOT NULL,
     in_wish_list INTEGER NOT NULL,
+    rating INTEGER NOT NULL,
     comic_image_url TEXT,
     comic_aliases TEXT,
     comic_detail_url TEXT,

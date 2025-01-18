@@ -295,6 +295,9 @@ public class ComicManager {
         }
     }
 
+   
+
+
     public static void resetAllLists() {
         if (comicsList != null) {
             comicsList.clear();

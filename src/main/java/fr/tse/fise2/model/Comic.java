@@ -49,7 +49,7 @@ public class Comic {
 
     // Constructeur pour les comics sans description
     public Comic(String apiDetailUrl,
-                   int id,boolean inLibrary,boolean inPurchase,boolean inFavorite,int readStatus,String name,String image_url) {
+                   int id,boolean inLibrary,boolean inPurchase,boolean inFavorite,int readStatus,String name,String image_url,int rating) {
         this.name = name;
         this.imageUrl = image_url;
         this.aliases = null;
@@ -63,6 +63,7 @@ public class Comic {
         this.inLibrary=inLibrary;
         this.inPurchase=inPurchase;
         this.readingStatus=readStatus;
+        this.starsRating=rating;
     }
 
     // Méthode pour initialiser les listes de comics

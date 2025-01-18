@@ -6,6 +6,7 @@ import java.awt.Image;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.net.URL;
+import java.sql.SQLException;
 
 import javax.swing.ImageIcon;
 import javax.swing.JFrame;
@@ -13,7 +14,9 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
 
+import fr.tse.fise2.db.DatabaseManager;
 import fr.tse.fise2.model.Comic;
+import fr.tse.fise2.ui.LoginFrame;
 
 public class EvaluationBar extends JPanel{
     
@@ -22,6 +25,7 @@ public class EvaluationBar extends JPanel{
     private final ImageIcon yellowStarIcon;
     private final ImageIcon whiteStarIcon;
     private Comic comic;
+    private static DatabaseManager dbManager=new DatabaseManager();
     
     // Constructeur avec le nombre d'étoiles jaunes initiales en paramètre
     public EvaluationBar(Comic comic) {
@@ -69,13 +73,32 @@ public class EvaluationBar extends JPanel{
                 stars[i].setIcon(whiteStarIcon);
             }
             comic.setStarsRating(0);
-            
+            try {
+			DatabaseManager.executeInTransaction(conn -> {
+                dbManager.modifyComicInDatabase(conn, comic, LoginFrame.getLoggedInUser());
+				
+			});
+	    	} catch (SQLException ex) {
+			    System.out.println("erreur modification du rating dans la bdd");
+		    }
+
+				
+				
+			
         }  else {
             // Sinon, mettre à jour les étoiles jusqu'à l'étoile cliquée en jaune, le reste en blanc
             for (int i = 0; i < STAR_COUNT; i++) {
                 stars[i].setIcon(i <= clickedIndex ? yellowStarIcon : whiteStarIcon);
             }
             comic.setStarsRating(clickedIndex+1);
+            try {
+                DatabaseManager.executeInTransaction(conn -> {
+                    dbManager.modifyComicInDatabase(conn, comic, LoginFrame.getLoggedInUser());
+                    
+                });
+                } catch (SQLException ex) {
+                    System.out.println("erreur modification du rating dans la bdd");
+                }
         }
     }
 
