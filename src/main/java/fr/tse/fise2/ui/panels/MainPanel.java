@@ -1,11 +1,38 @@
 package fr.tse.fise2.ui.panels;
 
-import java.awt.*;
-import java.awt.event.*;
+import java.awt.BorderLayout;
+import java.awt.CardLayout;
+import java.awt.Color;
+import java.awt.Component;
+import java.awt.Cursor;
+import java.awt.Dimension;
+import java.awt.Font;
+import java.awt.FontFormatException;
+import java.awt.Graphics;
+import java.awt.Image;
+import java.awt.Window;
+import java.awt.event.FocusAdapter;
+import java.awt.event.FocusEvent;
+import java.awt.event.ItemEvent;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 import java.io.IOException;
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 
-import javax.swing.*;
+import javax.swing.BorderFactory;
+import javax.swing.Box;
+import javax.swing.BoxLayout;
+import javax.swing.ImageIcon;
+import javax.swing.JButton;
+import javax.swing.JCheckBox;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JTextField;
+import javax.swing.SwingUtilities;
 import javax.swing.border.EmptyBorder;
 
 import com.formdev.flatlaf.FlatLightLaf;
@@ -14,9 +41,9 @@ import fr.tse.fise2.exception.ApiException;
 import fr.tse.fise2.model.Comic;
 import fr.tse.fise2.model.ComicManager;
 import fr.tse.fise2.model.ComicsCharacter;
+import fr.tse.fise2.service.SearchService;
 import fr.tse.fise2.ui.LoginFrame;
 import fr.tse.fise2.ui.LogoutDialog;
-import fr.tse.fise2.service.*;
 
 /**
  * Panel principal de l'application
@@ -260,12 +287,13 @@ public class MainPanel extends JPanel implements MainView {
 		String placeholder = "Search here...";
 		searchBar.setText(placeholder);
 		searchBar.addActionListener(l -> {
-			String query = searchBar.getText().trim();
+			String query = searchBar.getText();
+			String encodedQuery = URLEncoder.encode(query, StandardCharsets.UTF_8);
 			if (!query.isEmpty()) {
 				if (charactersCheckbox.isSelected()) {
 					try {
 						SearchService searchService = new SearchService();
-						List<ComicsCharacter> characters = searchService.searchCharacters(query);
+						List<ComicsCharacter> characters = searchService.searchCharacters(encodedQuery);
 						contentPanel.add(createCharactersSearchResultsPanel(characters), "Character Search Results");
 						CardLayout cardLayout = (CardLayout) contentPanel.getLayout();
 						cardLayout.show(contentPanel, "Character Search Results");
@@ -276,7 +304,7 @@ public class MainPanel extends JPanel implements MainView {
 				} else {
 					try {
 						SearchService searchService = new SearchService();
-						List<Comic> comics = searchService.searchComics(query);
+						List<Comic> comics = searchService.searchComics(encodedQuery);
 						contentPanel.add(createComicsSearchResultsPanel(comics), "Comic Search Results");
 						CardLayout cardLayout = (CardLayout) contentPanel.getLayout();
 						cardLayout.show(contentPanel, "Comic Search Results");
@@ -595,7 +623,8 @@ public class MainPanel extends JPanel implements MainView {
 
 		GeneralRecommandationPanel recommandation = new GeneralRecommandationPanel();
 		contentPanel.add(recommandation, "Home"); // Anciennement "À la une"
-		contentPanel.add(new JLabel("Content for For You"), "For You"); // Anciennement "Pour vous"
+		ForYouPanel forYouPanel = new ForYouPanel();
+		contentPanel.add(forYouPanel, "For You"); // Anciennement "Pour vous"
 		ContinueReadingPanel continueReadingPanel= new ContinueReadingPanel();
 		contentPanel.add(continueReadingPanel, "Continue Reading"); // Anciennement "Reprendre votre lecture"
 		LibraryPanel library= new LibraryPanel();
