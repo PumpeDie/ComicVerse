@@ -16,8 +16,8 @@ import fr.tse.fise2.api.ComicExtractor;
 import fr.tse.fise2.exception.ApiException;
 import fr.tse.fise2.model.Comic;
 import fr.tse.fise2.model.ComicManager;
-import fr.tse.fise2.ui.components.ComicCard;
 import fr.tse.fise2.service.SearchService;
+import fr.tse.fise2.ui.components.ComicCard;
 
 /**
  * Panel to display recommended comics based on the user's library.
@@ -41,6 +41,7 @@ public class ForYouPanel extends JPanel {
 
         scrollPane = new JScrollPane(comicsGridPanel);
         scrollPane.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+        scrollPane.getVerticalScrollBar().setUnitIncrement(16); // Increases scroll speed
         add(scrollPane, BorderLayout.CENTER);
     }
 
@@ -118,7 +119,12 @@ public class ForYouPanel extends JPanel {
         int j = 0;
         for (Comic comic : recommendedComics) {
             if (j >= 10) break;
-            comicsGridPanel.add(new ComicCard(comic));
+            if (ComicManager.isComicInLibrary(comic)) {
+                System.out.println("Skipping comic already in library: " + comic.getName());
+                continue;
+            }
+            ComicCard comicCard = new ComicCard(comic);
+            comicsGridPanel.add(comicCard);
             j++;
         }
     
