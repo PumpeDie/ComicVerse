@@ -595,7 +595,8 @@ public class MainPanel extends JPanel implements MainView {
 
 		GeneralRecommandationPanel recommandation = new GeneralRecommandationPanel();
 		contentPanel.add(recommandation, "Home"); // Anciennement "À la une"
-		contentPanel.add(new JLabel("Content for For You"), "For You"); // Anciennement "Pour vous"
+		ForYouPanel forYouPanel = new ForYouPanel();
+		contentPanel.add(forYouPanel, "For You"); // Anciennement "Pour vous"
 		ContinueReadingPanel continueReadingPanel= new ContinueReadingPanel();
 		contentPanel.add(continueReadingPanel, "Continue Reading"); // Anciennement "Reprendre votre lecture"
 		LibraryPanel library= new LibraryPanel();
