@@ -204,7 +204,7 @@ public class ComicExtractor {
 				null,
 				characterCredits,
 				personCredits,
-				rawDeck != null && !rawDeck.equals("null") ? rawDeck : "Not specified by the ComicVine API.",
+				finalDescription,
 				finalDescription,
 				coverDate,
 				Integer.parseInt(id)

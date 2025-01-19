@@ -101,14 +101,21 @@ public class ComicsInformation extends JPanel {
 
         // Wrap description text using HTML with a specific width
         String fullDescription = comic.getDescription();
-        String limitedDescription = (fullDescription != null && fullDescription.length() > 100)
-            ? fullDescription.substring(0, 100) + "..."
+        String limitedDescription = (fullDescription != null && fullDescription.length() > 400)
+            ? fullDescription.substring(0, 400) + "..."
             : fullDescription;
 
-        JLabel descLabel = new JLabel("<html><div style='width:400px;'><b><u>Description</u></b> : "
-                + limitedDescription + "</div></html>");
-        descLabel.setFont(new java.awt.Font("Arial BLACK", java.awt.Font.BOLD, 25));
+        String descHtml =
+            "<html>" +
+              "<div style='width:400px;'><b>" +
+                "<span style='font-family: Arial; font-size:24px;'><u>Description</u>:</span><br>" +
+                "<span style='font-family: Arial; font-size:24px;'>" + limitedDescription + "</span>" +
+              "</b></div>" +
+            "</html>";
+
+        JLabel descLabel = new JLabel(descHtml);
         descLabel.setForeground(Color.WHITE);
+
         gbc.gridy = 4;
         gbc.weighty = 0.1;
         gbc.fill = GridBagConstraints.HORIZONTAL;
