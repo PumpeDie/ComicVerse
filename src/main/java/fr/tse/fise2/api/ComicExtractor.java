@@ -97,7 +97,7 @@ public class ComicExtractor {
 
     public static List<Comic> getComicsByName(ApiClient apiClient, String ComicName) throws ApiException {
         String endpoint = "volumes";
-        String queryParams = "filter=name:" + ComicName + "&field_list=name,image,deck,people,id"; // Added 'people'
+        String queryParams = "filter=name:" + ComicName.trim() + "&field_list=name,image,deck,people,id"; // Added 'people'
     
         // Appel à l'API pour récupérer la liste des personnages correspondant au nom
         JsonNode response = apiClient.sendRequest(endpoint, queryParams);

@@ -1,16 +1,22 @@
 package fr.tse.fise2.ui.panels;
 
-import javax.swing.*;
-import java.awt.*;
+import java.awt.BorderLayout;
+import java.awt.GridLayout;
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
-import java.util.ArrayList;
 import java.util.Set;
 
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+
+import fr.tse.fise2.api.ApiClient;
+import fr.tse.fise2.api.ComicExtractor;
+import fr.tse.fise2.exception.ApiException;
 import fr.tse.fise2.model.Comic;
-import fr.tse.fise2.ui.components.ComicCard;
 import fr.tse.fise2.model.ComicManager;
-import fr.tse.fise2.model.ComicsCharacter;
+import fr.tse.fise2.ui.components.ComicCard;
 
 /**
  * Panel to display recommended comics based on the user's library.
@@ -38,44 +44,100 @@ public class ForYouPanel extends JPanel {
     }
 
     private void loadRecommendedComics() {
+        System.out.println("=== Loading Recommended Comics ===");
+    
+        // 1. Build the user's library
         List<Comic> userLibrary = new ArrayList<>();
         for (Comic comic : ComicManager.getComicsList()) {
             if (ComicManager.isComicInLibrary(comic)) {
-                userLibrary.add(comic);
+                try {
+                    ApiClient apiclient = new ApiClient();
+                    Comic comicCompleted = ComicExtractor.getComicByID(apiclient, Integer.toString(comic.getId()));
+                    userLibrary.add(comicCompleted);
+                } catch (ApiException e) {
+                    JOptionPane.showMessageDialog(this,
+                        "Error loading comic details: " + e.getMessage(),
+                        "Error",
+                        JOptionPane.ERROR_MESSAGE);
+                }
+            } else {
+                System.out.println("Comic not in library: " + comic.getName());           
             }
         }
-        Set<ComicsCharacter> characters = new HashSet<>();
-
-        // Extract unique characters from the user's library
+        System.out.println("User library size: " + userLibrary.size());
+        for (Comic c : userLibrary) {
+            System.out.println(" -> Library Comic: " + c.getName() + 
+                               ", Characters: " + c.getCharacterCredits());
+        }
+    
+        // 2. Gather up to 3 main characters from the library
+        Set<String> characters = new HashSet<>();
+        int count = 0;
         for (Comic comic : userLibrary) {
-            characters.addAll(comic.getCharacters());
+            List<String> charCredits = comic.getCharacterCredits();
+            if (charCredits != null && !charCredits.isEmpty()) {
+                String mainCharacter = charCredits.get(0);
+                System.out.println("Main character chosen: " + mainCharacter);
+                characters.add(mainCharacter);
+                count++;
+                if (count == 3) break;
+            }
         }
-
+        System.out.println("Characters to search for: " + characters);
+    
+        // 3. Fetch recommended comics
         Set<Comic> recommendedComics = new HashSet<>();
-
-        // Fetch comics that share the same characters
-        for (ComicsCharacter character : characters) {
-            List<Comic> comicsWithCharacter = ComicManager.getComicsByCharacter(character);
-            recommendedComics.addAll(comicsWithCharacter);
+        try {
+            ApiClient apiClient = new ApiClient();
+            for (String character : characters) {
+                System.out.println("Calling API for character: " + character);
+                List<Comic> comicsWithCharacter = ComicExtractor.getComicsByName(apiClient, character);
+    
+                System.out.println("API returned " + comicsWithCharacter.size() + " comics for character: " + character);
+                for (Comic c : comicsWithCharacter) {
+                    System.out.println(" -> " + c.getName());
+                }
+                recommendedComics.addAll(comicsWithCharacter);
+            }
+        } catch (ApiException e) {
+            JOptionPane.showMessageDialog(this,
+                "Error loading recommended comics: " + e.getMessage(),
+                "Error",
+                JOptionPane.ERROR_MESSAGE);
         }
-
-        // Remove comics already in the user's library
+    
+        // 4. Remove comics already in user's library
+        System.out.println("Recommended set BEFORE removing library: " + recommendedComics.size());
         recommendedComics.removeAll(userLibrary);
-
-        // Populate the grid with recommended comics
+        System.out.println("Recommended set AFTER removing library: " + recommendedComics.size());
+    
+        // 5. Populate the grid with recommended comics
+        comicsGridPanel.removeAll(); // in case we're reloading
         for (Comic comic : recommendedComics) {
             ComicCard comicCard = new ComicCard(comic);
             comicsGridPanel.add(comicCard);
         }
-
-        // Refresh the UI
+    
         comicsGridPanel.revalidate();
         comicsGridPanel.repaint();
+    
+        System.out.println("=== End Loading Recommended Comics ===\n");
     }
-
-    // Optional: Method to refresh recommendations when library changes
-    public void refreshRecommendations() {
+    
+    
+    public void reloadRecommendations() {
+        // Clear existing content
         comicsGridPanel.removeAll();
+    
+        // Re-run the recommendation logic
         loadRecommendedComics();
+    }
+    
+    @Override
+    public void setVisible(boolean isVisible) {
+        super.setVisible(isVisible);
+        if (isVisible) {
+            reloadRecommendations();
+        }
     }
 }
