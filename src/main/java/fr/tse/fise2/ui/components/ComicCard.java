@@ -1,7 +1,14 @@
 package fr.tse.fise2.ui.components;
 
-import java.awt.*;
-import javax.swing.*;
+import java.awt.BorderLayout;
+import java.awt.CardLayout;
+import java.awt.Color;
+import java.awt.Component;
+import java.awt.Dimension;
+import java.awt.FlowLayout;
+import java.awt.Font;
+import java.awt.GridLayout;
+import java.awt.Image;
 import java.net.URL;
 
 import javax.swing.BorderFactory;
@@ -69,13 +76,11 @@ import fr.tse.fise2.ui.panels.MainPanel;
                 ApiClient apiClient = new ApiClient();
                 Comic comicCompleted = ComicExtractor.getComicByID(apiClient, Integer.toString(comic.getId()));
 
-                //rajout de ligne pour prendre en compte le statut du comic:library,wishlist,...
-                comic.setComic(comicCompleted);
-                
+                // Use comicCompleted directly without setting it to the existing comic
                 JPanel contentPanel = MainPanel.getContentPanel();
                 CardLayout cardLayout = (CardLayout) contentPanel.getLayout();
                 String constraint = ComicsInformation.class.getSimpleName();
-                ComicsInformation comicsInformation = new ComicsInformation(comic);
+                ComicsInformation comicsInformation = new ComicsInformation(comicCompleted);
                 contentPanel.add(constraint, comicsInformation);
                 cardLayout.show(contentPanel, constraint);
                 comicsInformation.getBackButton().addActionListener(e1 ->

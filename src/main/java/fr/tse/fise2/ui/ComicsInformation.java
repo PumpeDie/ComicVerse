@@ -94,6 +94,8 @@ public class ComicsInformation extends JPanel {
         
         addInfoComponent(panel, "<html><b><u>Title</u></b> : " + comic.getName() + "</html>", gbc, 0, 0.1);
         addInfoComponent(panel, "<html><b><u>Publication date</u></b> : " + comic.getCoverDate() + "</html>", gbc, 1, 0.1);
+        
+        // Ensure personCredits are populated
         String authorsString = buildDisplayList(comic.getPersonCredits());
         String charactersString = buildDisplayList(comic.getCharacterCredits());
         addInfoComponent(panel, "<html><b><u>Authors</u></b> : " + authorsString + "</html>", gbc, 2, 0.1);
