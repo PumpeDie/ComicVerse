@@ -2,6 +2,8 @@ package fr.tse.fise2.ui.panels;
 
 import java.awt.BorderLayout;
 import java.awt.GridLayout;
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -91,7 +93,7 @@ public class ForYouPanel extends JPanel {
             ApiClient apiClient = new ApiClient();
             for (String character : characters) {
                 System.out.println("Calling API for character: " + character);
-                List<Comic> comicsWithCharacter = ComicExtractor.getComicsByName(apiClient, character);
+                List<Comic> comicsWithCharacter = ComicExtractor.getComicsByName(apiClient, URLEncoder.encode(character, StandardCharsets.UTF_8));
     
                 System.out.println("API returned " + comicsWithCharacter.size() + " comics for character: " + character);
                 for (Comic c : comicsWithCharacter) {
@@ -113,9 +115,12 @@ public class ForYouPanel extends JPanel {
     
         // 5. Populate the grid with recommended comics
         comicsGridPanel.removeAll(); // in case we're reloading
+        System.out.println("Adding comics to grid...");
+        int j = 0;
         for (Comic comic : recommendedComics) {
-            ComicCard comicCard = new ComicCard(comic);
-            comicsGridPanel.add(comicCard);
+            if (j >= 10) break;
+            comicsGridPanel.add(new ComicCard(comic));
+            j++;
         }
     
         comicsGridPanel.revalidate();
