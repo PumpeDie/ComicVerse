@@ -23,7 +23,7 @@ public class Comic {
     private String coverDate; // Date de publication imprimée sur la couverture
     private Boolean inFavorite; // Pour savoir si le comic est dans les favoris
     private Boolean inLibrary; // Pour savoir si le comic est dans la bibliothèque
-    private Boolean inPurchase;  // Pour savoir si le comic est dans la liste d'achat
+    private Boolean inPurchase; // Pour savoir si le comic est dans la liste d'achat
     private List<String> personCredits; // Liste des crédits des personnes
     private final int id; 
     private int readingStatus; // 0-lecture prévue ,1-lecture en cours ,2-lecture finie 
@@ -206,6 +206,7 @@ public class Comic {
         this.aliases = comic.getAliases();
         this.apiDetailUrl = comic.getApiDetailUrl();
         this.characterCredits = comic.getCharacterCredits();
+        this.personCredits = comic.getPersonCredits();
         this.deck = comic.getDeck();
         this.description = comic.getDescription();
         this.coverDate = comic.getCoverDate();

@@ -1,8 +1,12 @@
 package fr.tse.fise2.ui;
 
-import java.awt.*;
-import javax.swing.*;
-
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.FlowLayout;
+import java.awt.GridBagConstraints;
+import java.awt.GridBagLayout;
+import java.awt.Image;
+import java.awt.Insets;
 import java.io.File;
 import java.io.IOException;
 import java.net.URL;
@@ -12,6 +16,12 @@ import java.util.logging.Logger;
 import java.util.logging.SimpleFormatter;
 
 import javax.imageio.ImageIO;
+import javax.swing.ImageIcon;
+import javax.swing.JButton;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.JSplitPane;
+
 import fr.tse.fise2.exception.CharacterDisplayException;
 import fr.tse.fise2.model.Comic;
 import fr.tse.fise2.ui.components.EvaluationBar;
@@ -84,15 +94,30 @@ public class ComicsInformation extends JPanel {
         
         addInfoComponent(panel, "<html><b><u>Title</u></b> : " + comic.getName() + "</html>", gbc, 0, 0.1);
         addInfoComponent(panel, "<html><b><u>Publication date</u></b> : " + comic.getCoverDate() + "</html>", gbc, 1, 0.1);
+        
+        // Ensure personCredits are populated
         String authorsString = buildDisplayList(comic.getPersonCredits());
         String charactersString = buildDisplayList(comic.getCharacterCredits());
         addInfoComponent(panel, "<html><b><u>Authors</u></b> : " + authorsString + "</html>", gbc, 2, 0.1);
         addInfoComponent(panel, "<html><b><u>Characters</u></b> : " + charactersString + "</html>", gbc, 3, 0.1);
 
         // Wrap description text using HTML with a specific width
-        JLabel descLabel = new JLabel("<html><div style='width:400px;'><b><u>Description</u></b> : " + comic.getDeck() + "</div></html>");
-        descLabel.setFont(new java.awt.Font("Arial BLACK", java.awt.Font.BOLD, 25));
+        String fullDescription = comic.getDescription();
+        String limitedDescription = (fullDescription != null && fullDescription.length() > 400)
+            ? fullDescription.substring(0, 400) + "..."
+            : fullDescription;
+
+        String descHtml =
+            "<html>" +
+              "<div style='width:400px;'><b>" +
+                "<span style='font-family: Arial; font-size:24px;'><u>Description</u>:</span><br>" +
+                "<span style='font-family: Arial; font-size:24px;'>" + limitedDescription + "</span>" +
+              "</b></div>" +
+            "</html>";
+
+        JLabel descLabel = new JLabel(descHtml);
         descLabel.setForeground(Color.WHITE);
+
         gbc.gridy = 4;
         gbc.weighty = 0.1;
         gbc.fill = GridBagConstraints.HORIZONTAL;
