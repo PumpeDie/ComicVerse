@@ -82,7 +82,7 @@ public class ForYouPanel extends JPanel {
                 System.out.println("Main character chosen: " + mainCharacter);
                 characters.add(mainCharacter);
                 count++;
-                if (count == 3) break;
+                if (count == 1) break;
             }
         }
         System.out.println("Characters to search for: " + characters);
@@ -118,7 +118,7 @@ public class ForYouPanel extends JPanel {
         System.out.println("Adding comics to grid...");
         int j = 0;
         for (Comic comic : recommendedComics) {
-            if (j >= 10) break;
+            if (j >= 6) break;
             if (ComicManager.isComicInLibrary(comic)) {
                 System.out.println("Skipping comic already in library: " + comic.getName());
                 continue;
