@@ -2,8 +2,6 @@ package fr.tse.fise2.ui.panels;
 
 import java.awt.BorderLayout;
 import java.awt.GridLayout;
-import java.net.URLEncoder;
-import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -19,6 +17,7 @@ import fr.tse.fise2.exception.ApiException;
 import fr.tse.fise2.model.Comic;
 import fr.tse.fise2.model.ComicManager;
 import fr.tse.fise2.ui.components.ComicCard;
+import fr.tse.fise2.service.SearchService;
 
 /**
  * Panel to display recommended comics based on the user's library.
@@ -93,7 +92,7 @@ public class ForYouPanel extends JPanel {
             ApiClient apiClient = new ApiClient();
             for (String character : characters) {
                 System.out.println("Calling API for character: " + character);
-                List<Comic> comicsWithCharacter = ComicExtractor.getComicsByName(apiClient, URLEncoder.encode(character, StandardCharsets.UTF_8));
+                List<Comic> comicsWithCharacter = ComicExtractor.getComicsByName(apiClient, SearchService.formatCharacterNameForUrl(character));
     
                 System.out.println("API returned " + comicsWithCharacter.size() + " comics for character: " + character);
                 for (Comic c : comicsWithCharacter) {

@@ -7,6 +7,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 
 import fr.tse.fise2.exception.ApiException;
 import fr.tse.fise2.model.Comic;
+import fr.tse.fise2.service.SearchService;
 
 // TODO: Revoir le fonctionnement de cette classe comme pour CharacterExtractor (regardez la classe ComicsCharacter pour les informations nécessaires et CharacterExtractor pour savoir comment les récupérer sinon demander à Lauriane)
 // TODO: faire 2 fonctions (getComicByName anciennement getComicInfo et getComicById) pour récupérer les informations d'un comic par son nom ou son ID (encore une fois regardez la classe ComicsCharacter pour les informations nécessaires et CharacterExtractor pour savoir comment les récupérer sinon demander à Lauriane)
@@ -97,7 +98,7 @@ public class ComicExtractor {
 
     public static List<Comic> getComicsByName(ApiClient apiClient, String ComicName) throws ApiException {
         String endpoint = "volumes";
-        String queryParams = "filter=name:" + ComicName.trim() + "&field_list=name,image,deck,people,id"; // Added 'people'
+		String queryParams = "filter=name:" + SearchService.formatCharacterNameForUrl(ComicName) + "&field_list=name,image,deck,people,id";
     
         // Appel à l'API pour récupérer la liste des personnages correspondant au nom
         JsonNode response = apiClient.sendRequest(endpoint, queryParams);
