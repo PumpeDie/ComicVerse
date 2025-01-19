@@ -100,7 +100,13 @@ public class ComicsInformation extends JPanel {
         addInfoComponent(panel, "<html><b><u>Characters</u></b> : " + charactersString + "</html>", gbc, 3, 0.1);
 
         // Wrap description text using HTML with a specific width
-        JLabel descLabel = new JLabel("<html><div style='width:400px;'><b><u>Description</u></b> : " + comic.getDescription() + "</div></html>");
+        String fullDescription = comic.getDescription();
+        String limitedDescription = (fullDescription != null && fullDescription.length() > 100)
+            ? fullDescription.substring(0, 100) + "..."
+            : fullDescription;
+
+        JLabel descLabel = new JLabel("<html><div style='width:400px;'><b><u>Description</u></b> : "
+                + limitedDescription + "</div></html>");
         descLabel.setFont(new java.awt.Font("Arial BLACK", java.awt.Font.BOLD, 25));
         descLabel.setForeground(Color.WHITE);
         gbc.gridy = 4;
