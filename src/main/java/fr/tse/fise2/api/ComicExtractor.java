@@ -177,15 +177,18 @@ public class ComicExtractor {
 			}
 
 			// Résumé succinct
-			String deck=comicNode.has("deck") ? comicNode.get("deck").asText() : "Inconnu";
-			if (deck != null && deck.equals("null")) {
-				deck = "Not specified by the ComicVine API.";
-			}
-			
+			String rawDeck = comicNode.has("deck") ? comicNode.get("deck").asText() : null;
 			// Description détaillée
-			String description =comicNode.has("description") ? comicNode.get("description").asText() : "Inconnu";
-			if (description != null && description.equals("null")) {
-				description = "Not specified by the ComicVine API.";
+			String rawDescription = comicNode.has("description") ? comicNode.get("description").asText() : null;
+
+			// Build final description logic
+			String finalDescription;
+			if (rawDeck != null && !rawDeck.equals("null")) {
+				finalDescription = rawDeck;
+			} else if (rawDescription != null && !rawDescription.equals("null")) {
+				finalDescription = rawDescription;
+			} else {
+				finalDescription = "Not specified by the ComicVine API.";
 			}
 			
 			// Date de publication imprimée sur la couverture
@@ -201,8 +204,8 @@ public class ComicExtractor {
 				null,
 				characterCredits,
 				personCredits,
-				deck,
-				description,
+				rawDeck != null && !rawDeck.equals("null") ? rawDeck : "Not specified by the ComicVine API.",
+				finalDescription,
 				coverDate,
 				Integer.parseInt(id)
 			);
