@@ -98,8 +98,7 @@ public class ComicExtractor {
 
     public static List<Comic> getComicsByName(ApiClient apiClient, String ComicName) throws ApiException {
         String endpoint = "volumes";
-		String queryParams = "filter=name:" + SearchService.formatCharacterNameForUrl(ComicName) + "&field_list=name,image,deck,people,id";
-    
+		String queryParams = "filter=name:" + SearchService.formatCharacterNameForUrl(ComicName) + "&field_list=name,image,deck,people,id&limit=20";
         // Appel à l'API pour récupérer la liste des personnages correspondant au nom
         JsonNode response = apiClient.sendRequest(endpoint, queryParams);
     
@@ -153,7 +152,7 @@ public class ComicExtractor {
 
     public static Comic getComicByID(ApiClient apiClient, String id) throws ApiException {
         String endpoint = "volume/4050-" + id;
-        String queryParams = "filter=id:" + id + "&field_list=name,image,date_added,deck,description,people,characters"; // Champs nécessaires
+        String queryParams = "filter=id:" + id + "&field_list=name,image,date_added,deck,description,people,characters&limit=1"; // Champs nécessaires
 
 		// Appel à l'API pour récupérer la liste des comics correspondant à l'ID
 		JsonNode response = apiClient.sendRequest(endpoint, queryParams);
