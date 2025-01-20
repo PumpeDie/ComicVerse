@@ -13,6 +13,7 @@ import fr.tse.fise2.ui.panels.MainPanel;
  * Point d'entrée de l'application
  */
 public class App {
+
 	private static final String LOGGING_PROPERTIES = "logging.properties";
 	private static final String APP_LOGO_PATH = "/images/app_logo.png";
 	

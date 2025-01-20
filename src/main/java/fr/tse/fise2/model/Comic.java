@@ -23,10 +23,11 @@ public class Comic {
     private String coverDate; // Date de publication imprimée sur la couverture
     private Boolean inFavorite; // Pour savoir si le comic est dans les favoris
     private Boolean inLibrary; // Pour savoir si le comic est dans la bibliothèque
-    private Boolean inPurchase;  // Pour savoir si le comic est dans la liste d'achat
+    private Boolean inPurchase; // Pour savoir si le comic est dans la liste d'achat
     private List<String> personCredits; // Liste des crédits des personnes
     private final int id; 
     private int readingStatus; // 0-lecture prévue ,1-lecture en cours ,2-lecture finie 
+    private int starsRating=0;
 
     private final PropertyChangeSupport pcs = new PropertyChangeSupport(this);
 
@@ -48,7 +49,7 @@ public class Comic {
 
     // Constructeur pour les comics sans description
     public Comic(String apiDetailUrl,
-                   int id,boolean inLibrary,boolean inPurchase,boolean inFavorite,int readStatus,String name,String image_url) {
+                   int id,boolean inLibrary,boolean inPurchase,boolean inFavorite,int readStatus,String name,String image_url,int rating) {
         this.name = name;
         this.imageUrl = image_url;
         this.aliases = null;
@@ -62,6 +63,7 @@ public class Comic {
         this.inLibrary=inLibrary;
         this.inPurchase=inPurchase;
         this.readingStatus=readStatus;
+        this.starsRating=rating;
     }
 
     // Méthode pour initialiser les listes de comics
@@ -71,6 +73,7 @@ public class Comic {
         this.inPurchase=false;
         this.readingStatus=-1;
     }
+
 
     // Getters
     public String getName() {
@@ -127,6 +130,10 @@ public class Comic {
 
     public int getId(){
         return id;
+    }
+
+    public int getStarsRating(){
+        return starsRating;
     }
     
     public void setReadingStatus(int readingStatus) {
@@ -189,20 +196,20 @@ public class Comic {
         pcs.firePropertyChange("inPurchase", oldInPurchase, inPurchase);
     }
 
+    public void setStarsRating(int rating){
+        this.starsRating=rating;
+    }
+
     public void setComic(Comic comic){
         this.name = comic.getName();
         this.imageUrl = comic.getImageUrl();
         this.aliases = comic.getAliases();
         this.apiDetailUrl = comic.getApiDetailUrl();
         this.characterCredits = comic.getCharacterCredits();
+        this.personCredits = comic.getPersonCredits();
         this.deck = comic.getDeck();
         this.description = comic.getDescription();
         this.coverDate = comic.getCoverDate();
-        //this.id=comic.getId();
-        this.inFavorite=comic.getInFavorite();
-        this.inLibrary=comic.getInLibrary();
-        this.inPurchase=comic.getInPurchase();
-        this.readingStatus=comic.getReadingStatus();
     }
 
     // Méthode pour afficher les informations du comic

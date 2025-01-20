@@ -73,20 +73,20 @@ public class ComicManager {
         return false; // Return false if none are a favorite
     }
 
-        // Retourne une liste de tous les comics favoris
-        public static List<Comic> getFavoriteComics() {
-            List<Comic> favoriteComics = new ArrayList<>();
-            for (Comic comic : comicsList) {
-                if (comic.getInFavorite()) {
-                    favoriteComics.add(comic);
-                }
+    // Retourne une liste de tous les comics favoris
+    public static List<Comic> getFavoriteComics() {
+        List<Comic> favoriteComics = new ArrayList<>();
+        for (Comic comic : comicsList) {
+            if (comic.getInFavorite()) {
+                favoriteComics.add(comic);
             }
-            System.out.println("Order of favorites: " + favoriteComics.stream()
-                                                          .map(Comic::getName) // Utilise le nom au lieu de l'ID
-                                                          .collect(Collectors.toList()));
-
-            return favoriteComics;
         }
+        System.out.println("Order of favorites: " + favoriteComics.stream()
+                                                        .map(Comic::getName) // Utilise le nom au lieu de l'ID
+                                                        .collect(Collectors.toList()));
+
+        return favoriteComics;
+    }
         
 
      // Méthode pour ajouter un comic aux favoris
@@ -294,6 +294,9 @@ public class ComicManager {
             System.out.println("Le comic n'est pas un favoris et ne peut pas être retiré.");
         }
     }
+
+   
+
 
     public static void resetAllLists() {
         if (comicsList != null) {

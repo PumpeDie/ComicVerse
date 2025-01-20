@@ -99,8 +99,8 @@ public class ShoppingPanel extends JPanel {
        scrollPanel.repaint();
     }
 
-      // Refresh the shopping panel (reload the comic cards)
-      public static void refresh() {
+    // Refresh the shopping panel (reload the comic cards)
+    public static void refresh() {
         // Get the panel inside the JScrollPane (assuming it's a JPanel)
         JScrollPane scrollPane= (JScrollPane) shoppingPanel.getComponent(0);
         JPanel panel = (JPanel) scrollPane.getViewport().getView();

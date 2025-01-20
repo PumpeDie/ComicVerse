@@ -34,7 +34,7 @@ public class SearchService {
 		return ComicExtractor.getComicsByName(apiClient, query);
 	}
 
-	private String formatCharacterNameForUrl(String characterName) {
+	public static String formatCharacterNameForUrl(String characterName) {
 		try {
 			return URLEncoder.encode(characterName, "UTF-8");
 		} catch (UnsupportedEncodingException e) {

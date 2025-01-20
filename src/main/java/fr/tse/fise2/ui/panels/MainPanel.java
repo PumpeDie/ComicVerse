@@ -1,24 +1,49 @@
 package fr.tse.fise2.ui.panels;
 
-import java.awt.*;
-import java.awt.event.*;
-import java.io.File;
+import java.awt.BorderLayout;
+import java.awt.CardLayout;
+import java.awt.Color;
+import java.awt.Component;
+import java.awt.Cursor;
+import java.awt.Dimension;
+import java.awt.Font;
+import java.awt.FontFormatException;
+import java.awt.Graphics;
+import java.awt.Image;
+import java.awt.Window;
+import java.awt.event.FocusAdapter;
+import java.awt.event.FocusEvent;
+import java.awt.event.ItemEvent;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 import java.io.IOException;
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 
-import javax.swing.*;
+import javax.swing.BorderFactory;
+import javax.swing.Box;
+import javax.swing.BoxLayout;
+import javax.swing.ImageIcon;
+import javax.swing.JButton;
+import javax.swing.JCheckBox;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JTextField;
+import javax.swing.SwingUtilities;
 import javax.swing.border.EmptyBorder;
 
 import com.formdev.flatlaf.FlatLightLaf;
 
-import fr.tse.fise2.controller.MainController;
 import fr.tse.fise2.exception.ApiException;
 import fr.tse.fise2.model.Comic;
 import fr.tse.fise2.model.ComicManager;
 import fr.tse.fise2.model.ComicsCharacter;
+import fr.tse.fise2.service.SearchService;
 import fr.tse.fise2.ui.LoginFrame;
 import fr.tse.fise2.ui.LogoutDialog;
-import fr.tse.fise2.service.*;
 
 /**
  * Panel principal de l'application
@@ -26,18 +51,17 @@ import fr.tse.fise2.service.*;
  * @version 2.0
  */
 public class MainPanel extends JPanel implements MainView {
-	private static final String WELCOM_LABEL_FONT_PATH = "src/main/resources/fonts/Heroes Legend.ttf";
-	private static final String DEFAULT_FONT_PATH = "src/main/resources/fonts/AfacadFlux-ExtraBold.ttf";
-	private static final String LOGIN_ICON_PATH = "src/main/resources/images/login_icon.png";
-	private static final String BACKGROUND_IMAGE_PATH = "src/main/resources/images/background_cyberpunk.jpg";
-	private static final String BADGE_ICON_PATH = "src/main/resources/images/badge_comicverse.png";
-	private static final String SHOPPING_ICON_PATH = "src/main/resources/images/bouton_achat_normal.png";
-	private static final String SHOPPING_ICON_HOVERED_PATH = "src/main/resources/images/bouton_achat_clicked.png";
+	private static final String WELCOM_LABEL_FONT_PATH = "/fonts/Heroes Legend.ttf";
+	private static final String DEFAULT_FONT_PATH = "/fonts/AfacadFlux-ExtraBold.ttf";
+	private static final String LOGIN_ICON_PATH = "/images/login_icon.png";
+	private static final String BACKGROUND_IMAGE_PATH = "/images/background_cyberpunk.jpg";
+	private static final String BADGE_ICON_PATH = "/images/badge_comicverse.png";
+	private static final String SHOPPING_ICON_PATH = "/images/bouton_achat_normal.png";
+	private static final String SHOPPING_ICON_HOVERED_PATH = "/images/bouton_achat_clicked.png";
 
 	private boolean userConnected; // Vérifier si un utilisateur est connecté
 
 	private static JPanel contentPanel;
-	private MainController controller;
 	private JPanel upperPart;
 	private JPanel navigationPanel;
 	private static String currentPanel = "Home";
@@ -45,9 +69,6 @@ public class MainPanel extends JPanel implements MainView {
 	public MainPanel() throws ApiException {
 		// Charger le thème FlatLaf
 		FlatLightLaf.setup();
-
-		// Initialiser le contrôleur
-		this.controller = new MainController(this);
 
 		// Définir le layout du panel principal
 		setLayout(new BorderLayout());
@@ -70,7 +91,7 @@ public class MainPanel extends JPanel implements MainView {
 	 * @return JPanel contenant la partie supérieure
 	 */
 	private JPanel createUpperPart() {
-		Image backgroundImage = new ImageIcon(BACKGROUND_IMAGE_PATH).getImage();
+		Image backgroundImage = new ImageIcon(getClass().getResource(BACKGROUND_IMAGE_PATH)).getImage();
 
 		JPanel upperPart = new JPanel() {
 			@Override
@@ -92,7 +113,7 @@ public class MainPanel extends JPanel implements MainView {
 		JLabel welcomeLabel = new JLabel("ComicVERSE");
 		welcomeLabel.setForeground(Color.yellow);
 		try {
-			welcomeLabel.setFont(Font.createFont(Font.TRUETYPE_FONT, new File(WELCOM_LABEL_FONT_PATH)).deriveFont(64f));
+			welcomeLabel.setFont(Font.createFont(Font.TRUETYPE_FONT, getClass().getResourceAsStream(WELCOM_LABEL_FONT_PATH)).deriveFont(64f));
 		} catch (FontFormatException | IOException e) {
 			e.printStackTrace();
 			welcomeLabel.setFont(new Font("Arial", Font.BOLD, 64)); // Fallback font
@@ -149,7 +170,6 @@ public class MainPanel extends JPanel implements MainView {
 		repaint();
 	}
 
-
 	// Fonction pour créer un bouton avec deux états (normal et hover)
 	private JPanel createAchatPanel() {
 		JPanel achatPanel = new JPanel();
@@ -158,14 +178,12 @@ public class MainPanel extends JPanel implements MainView {
 		achatPanel.setBorder(new EmptyBorder(10, 10, 10, 30)); // Ajouter des marges de 10px autour
 
 		// Charger et redimensionner les icônes
-		ImageIcon achatIconNormal = resizeIcon(new ImageIcon(SHOPPING_ICON_PATH), 100, 100);
-		ImageIcon achatIconHovered = resizeIcon(new ImageIcon(SHOPPING_ICON_HOVERED_PATH), 120, 120);
+		ImageIcon achatIconNormal = resizeIcon(new ImageIcon(getClass().getResource(SHOPPING_ICON_PATH)), 100, 100);
+		ImageIcon achatIconHovered = resizeIcon(new ImageIcon(getClass().getResource(SHOPPING_ICON_HOVERED_PATH)), 120, 120);
 	
 		JLabel achatLogo = new JLabel(achatIconNormal);
 		achatLogo.setAlignmentX(Component.CENTER_ALIGNMENT); // Centrer l'image
 		achatPanel.add(achatLogo);
-
-		
 	
 		// Gestion des événements pour changer d'icône au survol
 		achatLogo.addMouseListener(new MouseAdapter() {
@@ -191,7 +209,6 @@ public class MainPanel extends JPanel implements MainView {
 				// Logique pour gérer l'achat
 			}
 		});
-	
 		return achatPanel;
 	}
 	
@@ -204,6 +221,10 @@ public class MainPanel extends JPanel implements MainView {
 		return new ImageIcon(resizedImage);
 	}
 
+	/**
+	 * Créer un panneau de recherche avec des checkboxes pour les personnages et les comics
+	 * @return
+	 */
 	private JPanel createSearchBarPanel() {
 		JPanel searchBarPanel = new JPanel();
 		searchBarPanel.setLayout(new BoxLayout(searchBarPanel, BoxLayout.X_AXIS));
@@ -214,8 +235,8 @@ public class MainPanel extends JPanel implements MainView {
 
 		// Checkbox pour Characters
 		JCheckBox charactersCheckbox = new JCheckBox();
-		charactersCheckbox.setIcon(new ImageIcon("src/main/resources/images/characters.png")); // Icône personnalisée
-		charactersCheckbox.setSelectedIcon(new ImageIcon("src/main/resources/images/characters_selected.png")); // Icône sélectionnée
+		charactersCheckbox.setIcon(new ImageIcon(getClass().getResource("/images/characters.png"))); // Icône personnalisée
+		charactersCheckbox.setSelectedIcon(new ImageIcon(getClass().getResource("/images/characters_selected.png"))); // Icône sélectionnée
 		charactersCheckbox.setOpaque(false);
 		charactersCheckbox.setFocusPainted(false); // Supprimer le contour au focus
 		charactersCheckbox.setContentAreaFilled(false); // Supprimer le fond de la checkbox
@@ -225,8 +246,8 @@ public class MainPanel extends JPanel implements MainView {
 
 		// Checkbox pour Comics
 		JCheckBox comicsCheckbox = new JCheckBox();
-		comicsCheckbox.setIcon(new ImageIcon("src/main/resources/images/comics.png")); // Icône personnalisée
-		comicsCheckbox.setSelectedIcon(new ImageIcon("src/main/resources/images/comics_selected.png")); // Icône sélectionnée
+		comicsCheckbox.setIcon(new ImageIcon(getClass().getResource("/images/comics.png"))); // Icône personnalisée
+		comicsCheckbox.setSelectedIcon(new ImageIcon(getClass().getResource("/images/comics_selected.png"))); // Icône sélectionnée
 		comicsCheckbox.setSelected(true); // Sélection par défaut
 		comicsCheckbox.setOpaque(false);
 		comicsCheckbox.setFocusPainted(false); // Supprimer le contour au focus
@@ -266,12 +287,13 @@ public class MainPanel extends JPanel implements MainView {
 		String placeholder = "Search here...";
 		searchBar.setText(placeholder);
 		searchBar.addActionListener(l -> {
-			String query = searchBar.getText().trim();
+			String query = searchBar.getText();
+			String encodedQuery = URLEncoder.encode(query, StandardCharsets.UTF_8);
 			if (!query.isEmpty()) {
 				if (charactersCheckbox.isSelected()) {
 					try {
 						SearchService searchService = new SearchService();
-						List<ComicsCharacter> characters = searchService.searchCharacters(query);
+						List<ComicsCharacter> characters = searchService.searchCharacters(encodedQuery);
 						contentPanel.add(createCharactersSearchResultsPanel(characters), "Character Search Results");
 						CardLayout cardLayout = (CardLayout) contentPanel.getLayout();
 						cardLayout.show(contentPanel, "Character Search Results");
@@ -282,7 +304,7 @@ public class MainPanel extends JPanel implements MainView {
 				} else {
 					try {
 						SearchService searchService = new SearchService();
-						List<Comic> comics = searchService.searchComics(query);
+						List<Comic> comics = searchService.searchComics(encodedQuery);
 						contentPanel.add(createComicsSearchResultsPanel(comics), "Comic Search Results");
 						CardLayout cardLayout = (CardLayout) contentPanel.getLayout();
 						cardLayout.show(contentPanel, "Comic Search Results");
@@ -317,8 +339,8 @@ public class MainPanel extends JPanel implements MainView {
 		searchBarPanel.add(searchBar);
 	
 		// Bouton de recherche avec une icône
-		ImageIcon normalIcon = resizeIcon(new ImageIcon("src/main/resources/images/loupe_normal.png"), 30, 30);
-		ImageIcon clickedIcon = resizeIcon(new ImageIcon("src/main/resources/images/loupe_clicked.png"), 30, 30);
+		ImageIcon normalIcon = resizeIcon(new ImageIcon(getClass().getResource("/images/loupe_normal.png")), 30, 30);
+		ImageIcon clickedIcon = resizeIcon(new ImageIcon(getClass().getResource("/images/loupe_clicked.png")), 30, 30);
 		
 		JButton searchButton = new JButton(normalIcon);
 		searchButton.setContentAreaFilled(false); // Retirer le fond
@@ -398,8 +420,8 @@ public class MainPanel extends JPanel implements MainView {
 		loginPanel.setBorder(new EmptyBorder(10, 10, 10, 10)); // Ajouter des marges autour
 	
 		// Charger et redimensionner l'icône
-		ImageIcon loginIconNormal = resizeIcon(new ImageIcon(LOGIN_ICON_PATH), 95, 95);
-		ImageIcon loginIconHovered = resizeIcon(new ImageIcon(LOGIN_ICON_PATH), 120, 120); // Taille agrandie au survol
+		ImageIcon loginIconNormal = resizeIcon(new ImageIcon(getClass().getResource(LOGIN_ICON_PATH)), 95, 95);
+		ImageIcon loginIconHovered = resizeIcon(new ImageIcon(getClass().getResource(LOGIN_ICON_PATH)), 120, 120); // Taille agrandie au survol
 	
 		JLabel loginLogo = new JLabel(loginIconNormal);
 		loginLogo.setAlignmentX(Component.CENTER_ALIGNMENT); // Centrer l'image
@@ -430,7 +452,7 @@ public class MainPanel extends JPanel implements MainView {
 		signInLabel.setForeground(Color.WHITE);
 		signInLabel.setAlignmentX(Component.CENTER_ALIGNMENT); // Centrer le texte
 		try {
-			signInLabel.setFont(Font.createFont(Font.TRUETYPE_FONT, new File(DEFAULT_FONT_PATH)).deriveFont(16f));
+			signInLabel.setFont(Font.createFont(Font.TRUETYPE_FONT, getClass().getResourceAsStream(DEFAULT_FONT_PATH)).deriveFont(16f));
 		} catch (FontFormatException | IOException e) {
 			e.printStackTrace();
 			signInLabel.setFont(new Font("Arial", Font.BOLD, 24)); // Police de secours
@@ -447,7 +469,7 @@ public class MainPanel extends JPanel implements MainView {
 		badgePanel.setOpaque(false);
 		badgePanel.setBorder(new EmptyBorder(5, 2, 5, 5));
 
-		ImageIcon badgeIcon = resizeIcon(new ImageIcon(BADGE_ICON_PATH), 250, 250);
+		ImageIcon badgeIcon = resizeIcon(new ImageIcon(getClass().getResource(BADGE_ICON_PATH)), 250, 250);
 		JLabel badgeLogo = new JLabel(badgeIcon);
 		badgeLogo.setAlignmentX(Component.CENTER_ALIGNMENT);
 		
@@ -508,8 +530,19 @@ public class MainPanel extends JPanel implements MainView {
 		JButton tab2Button = createTabButton("For You", new Color(173, 137, 99));
 		JButton tab3Button = createTabButton("My Library",new Color(244, 146, 34));
 		JButton tab4Button = createTabButton("Favorites", new Color(183, 69, 168));
-		JButton tab5Button = createTabButton("Continue Reading", new Color(35, 89, 86)); 
 
+		JButton tab5Button = new JButton("Continue Reading");
+		tab5Button.setAlignmentX(CENTER_ALIGNMENT);
+		tab5Button.setMaximumSize(new Dimension(Integer.MAX_VALUE, Integer.MAX_VALUE)); // Make the button fit the column width
+		tab5Button.setBackground(new Color(35, 89, 86));
+		tab5Button.setFocusPainted(false); // Remove the focus border
+		try {
+			Font font = Font.createFont(Font.TRUETYPE_FONT, getClass().getResourceAsStream(DEFAULT_FONT_PATH)).deriveFont(23f);
+			tab5Button.setFont(font);
+		} catch (FontFormatException | IOException e) {
+			e.printStackTrace();
+			tab5Button.setFont(new Font("Arial", Font.BOLD, 18)); // Fallback font
+		}
 
 		navigationPanel.add(tab1Button);
 		if (userConnected) {
@@ -590,7 +623,8 @@ public class MainPanel extends JPanel implements MainView {
 
 		GeneralRecommandationPanel recommandation = new GeneralRecommandationPanel();
 		contentPanel.add(recommandation, "Home"); // Anciennement "À la une"
-		contentPanel.add(new JLabel("Content for For You"), "For You"); // Anciennement "Pour vous"
+		ForYouPanel forYouPanel = new ForYouPanel();
+		contentPanel.add(forYouPanel, "For You"); // Anciennement "Pour vous"
 		ContinueReadingPanel continueReadingPanel= new ContinueReadingPanel();
 		contentPanel.add(continueReadingPanel, "Continue Reading"); // Anciennement "Reprendre votre lecture"
 		LibraryPanel library= new LibraryPanel();
@@ -617,7 +651,7 @@ public class MainPanel extends JPanel implements MainView {
 		button.setBackground(color);
 		button.setFocusPainted(false); // Remove the focus border
 		try {
-			Font font = Font.createFont(Font.TRUETYPE_FONT, new File(DEFAULT_FONT_PATH)).deriveFont(18f);
+			Font font = Font.createFont(Font.TRUETYPE_FONT, getClass().getResourceAsStream(DEFAULT_FONT_PATH)).deriveFont(25f);
 			button.setFont(font);
 		} catch (FontFormatException | IOException e) {
 			e.printStackTrace();
@@ -696,4 +730,13 @@ public class MainPanel extends JPanel implements MainView {
 	public static String getCurrentPanel() {
 		return currentPanel;
 	}
+
+	// Setters
+	public static void setContentPanel(JPanel panel) {
+		contentPanel = panel;
+	}
+
+    public static void setCurrentPanel(String panelName) {
+        currentPanel = panelName;
+    }
 }

@@ -127,12 +127,12 @@ import fr.tse.fise2.model.ComicsCharacter;
     
             // Short description
             String shortDescription = characterNode.has("deck") ? 
-                (characterNode.get("deck").asText().equals("null") ? "Not specified by the comicVine API" : characterNode.get("deck").asText()) 
+                (characterNode.get("deck").asText().equals("null") && characterNode.get("description").asText() == "null" ? "Not specified by the comicVine API" : characterNode.get("deck").asText()) 
                 : "Not specified by the comicVine API";
 
             // Long description
             String longDescription = characterNode.has("description") ? 
-                (characterNode.get("description").asText().equals("null") ? "Not specified by the comicVine API" : characterNode.get("description").asText()) 
+                (characterNode.get("description").asText().equals("null") && characterNode.get("description").asText() == "null" ? "Not specified by the comicVine API" : characterNode.get("description").asText()) 
                 : "Not specified by the comicVine API";
 
             // Issue credits

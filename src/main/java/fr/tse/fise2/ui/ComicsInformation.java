@@ -24,6 +24,7 @@ import javax.swing.JSplitPane;
 
 import fr.tse.fise2.exception.CharacterDisplayException;
 import fr.tse.fise2.model.Comic;
+import fr.tse.fise2.ui.components.EvaluationBar;
 
 
 /** This class is used to display the information of a comic book chosen by the user.
@@ -32,8 +33,6 @@ import fr.tse.fise2.model.Comic;
  *
  *@author Luc SHANG
  */
-
-
 public class ComicsInformation extends JPanel {
     private static final Logger LOGGER = Logger.getLogger(ComicsInformation.class.getName());
     private static final int MAX_IMAGE_WIDTH = 500;
@@ -70,7 +69,7 @@ public class ComicsInformation extends JPanel {
         // Mise en place du panel principal avec BorderLayout
         setLayout(new BorderLayout());
         this.rightPanel = createRightPanel();
-        this.leftPanel = createLeftPanel();
+        this.leftPanel = createLeftPanel(comic);
 
         // JsplitPnae pour séparer les 2 panels
         configureSplitPane();
@@ -78,41 +77,72 @@ public class ComicsInformation extends JPanel {
 
     private JPanel createRightPanel() {
         JPanel panel = new JPanel(new GridBagLayout());
-        panel.setBackground(Color.WHITE);
+        panel.setBackground(new Color(11, 19, 47));  
         
         // Add backButton to the top right
         JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
-        buttonPanel.setBackground(Color.WHITE);
+        buttonPanel.setBackground(new Color(11, 19, 47));
+        backButton.setPreferredSize(new java.awt.Dimension(150, 60));
+        backButton.setFont(new java.awt.Font("Impact", java.awt.Font.BOLD, 25)); // More visible bold font
         buttonPanel.add(backButton);
         add(buttonPanel, BorderLayout.NORTH);
         
         GridBagConstraints gbc = new GridBagConstraints();
         gbc.insets = new Insets(5, 5, 5, 5);    // Marges entre les composants
-        gbc.fill = GridBagConstraints.HORIZONTAL;
+        gbc.fill = GridBagConstraints.BOTH;
         gbc.weightx = 1.0;
         
-        addInfoComponent(panel, "Title : " + comic.getName(), gbc, 0, 0.1);
-        addInfoComponent(panel, "Publication date : " + comic.getCoverDate(), gbc, 1, 0.1);
+        addInfoComponent(panel, "<html><b><u>Title</u></b> : " + comic.getName() + "</html>", gbc, 0, 0.1);
+        addInfoComponent(panel, "<html><b><u>Publication date</u></b> : " + comic.getCoverDate() + "</html>", gbc, 1, 0.1);
+        
+        // Ensure personCredits are populated
         String authorsString = buildDisplayList(comic.getPersonCredits());
         String charactersString = buildDisplayList(comic.getCharacterCredits());
-        addInfoComponent(panel, "Authors : " + authorsString, gbc, 2, 0.1);
-        addInfoComponent(panel, "Characters : " + charactersString, gbc, 3, 0.1);
-        addInfoComponent(panel, "Description : " + comic.getDeck(), gbc, 4, 0.1);
-        
-        return panel;
-    }
+        addInfoComponent(panel, "<html><b><u>Authors</u></b> : " + authorsString + "</html>", gbc, 2, 0.1);
+        addInfoComponent(panel, "<html><b><u>Characters</u></b> : " + charactersString + "</html>", gbc, 3, 0.1);
 
-    private void addInfoComponent(JPanel panel, String text, GridBagConstraints gbc, int gridy, double weighty) {
+        // Wrap description text using HTML with a specific width
+        String fullDescription = comic.getDescription();
+        String limitedDescription = (fullDescription != null && fullDescription.length() > 400)
+            ? fullDescription.substring(0, 400) + "..."
+            : fullDescription;
+
+        String descHtml =
+            "<html>" +
+              "<div style='width:400px;'><b>" +
+                "<span style='font-family: Arial; font-size:24px;'><u>Description</u>:</span><br>" +
+                "<span style='font-family: Arial; font-size:24px;'>" + limitedDescription + "</span>" +
+              "</b></div>" +
+            "</html>";
+
+        JLabel descLabel = new JLabel(descHtml);
+        descLabel.setForeground(Color.WHITE);
+
+        gbc.gridy = 4;
+        gbc.weighty = 0.1;
+        gbc.fill = GridBagConstraints.HORIZONTAL;
+        gbc.anchor = GridBagConstraints.WEST;
+        panel.add(descLabel, gbc);
+
+        return panel;
+        }
+
+        private void addInfoComponent(JPanel panel, String text, GridBagConstraints gbc, int gridy, double weighty) {
         JLabel label = new JLabel(text);
+        // Définir la police
+        label.setFont(new java.awt.Font("Arial BLACK", java.awt.Font.BOLD, 25)); // Changed PLAIN to BOLD
+        label.setForeground(Color.WHITE); // Set text color to white
         gbc.gridy = gridy;
         gbc.weighty = weighty;
+        gbc.fill = GridBagConstraints.HORIZONTAL; // Ajouter cette ligne
+        gbc.anchor = GridBagConstraints.WEST;     // Ajouter cette ligne
         panel.add(label, gbc);
     }
 
 
-    private JPanel createLeftPanel() {
+    private JPanel createLeftPanel(Comic comic) {
         JPanel panel = new JPanel(new BorderLayout());  // Changed to BorderLayout
-        panel.setBackground(Color.WHITE);
+        panel.setBackground(new Color(11, 19, 47));  
 
         try {
             JLabel imageLabel = loadImage(comic.getImageUrl());
@@ -123,6 +153,13 @@ public class ComicsInformation extends JPanel {
             LOGGER.warning(e.getMessage());
             panel.add(createErrorLabel());
         }
+
+        if(LoginFrame.isUserLoggedIn()==true && comic.getInLibrary()==true){
+
+            EvaluationBar starRatingPanel=new EvaluationBar(comic);
+            panel.add(starRatingPanel,BorderLayout.SOUTH);
+        }
+
         
         return panel;
     }

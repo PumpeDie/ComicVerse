@@ -7,6 +7,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 
 import fr.tse.fise2.exception.ApiException;
 import fr.tse.fise2.model.Comic;
+import fr.tse.fise2.service.SearchService;
 
 // TODO: Revoir le fonctionnement de cette classe comme pour CharacterExtractor (regardez la classe ComicsCharacter pour les informations nécessaires et CharacterExtractor pour savoir comment les récupérer sinon demander à Lauriane)
 // TODO: faire 2 fonctions (getComicByName anciennement getComicInfo et getComicById) pour récupérer les informations d'un comic par son nom ou son ID (encore une fois regardez la classe ComicsCharacter pour les informations nécessaires et CharacterExtractor pour savoir comment les récupérer sinon demander à Lauriane)
@@ -53,6 +54,14 @@ public class ComicExtractor {
 				// Date de publication imprimée sur la couverture
 				String coverDate=comicNode.has("cover_date") ? comicNode.get("cover_date").asText() : "Inconnu";
 				
+				// Retrieve people
+				List<String> personCredits = new ArrayList<>();
+				if (comicNode.has("people")) {
+					JsonNode peopleNode = comicNode.get("people");
+					for (JsonNode personNode : peopleNode) {
+						personCredits.add(personNode.get("name").asText());
+					}
+				}
 
 				// TODO: Bien sûr qu'il n'y a pas ces informations pour l'instant, il faut les récupérer (car elles sont primordiales pour l'affichage des détails du comic et peut être pour la recommandation de Bob) en appelant getComicById (à créer) pour récupérer les informations détaillées du comic (voir la classe CharacterExtractor pour avoir une idée de comment faire sinon demander à Lauriane)
 				// pas les infos
@@ -71,7 +80,7 @@ public class ComicExtractor {
 						aliases,
 						apiDetailUrl,
 						comicCredits,
-						null, // TODO: null pour l'instant mais doit être rempli
+						personCredits, // Set personCredits
 						deck,
 						description,
 						coverDate,
@@ -89,8 +98,7 @@ public class ComicExtractor {
 
     public static List<Comic> getComicsByName(ApiClient apiClient, String ComicName) throws ApiException {
         String endpoint = "volumes";
-        String queryParams = "filter=name:" + ComicName + "&field_list=name,image,deck,id"; // Champs nécessaires
-    
+		String queryParams = "filter=name:" + SearchService.formatCharacterNameForUrl(ComicName) + "&field_list=name,image,deck,people,id&limit=20";
         // Appel à l'API pour récupérer la liste des personnages correspondant au nom
         JsonNode response = apiClient.sendRequest(endpoint, queryParams);
     
@@ -107,6 +115,15 @@ public class ComicExtractor {
                         : null;
                 String shortDescription = comicNode.has("deck") ? comicNode.get("deck").asText() : "No description";
                 int id = comicNode.has("id") ? comicNode.get("id").asInt() : -1;
+
+				// Retrieve people
+				List<String> personCredits = new ArrayList<>();
+				if (comicNode.has("people")) {
+					JsonNode peopleNode = comicNode.get("people");
+					for (JsonNode personNode : peopleNode) {
+						personCredits.add(personNode.get("name").asText());
+					}
+				}
     
                 // Création d'un Comic incomplet
                 Comic comic = new Comic(
@@ -114,8 +131,8 @@ public class ComicExtractor {
 						photoUrl,
 						null,
 						null,
-						null,
-						null,
+						null, // Set personCredits
+						personCredits,
 						shortDescription,
 						null,
 						null,
@@ -135,7 +152,7 @@ public class ComicExtractor {
 
     public static Comic getComicByID(ApiClient apiClient, String id) throws ApiException {
         String endpoint = "volume/4050-" + id;
-        String queryParams = "filter=id:" + id + "&field_list=name,image,date_added,deck,description,people,characters"; // Champs nécessaires
+        String queryParams = "filter=id:" + id + "&field_list=name,image,date_added,deck,description,people,characters&limit=1"; // Champs nécessaires
 
 		// Appel à l'API pour récupérer la liste des comics correspondant à l'ID
 		JsonNode response = apiClient.sendRequest(endpoint, queryParams);
@@ -177,15 +194,18 @@ public class ComicExtractor {
 			}
 
 			// Résumé succinct
-			String deck=comicNode.has("deck") ? comicNode.get("deck").asText() : "Inconnu";
-			if (deck != null && deck.equals("null")) {
-				deck = "Not specified by the ComicVine API.";
-			}
-			
+			String rawDeck = comicNode.has("deck") ? comicNode.get("deck").asText() : null;
 			// Description détaillée
-			String description =comicNode.has("description") ? comicNode.get("description").asText() : "Inconnu";
-			if (description != null && description.equals("null")) {
-				description = "Not specified by the ComicVine API.";
+			String rawDescription = comicNode.has("description") ? comicNode.get("description").asText() : null;
+
+			// Build final description logic
+			String finalDescription;
+			if (rawDeck != null && !rawDeck.equals("null")) {
+				finalDescription = rawDeck;
+			} else if (rawDescription != null && !rawDescription.equals("null")) {
+				finalDescription = rawDescription;
+			} else {
+				finalDescription = "Not specified by the ComicVine API.";
 			}
 			
 			// Date de publication imprimée sur la couverture
@@ -201,8 +221,8 @@ public class ComicExtractor {
 				null,
 				characterCredits,
 				personCredits,
-				deck,
-				description,
+				finalDescription,
+				finalDescription,
 				coverDate,
 				Integer.parseInt(id)
 			);

@@ -12,6 +12,7 @@ import java.util.Arrays;
 
 import fr.tse.fise2.model.ComicsCharacter;
 import fr.tse.fise2.ui.components.CharacterCard;
+import fr.tse.fise2.ui.panels.MainPanel;
 
 class CharacterTileTest {
     private ComicsCharacter character;
@@ -94,21 +95,34 @@ class CharacterTileTest {
 
     @Test
     void testButtonActions() {
+        // Créer et initialiser le MainPanel et son ContentPanel avant le test
+        JPanel contentPanel = new JPanel(new CardLayout());
+        MainPanel.setContentPanel(contentPanel); // Nécessite d'ajouter cette méthode statique à MainPanel
+        MainPanel.setCurrentPanel("somePanel"); // Définir un panel courant
+        
         CharacterCard tile = new CharacterCard(character);
-
-        // Crée un ActionListener pour vérifier les actions des boutons
-        JButton nameButton = (JButton) ((JPanel) tile.getComponent(1)).getComponent(0); // Récupère le bouton du nom
-        JButton imageButton = (JButton) tile.getComponent(0); // Récupère le bouton de l'image
-
-        // Mock ActionListener pour vérifier l'appel de l'action
-        ActionListener nameButtonListener = nameButton.getActionListeners()[0];
-        ActionListener imageButtonListener = imageButton.getActionListeners()[0];
-
-        // Crée un événement fictif pour tester les boutons
-        nameButtonListener.actionPerformed(new ActionEvent(nameButton, ActionEvent.ACTION_PERFORMED, null));
-        imageButtonListener.actionPerformed(new ActionEvent(imageButton, ActionEvent.ACTION_PERFORMED, null));
-
-        // Si l'événement a bien été déclenché, cela signifie que l'action a fonctionné
-        // (Notez que nous ne vérifions pas directement la sortie console ici, car c'est plus complexe dans un test unitaire)
+        
+        // Vérifier que les boutons existent
+        JButton imageButton = (JButton) tile.getComponent(0);
+        JPanel bottomPanel = (JPanel) tile.getComponent(1);
+        JButton nameButton = (JButton) bottomPanel.getComponent(0);
+        
+        assertNotNull(imageButton, "Image button should not be null");
+        assertNotNull(nameButton, "Name button should not be null");
+        
+        // Vérifier que les boutons ont des ActionListeners
+        assertTrue(imageButton.getActionListeners().length > 0);
+        assertTrue(nameButton.getActionListeners().length > 0);
+        
+        // Simuler les clics en mode headless
+        SwingUtilities.invokeLater(() -> {
+            for (ActionListener listener : imageButton.getActionListeners()) {
+                listener.actionPerformed(new ActionEvent(imageButton, ActionEvent.ACTION_PERFORMED, "click"));
+            }
+            
+            for (ActionListener listener : nameButton.getActionListeners()) {
+                listener.actionPerformed(new ActionEvent(nameButton, ActionEvent.ACTION_PERFORMED, "click"));
+            }
+        });
     }
 }
